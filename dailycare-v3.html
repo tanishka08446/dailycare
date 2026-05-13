@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>DailyCare — Your Life, One Place</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cr:#FAF8F3;--cr2:#F0EDE3;--cr3:#E8E4D9;
+  --ink:#1A1814;--ink2:#3D3A32;--ink3:#7A766D;
+  --sage:#4A7C59;--sage-l:#D4E8D9;
+  --blush:#D9836A;--blush-l:#F5E0D8;
+  --sky:#5A82A6;--sky-l:#D6E6F2;
+  --gold:#C49A3C;--gold-l:#F5EDD3;
+  --violet:#7B5EA7;--violet-l:#E8E0F5;
+  --coral:#C9604A;--coral-l:#FAE0DA;
+  --border:rgba(26,24,20,.09);
+  --shadow:0 4px 24px rgba(0,0,0,.07);
+  --r:14px;--rsm:8px;
+  --nav-h:64px;
+}
+[data-theme="dark"]{
+  --cr:#16140F;--cr2:#1E1C16;--cr3:#26241E;
+  --ink:#F5F2EA;--ink2:#C8C4B8;--ink3:#7A776E;
+  --border:rgba(255,255,255,.08);
+  --shadow:0 4px 24px rgba(0,0,0,.3);
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cr);color:var(--ink);overflow-x:hidden;transition:background .3s,color .3s}
+
+/* ─── PAGES ─── */
+.page{display:none;min-height:100vh;animation:fadeIn .3s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ─── NAV ─── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:300;
+  height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;
+  padding:0 5vw;
+  background:rgba(250,248,243,.92);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);transition:background .3s;
+}
+[data-theme="dark"] nav{background:rgba(22,20,15,.92)}
+.nav-logo{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--ink);cursor:pointer;user-select:none}
+.nav-logo span{color:var(--sage)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.nav-btn{background:none;border:1px solid var(--border);border-radius:40px;padding:7px 16px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:400;color:var(--ink2);cursor:pointer;transition:all .2s;white-space:nowrap}
+.nav-btn:hover{border-color:var(--sage);color:var(--sage)}
+.nav-btn.active-page{background:var(--ink);color:var(--cr);border-color:var(--ink)}
+.icon-btn{background:none;border:1px solid var(--border);border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;color:var(--ink2);transition:all .2s}
+.icon-btn:hover{border-color:var(--sage);color:var(--sage)}
+.search-wrap{position:relative}
+#global-search{border:1px solid var(--border);border-radius:40px;padding:7px 36px 7px 14px;font-family:'DM Sans',sans-serif;font-size:13px;width:220px;background:var(--cr2);color:var(--ink);outline:none;transition:all .2s}
+#global-search:focus{border-color:var(--sage);width:280px;background:var(--cr)}
+.search-icon{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--ink3);pointer-events:none}
+#search-results{position:absolute;top:calc(100% + 8px);left:0;right:0;background:var(--cr);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow);max-height:320px;overflow-y:auto;display:none;z-index:400}
+.sr-item{padding:12px 16px;cursor:pointer;border-bottom:1px solid var(--border);transition:background .15s}
+.sr-item:last-child{border-bottom:none}
+.sr-item:hover{background:var(--cr2)}
+.sr-cat{font-size:10px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:var(--ink3);margin-bottom:3px}
+.sr-title{font-size:14px;font-weight:400;color:var(--ink)}
+.sr-preview{font-size:12px;color:var(--ink3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ─── TOAST ─── */
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--cr);padding:12px 24px;border-radius:40px;font-size:13px;font-weight:400;z-index:999;transition:transform .3s;pointer-events:none}
+#toast.show{transform:translateX(-50%) translateY(0)}
+
+/* ─── HERO ─── */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(var(--nav-h) + 40px) 6vw 80px;position:relative;overflow:hidden}
+.hero-bg .c{position:absolute;border-radius:50%;animation:flt 10s ease-in-out infinite}
+.c1{width:560px;height:560px;background:var(--sage-l);opacity:.4;top:-140px;right:-80px}
+.c2{width:380px;height:380px;background:var(--blush-l);opacity:.45;bottom:-70px;left:-60px;animation-delay:-4s!important;animation-duration:13s!important}
+.c3{width:240px;height:240px;background:var(--gold-l);opacity:.4;top:32%;left:8%;animation-delay:-2s!important;animation-duration:8s!important;animation-direction:reverse}
+@keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-24px)}}
+.hero-tag{position:relative;z-index:1;display:inline-block;background:var(--sage-l);color:var(--sage);font-size:11px;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;padding:6px 16px;border-radius:40px;margin-bottom:26px}
+.hero h1{position:relative;z-index:1;font-family:'Playfair Display',serif;font-size:clamp(44px,7vw,92px);font-weight:900;line-height:1.04;letter-spacing:-2px;margin-bottom:20px;max-width:900px}
+.hero h1 em{font-style:italic;color:var(--sage)}
+.hero-sub{position:relative;z-index:1;font-size:clamp(15px,1.8vw,19px);font-weight:300;color:var(--ink3);max-width:560px;line-height:1.75;margin-bottom:36px}
+.hero-actions{position:relative;z-index:1;display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-bottom:24px}
+.hero-stats{position:relative;z-index:1;display:flex;gap:32px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.hero-stat{text-align:center}
+.hs-val{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--ink)}
+.hs-lbl{font-size:12px;font-weight:300;color:var(--ink3);margin-top:2px}
+
+/* ─── BUTTONS ─── */
+.btn-p{background:var(--ink);color:var(--cr);border:none;padding:14px 32px;border-radius:50px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;cursor:pointer;transition:background .25s,transform .15s;display:inline-flex;align-items:center;gap:8px}
+.btn-p:hover{background:var(--sage);transform:translateY(-2px)}
+.btn-o{background:transparent;color:var(--ink);border:1.5px solid var(--border);padding:14px 32px;border-radius:50px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:400;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:8px}
+.btn-o:hover{border-color:var(--sage);color:var(--sage)}
+
+/* ─── MARQUEE ─── */
+.marquee-strip{background:var(--ink);padding:13px 0;overflow:hidden;white-space:nowrap}
+.marquee-inner{display:inline-flex;animation:marq 30s linear infinite}
+.mi{display:inline-flex;align-items:center;gap:10px;padding:0 24px;font-size:13px;color:rgba(250,248,243,.65)}
+.mdot{width:4px;height:4px;background:var(--sage);border-radius:50%;display:inline-block}
+@keyframes marq{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ─── SECTION ─── */
+section{padding:80px 6vw}
+.sec-lbl{display:inline-block;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--ink3);margin-bottom:12px}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(28px,4vw,48px);font-weight:700;line-height:1.1;letter-spacing:-1px;margin-bottom:14px}
+.sec-body{font-size:16px;font-weight:300;color:var(--ink3);line-height:1.75;max-width:540px;margin-bottom:40px}
+
+/* ─── BENTO ─── */
+.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.bc{border-radius:var(--r);padding:26px 22px;border:1px solid var(--border);display:flex;flex-direction:column;min-height:190px;cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s}
+.bc:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:transparent}
+.bc.wide{grid-column:span 2}
+.bc.tall{grid-row:span 2}
+.bc-icon{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:14px;background:rgba(255,255,255,.5)}
+.bc-name{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;margin-bottom:6px}
+.bc-desc{font-size:13px;font-weight:300;color:var(--ink3);line-height:1.55;flex:1}
+.bc-arrow{align-self:flex-start;margin-top:18px;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--cr);display:flex;align-items:center;justify-content:center;font-size:15px;transition:background .2s}
+.bc:hover .bc-arrow{background:var(--sage)}
+.sage-bg{background:var(--sage-l)}.gold-bg{background:var(--gold-l)}.blush-bg{background:var(--blush-l)}
+.violet-bg{background:var(--violet-l)}.sky-bg{background:var(--sky-l)}.coral-bg{background:var(--coral-l)}
+.dark-bg{background:var(--ink)}.dark-bg .bc-name,.dark-bg .bc-arrow-t{color:var(--cr)}
+.dark-bg .bc-desc{color:rgba(250,248,243,.5)}.dark-bg .bc-icon{background:rgba(255,255,255,.1)}
+.dark-bg .bc-arrow{background:rgba(255,255,255,.15)}
+.dark-bg:hover .bc-arrow{background:var(--sage)}
+
+/* ─── INNER PAGE ─── */
+.inner-page{padding-top:var(--nav-h)}
+.inner-hero{padding:56px 6vw 44px;position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:space-between;gap:32px}
+.back-btn{position:absolute;top:76px;left:6vw;display:flex;align-items:center;gap:7px;font-size:13px;color:var(--ink3);cursor:pointer;transition:color .2s;z-index:2;background:none;border:none;font-family:'DM Sans',sans-serif}
+.back-btn:hover{color:var(--sage)}
+.ih-text{padding-top:36px;max-width:580px;z-index:1}
+.ih-tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;padding:5px 14px;border-radius:40px;margin-bottom:16px}
+.ih-title{font-family:'Playfair Display',serif;font-size:clamp(36px,5.5vw,68px);font-weight:900;line-height:1.04;letter-spacing:-2px;margin-bottom:16px}
+.ih-sub{font-size:clamp(14px,1.5vw,17px);font-weight:300;color:var(--ink3);line-height:1.75;max-width:480px}
+.deco-emoji{font-size:110px;opacity:.25;z-index:0;flex-shrink:0}
+
+/* ─── TABS ─── */
+.ctabs{display:flex;gap:0;border-bottom:1px solid var(--border);padding:0 6vw;background:var(--cr);position:sticky;top:var(--nav-h);z-index:100;overflow-x:auto;transition:background .3s}
+.ctabs::-webkit-scrollbar{height:0}
+.tab-btn{font-family:'DM Sans',sans-serif;font-size:13px;font-weight:400;color:var(--ink3);background:none;border:none;border-bottom:2px solid transparent;padding:13px 18px;cursor:pointer;white-space:nowrap;transition:color .2s,border-color .2s}
+.tab-btn.active{color:var(--ink);font-weight:500;border-bottom-color:var(--ink)}
+.tab-btn:hover{color:var(--ink)}
+.tab-panel{display:none;padding:50px 6vw}
+.tab-panel.active{display:block}
+
+/* ─── CONTENT BLOCKS ─── */
+.info-sec{margin-bottom:52px}
+.info-title{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.info-lead{font-size:16px;font-weight:300;color:var(--ink2);line-height:1.8;margin-bottom:22px}
+.info-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.icard{background:var(--cr2);border-radius:var(--r);padding:20px;border:1px solid var(--border)}
+.icard-lbl{font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink3);margin-bottom:6px}
+.icard-val{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;margin-bottom:4px}
+.icard-note{font-size:12px;font-weight:300;color:var(--ink3);line-height:1.5}
+.tip{border-radius:var(--r);padding:18px 22px;margin-bottom:14px;display:flex;gap:14px;align-items:flex-start}
+.tip-icon{font-size:20px;flex-shrink:0;margin-top:1px}
+.tip-head{font-size:14px;font-weight:500;margin-bottom:3px}
+.tip-body{font-size:13px;font-weight:300;color:var(--ink2);line-height:1.6}
+.t-sage{background:var(--sage-l)}.t-gold{background:var(--gold-l)}.t-blush{background:var(--blush-l)}.t-sky{background:var(--sky-l)}.t-violet{background:var(--violet-l)}.t-coral{background:var(--coral-l)}
+.rsteps{display:flex;flex-direction:column}
+.rs{display:flex;gap:18px;padding:18px 0;border-bottom:1px solid var(--border)}
+.rs:last-child{border-bottom:none}
+.rs-num{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex-shrink:0;margin-top:2px}
+.rs-name{font-size:15px;font-weight:500;margin-bottom:4px}
+.rs-tip{font-size:13px;font-weight:300;color:var(--ink3);line-height:1.6}
+.mtable{width:100%;border-collapse:collapse;margin-top:16px}
+.mtable th{text-align:left;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink3);padding:10px 14px;border-bottom:1px solid var(--border)}
+.mtable td{padding:13px 14px;border-bottom:1px solid var(--border);font-size:13px;font-weight:300;color:var(--ink2);vertical-align:top;line-height:1.5}
+.mtable tr:hover td{background:var(--cr2)}
+.mtable td:first-child{font-weight:500;color:var(--ink)}
+
+/* ─── BOOKMARK BTN ─── */
+.bk-btn{display:inline-flex;align-items:center;gap:6px;background:none;border:1px solid var(--border);border-radius:40px;padding:6px 14px;font-size:12px;font-weight:400;color:var(--ink3);cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif}
+.bk-btn:hover,.bk-btn.saved{border-color:var(--sage);color:var(--sage);background:var(--sage-l)}
+.bk-btn.saved .bk-icon::before{content:'✓'}
+.bk-btn:not(.saved) .bk-icon::before{content:'♡'}
+
+/* ─── PROGRESS TRACKER ─── */
+.tracker-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-bottom:32px}
+.tracker-card{background:var(--cr2);border-radius:var(--r);padding:20px;border:1px solid var(--border)}
+.tc-label{font-size:11px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:var(--ink3);margin-bottom:10px}
+.tc-value{font-family:'Playfair Display',serif;font-size:30px;font-weight:700;margin-bottom:4px}
+.tc-unit{font-size:12px;font-weight:300;color:var(--ink3)}
+.tc-controls{display:flex;align-items:center;gap:10px;margin-top:10px}
+.tc-btn{width:30px;height:30px;border-radius:50%;border:1px solid var(--border);background:var(--cr);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--ink);transition:all .2s;font-family:'DM Sans',sans-serif}
+.tc-btn:hover{border-color:var(--sage);background:var(--sage-l);color:var(--sage)}
+.progress-bar{height:6px;background:var(--cr3);border-radius:10px;margin-top:10px;overflow:hidden}
+.progress-fill{height:100%;background:var(--sage);border-radius:10px;transition:width .4s ease}
+.habit-list{display:flex;flex-direction:column;gap:10px}
+.habit-item{display:flex;align-items:center;justify-content:space-between;background:var(--cr2);border-radius:var(--r);padding:14px 18px;border:1px solid var(--border)}
+.habit-name{font-size:14px;font-weight:400}
+.habit-check{display:flex;gap:8px}
+.day-dot{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--border);background:var(--cr);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:600;color:var(--ink3);transition:all .2s}
+.day-dot.done{background:var(--sage);border-color:var(--sage);color:#fff}
+.day-dot:hover{border-color:var(--sage)}
+
+/* ─── QUIZ ─── */
+.quiz-wrap{max-width:620px;margin:0 auto}
+.quiz-progress{height:4px;background:var(--cr3);border-radius:10px;margin-bottom:36px;overflow:hidden}
+.quiz-progress-fill{height:100%;background:var(--sage);border-radius:10px;transition:width .4s ease}
+.quiz-q{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;line-height:1.3;margin-bottom:28px}
+.quiz-options{display:flex;flex-direction:column;gap:10px;margin-bottom:28px}
+.qopt{background:var(--cr2);border:1.5px solid var(--border);border-radius:var(--r);padding:14px 20px;cursor:pointer;font-size:14px;font-weight:400;text-align:left;font-family:'DM Sans',sans-serif;color:var(--ink);transition:all .2s}
+.qopt:hover,.qopt.selected{border-color:var(--sage);background:var(--sage-l);color:var(--sage)}
+.quiz-result{text-align:center;padding:20px 0}
+.qr-emoji{font-size:64px;margin-bottom:16px}
+.qr-type{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;margin-bottom:10px}
+.qr-desc{font-size:15px;font-weight:300;color:var(--ink3);line-height:1.7;max-width:440px;margin:0 auto 24px}
+.qr-recs{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:left}
+.qr-rec{background:var(--cr2);border-radius:var(--rsm);padding:14px 16px;border:1px solid var(--border)}
+.qr-rec-lbl{font-size:10px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:var(--sage);margin-bottom:4px}
+.qr-rec-val{font-size:13px;font-weight:400;color:var(--ink)}
+
+/* ─── AI CHAT ─── */
+.ai-wrap{max-width:700px;border:1px solid var(--border);border-radius:var(--r);overflow:hidden;background:var(--cr)}
+.ai-header{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;background:var(--cr2)}
+.ai-dot{width:8px;height:8px;border-radius:50%;background:var(--sage);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.ai-title{font-size:14px;font-weight:500}
+.ai-sub{font-size:12px;font-weight:300;color:var(--ink3)}
+.ai-messages{height:300px;overflow-y:auto;padding:18px 20px;display:flex;flex-direction:column;gap:14px}
+.msg{max-width:85%;display:flex;flex-direction:column;gap:4px}
+.msg.user{align-self:flex-end;align-items:flex-end}
+.msg.ai{align-self:flex-start}
+.msg-bubble{padding:11px 15px;border-radius:14px;font-size:13px;font-weight:300;line-height:1.6}
+.msg.user .msg-bubble{background:var(--ink);color:var(--cr);border-radius:14px 14px 2px 14px}
+.msg.ai .msg-bubble{background:var(--cr2);border:1px solid var(--border);border-radius:14px 14px 14px 2px}
+.msg-time{font-size:10px;color:var(--ink3)}
+.ai-input-row{border-top:1px solid var(--border);padding:12px 16px;display:flex;gap:10px;align-items:center;background:var(--cr2)}
+.ai-quick{display:flex;gap:8px;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--border);background:var(--cr)}
+.quick-chip{background:var(--cr2);border:1px solid var(--border);border-radius:40px;padding:5px 12px;font-size:12px;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif;color:var(--ink2)}
+.quick-chip:hover{border-color:var(--sage);color:var(--sage);background:var(--sage-l)}
+#ai-input{flex:1;border:1px solid var(--border);border-radius:40px;padding:9px 16px;font-family:'DM Sans',sans-serif;font-size:13px;background:var(--cr);color:var(--ink);outline:none;transition:border-color .2s}
+#ai-input:focus{border-color:var(--sage)}
+.ai-send{background:var(--ink);color:var(--cr);border:none;width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;transition:background .2s;flex-shrink:0}
+.ai-send:hover{background:var(--sage)}
+.typing{display:flex;gap:4px;align-items:center;padding:4px 0}
+.typing span{width:6px;height:6px;background:var(--ink3);border-radius:50%;animation:ty .8s ease-in-out infinite}
+.typing span:nth-child(2){animation-delay:.15s}
+.typing span:nth-child(3){animation-delay:.3s}
+@keyframes ty{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-5px)}}
+
+/* ─── BOOKMARKS PAGE ─── */
+.bk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:24px}
+.bk-card{background:var(--cr2);border-radius:var(--r);padding:20px;border:1px solid var(--border);position:relative}
+.bk-cat{font-size:10px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:var(--sage);margin-bottom:8px}
+.bk-name{font-size:15px;font-weight:500;margin-bottom:6px}
+.bk-text{font-size:12px;font-weight:300;color:var(--ink3);line-height:1.6}
+.bk-remove{position:absolute;top:14px;right:14px;background:none;border:none;color:var(--ink3);cursor:pointer;font-size:16px;transition:color .2s}
+.bk-remove:hover{color:var(--coral)}
+.empty-state{text-align:center;padding:60px 20px;color:var(--ink3)}
+.empty-icon{font-size:48px;margin-bottom:14px;opacity:.4}
+.empty-msg{font-size:15px;font-weight:300;line-height:1.6}
+
+/* ─── WORKOUT WEEK ─── */
+.w-week{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-top:16px}
+.wday{border-radius:var(--rsm);padding:14px 10px;text-align:center;border:1px solid var(--border);background:var(--cr2)}
+.wday.on{background:var(--cr);box-shadow:var(--shadow)}
+.wd-lbl{font-size:9px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--ink3);margin-bottom:6px}
+.wd-name{font-size:12px;font-weight:500;margin-bottom:3px}
+.wd-note{font-size:10px;font-weight:300;color:var(--ink3);line-height:1.4}
+
+/* ─── OUTFIT GRID ─── */
+.og{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:16px}
+.oc{border-radius:var(--r);overflow:hidden;border:1px solid var(--border);background:var(--cr)}
+.oc-thumb{height:130px;display:flex;align-items:center;justify-content:center;font-size:52px}
+.oc-body{padding:14px}
+.oc-lbl{font-size:10px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:var(--ink3);margin-bottom:5px}
+.oc-name{font-size:14px;font-weight:500;margin-bottom:5px}
+.oc-pieces{font-size:12px;font-weight:300;color:var(--ink3);line-height:1.5}
+
+/* ─── SPORT CARDS ─── */
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:16px}
+.sc{border-radius:var(--r);padding:22px;border:1px solid var(--border);background:var(--cr)}
+.sc-h{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.sc-em{font-size:28px}.sc-n{font-family:'Playfair Display',serif;font-size:17px;font-weight:700}
+.sc-div{font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--ink3);margin:12px 0 6px;padding-bottom:4px;border-bottom:1px solid var(--border)}
+.sc-item{font-size:12px;font-weight:300;color:var(--ink2);padding:3px 0;display:flex;gap:7px;line-height:1.5}
+.sc-item::before{content:'•';color:var(--sage);font-weight:700;flex-shrink:0}
+
+/* ─── MAKEUP LOOK ─── */
+.ml{border-radius:var(--r);background:var(--cr2);border:1px solid var(--border);padding:22px;margin-bottom:14px}
+.ml-h{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.ml-em{font-size:26px}.ml-n{font-family:'Playfair Display',serif;font-size:17px;font-weight:700}
+.ml-steps{list-style:none;display:flex;flex-direction:column;gap:8px}
+.ml-steps li{display:flex;gap:10px;font-size:13px;font-weight:300;color:var(--ink2);line-height:1.6}
+.sn{width:20px;height:20px;border-radius:50%;background:var(--cr3);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;flex-shrink:0;margin-top:1px}
+
+/* ─── STEPS ─── */
+.steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:48px}
+.step{text-align:center}
+.step-num{width:48px;height:48px;border-radius:50%;background:var(--cr2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:19px;font-weight:700;margin:0 auto 12px}
+.step-title{font-size:14px;font-weight:500;margin-bottom:6px}
+.step-body{font-size:13px;font-weight:300;color:var(--ink3);line-height:1.6}
+
+/* ─── ACC BANNER ─── */
+.acc{background:var(--sage);border-radius:var(--r);padding:56px;text-align:center;margin:0 6vw;position:relative;overflow:hidden}
+.acc::before{content:'';position:absolute;width:360px;height:360px;border-radius:50%;background:rgba(255,255,255,.07);top:-100px;right:-70px}
+.acc h2{font-family:'Playfair Display',serif;font-size:clamp(24px,4vw,42px);font-weight:700;color:#fff;margin-bottom:12px;position:relative;z-index:1}
+.acc p{font-size:15px;font-weight:300;color:rgba(255,255,255,.82);max-width:560px;margin:0 auto 26px;line-height:1.75;position:relative;z-index:1}
+.badge-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1}
+.badge{background:rgba(255,255,255,.18);color:#fff;border-radius:40px;padding:7px 16px;font-size:12px;border:1px solid rgba(255,255,255,.25)}
+
+/* ─── TRUST ─── */
+.trust-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
+.tc{background:var(--cr);border-radius:var(--r);padding:24px;border:1px solid var(--border)}
+.qmark{font-family:'Playfair Display',serif;font-size:44px;line-height:1;color:var(--sage);margin-bottom:8px;display:block}
+.qtext{font-size:14px;font-weight:300;color:var(--ink2);line-height:1.7;margin-bottom:16px}
+.qperson{display:flex;align-items:center;gap:10px}
+.qav{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#fff}
+.qn{font-size:13px;font-weight:500}.qr{font-size:11px;font-weight:300;color:var(--ink3)}
+
+/* ─── FOOTER ─── */
+footer{padding:52px 6vw 32px;border-top:1px solid var(--border);display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px}
+.fl{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;cursor:pointer}
+.fl span{color:var(--sage)}
+.fb-p{font-size:13px;font-weight:300;color:var(--ink3);line-height:1.7;margin-top:10px;max-width:220px}
+.fcol h4{font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink3);margin-bottom:12px}
+.fcol ul{list-style:none}
+.fcol ul li{margin-bottom:8px}
+.fcol ul li a{font-size:13px;font-weight:300;color:var(--ink2);text-decoration:none;cursor:pointer;transition:color .2s}
+.fcol ul li a:hover{color:var(--sage)}
+.footer-b{padding:16px 6vw;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--border)}
+.footer-b p{font-size:11px;color:var(--ink3)}
+
+@media(max-width:900px){
+  .bento,.trust-grid{grid-template-columns:1fr 1fr}
+  .bc.wide{grid-column:span 2}
+  footer{grid-template-columns:1fr 1fr}
+  .steps-grid{grid-template-columns:1fr 1fr}
+  .w-week{grid-template-columns:repeat(4,1fr)}
+  .nav-right .nav-btn:not(:last-child){display:none}
+}
+@media(max-width:600px){
+  .bento{grid-template-columns:1fr}.bc.wide{grid-column:span 1}
+  footer{grid-template-columns:1fr}.steps-grid{grid-template-columns:1fr}
+  .acc{padding:36px 22px}.w-week{grid-template-columns:repeat(2,1fr)}
+  .qr-recs{grid-template-columns:1fr}.trust-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo" onclick="goHome()">Daily<span>Care</span></span>
+  <div class="nav-right">
+    <div class="search-wrap">
+      <input id="global-search" type="text" placeholder="Search anything…" oninput="doSearch(this.value)" onblur="setTimeout(()=>closeSearch(),200)"/>
+      <span class="search-icon">⌕</span>
+      <div id="search-results"></div>
+    </div>
+    <button class="nav-btn" onclick="showPage('bookmarks')">♡ Saved</button>
+    <button class="nav-btn" onclick="showPage('tracker')">📊 Tracker</button>
+    <button class="icon-btn" onclick="toggleDark()" id="dark-btn" title="Toggle dark mode">🌙</button>
+  </div>
+</nav>
+
+<!-- ══════════ HOME ══════════ -->
+<div id="page-home" class="page active">
+  <section class="hero">
+    <div class="hero-bg"><div class="c c1"></div><div class="c c2"></div><div class="c c3"></div></div>
+    <span class="hero-tag">Your lifestyle, one place</span>
+    <h1>Stop switching apps.<br>Start <em>living</em> better.</h1>
+    <p class="hero-sub">DailyCare is your personal supermarket for life — workouts, meals, skincare, outfits, makeup, sports nutrition, and more.</p>
+    <div class="hero-actions">
+      <button class="btn-p" onclick="showPage('quiz')">✦ Take the Quiz</button>
+      <button class="btn-o" onclick="scrollToBento()">Explore all categories</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="hs-val">6+</div><div class="hs-lbl">Life categories</div></div>
+      <div class="hero-stat"><div class="hs-val">100+</div><div class="hs-lbl">Tips & guides</div></div>
+      <div class="hero-stat"><div class="hs-val">1</div><div class="hs-lbl">Place for all of it</div></div>
+    </div>
+  </section>
+
+  <div class="marquee-strip"><div class="marquee-inner" id="mq"></div></div>
+
+  <section>
+    <div style="max-width:680px">
+      <span class="sec-lbl">What is DailyCare?</span>
+      <h2 class="sec-title">One supermarket.<br>Your entire life.</h2>
+      <p class="sec-body">7 tabs open — one for your workout, one for pre-game food, one for skincare. DailyCare fixes that. We're not making you lazy — we're making your life <em>easier</em>. Personal experience + careful research, laid out in one beautiful place.</p>
+      <button class="btn-p" onclick="showPage('quiz')">✦ Find your routine</button>
+    </div>
+  </section>
+
+  <section id="explore-sec" style="background:var(--cr2);border-radius:24px;margin:0 3vw">
+    <span class="sec-lbl">Explore DailyCare</span>
+    <h2 class="sec-title">Every corner of your day, covered.</h2>
+    <div class="bento">
+      <div class="bc wide sage-bg" onclick="showPage('workout')"><div class="bc-icon">💪</div><div class="bc-name">Workout & Fitness</div><div class="bc-desc">Home workouts, gym splits, HIIT, stretching, beginner plans and recovery tips. Whatever your fitness goal — we have the path.</div><div class="bc-arrow">→</div></div>
+      <div class="bc gold-bg" onclick="showPage('food')"><div class="bc-icon">🥗</div><div class="bc-name">Healthy Food & Meals</div><div class="bc-desc">Clean recipes, macro guides, healthy swaps, and weekly meal prep ideas.</div><div class="bc-arrow">→</div></div>
+      <div class="bc blush-bg" onclick="showPage('skincare')"><div class="bc-icon">🧴</div><div class="bc-name">Skincare & Beauty</div><div class="bc-desc">Morning and night routines, ingredient deep-dives, product picks, skin-type guides.</div><div class="bc-arrow">→</div></div>
+      <div class="bc violet-bg tall" onclick="showPage('outfit')"><div class="bc-icon">👗</div><div class="bc-name">Outfit & Style</div><div class="bc-desc">Daily outfit ideas, seasonal wardrobes, mix-and-match guides, attire for every occasion.</div><div class="bc-arrow">→</div></div>
+      <div class="bc sky-bg" onclick="showPage('makeup')"><div class="bc-icon">💄</div><div class="bc-name">Makeup</div><div class="bc-desc">Everyday looks, tutorials, and product picks for every skill level.</div><div class="bc-arrow">→</div></div>
+      <div class="bc coral-bg wide" onclick="showPage('sports')"><div class="bc-icon">⚽</div><div class="bc-name">Sports Nutrition</div><div class="bc-desc">What to eat before and after your outdoor game. Football, cricket, basketball, or a long run — fuel up right, recover smarter.</div><div class="bc-arrow">→</div></div>
+      <div class="bc dark-bg" onclick="showPage('tracker')"><div class="bc-icon">📊</div><div class="bc-name" style="color:var(--cr)">Daily Tracker</div><div class="bc-desc">Track your water, workouts, habits and skincare streak.</div><div class="bc-arrow">→</div></div>
+    </div>
+  </section>
+
+  <section>
+    <div style="text-align:center;max-width:540px;margin:0 auto">
+      <span class="sec-lbl">How it works</span>
+      <h2 class="sec-title">Simple as a conversation.</h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step"><div class="step-num">1</div><div class="step-title">Take the quiz</div><div class="step-body">Tell us your goals and lifestyle. We personalise your experience from the start.</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-title">Explore your categories</div><div class="step-body">Deep, real content across all six lifestyle areas — no fluff.</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-title">Save your favourites</div><div class="step-body">Bookmark tips, routines, and guides to your personal library.</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-title">Track your progress</div><div class="step-body">Water, workouts, habits — all in one daily tracker that keeps you accountable.</div></div>
+    </div>
+  </section>
+
+  <div class="acc">
+    <h2>"How do we know this is accurate?"</h2>
+    <p>Everything on DailyCare comes from thorough research, observation of real patterns, and honest personal experience. We don't guess — we search, try, and verify.</p>
+    <div class="badge-row">
+      <span class="badge">🔍 Researched & observed</span><span class="badge">💬 Personal experience</span><span class="badge">📚 Trusted sources</span><span class="badge">🔄 Regularly updated</span>
+    </div>
+  </div>
+
+  <section>
+    <span class="sec-lbl">Why people love DailyCare</span>
+    <h2 class="sec-title">Real routines. Real results.</h2>
+    <div class="trust-grid">
+      <div class="tc"><span class="qmark">"</span><p class="qtext">Before DailyCare I was jumping between Pinterest, YouTube, and three different apps just to plan my week. Now it's all here.</p><div class="qperson"><div class="qav" style="background:#4A7C59">AM</div><div><div class="qn">Ayesha M.</div><div class="qr">Fitness enthusiast, 24</div></div></div></div>
+      <div class="tc"><span class="qmark">"</span><p class="qtext">The sports nutrition section changed everything. I used to eat wrong before matches and wonder why I felt sluggish. Not anymore.</p><div class="qperson"><div class="qav" style="background:#5A82A6">RK</div><div><div class="qn">Rohan K.</div><div class="qr">Weekend footballer, 28</div></div></div></div>
+      <div class="tc"><span class="qmark">"</span><p class="qtext">I love that it explains the why — why this skincare ingredient, why this workout order, why this meal timing. Treats you like an adult.</p><div class="qperson"><div class="qav" style="background:#7B5EA7">SL</div><div><div class="qn">Simran L.</div><div class="qr">Student & creator, 21</div></div></div></div>
+    </div>
+  </section>
+
+  <footer>
+    <div><span class="fl" onclick="goHome()">Daily<span>Care</span></span><p class="fb-p">Your personal supermarket for life. One place for workouts, meals, skincare, style, and everything in between.</p></div>
+    <div class="fcol"><h4>Explore</h4><ul><li><a onclick="showPage('workout')">Fitness & Workout</a></li><li><a onclick="showPage('food')">Healthy Food</a></li><li><a onclick="showPage('skincare')">Skincare</a></li><li><a onclick="showPage('outfit')">Outfit & Style</a></li><li><a onclick="showPage('sports')">Sports Nutrition</a></li><li><a onclick="showPage('makeup')">Makeup</a></li></ul></div>
+    <div class="fcol"><h4>Tools</h4><ul><li><a onclick="showPage('quiz')">Personalisation Quiz</a></li><li><a onclick="showPage('tracker')">Daily Tracker</a></li><li><a onclick="showPage('bookmarks')">Saved Tips</a></li><li><a onclick="showPage('ai')">Ask DailyCare AI</a></li></ul></div>
+    <div class="fcol"><h4>About</h4><ul><li><a href="#">Our story</a></li><li><a href="#">How we research</a></li><li><a href="#">Trust & accuracy</a></li><li><a href="#">Contact us</a></li></ul></div>
+  </footer>
+  <div class="footer-b"><p>© 2025 DailyCare. Made with care, for your daily life.</p><p>Privacy · Terms</p></div>
+</div>
+
+<!-- ══════════ QUIZ ══════════ -->
+<div id="page-quiz" class="page">
+  <div class="inner-page" style="padding:60px 6vw">
+    <button class="back-btn" style="position:static;margin-bottom:36px" onclick="goHome()">← Back</button>
+    <div class="quiz-wrap">
+      <span class="sec-lbl">Personalisation Quiz</span>
+      <h2 class="sec-title" style="margin-bottom:32px">Let's build <em>your</em> routine.</h2>
+      <div id="quiz-container"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ TRACKER ══════════ -->
+<div id="page-tracker" class="page">
+  <div class="inner-page">
+    <div class="inner-hero" style="background:var(--sage-l)">
+      <button class="back-btn" onclick="goHome()">← Back to DailyCare</button>
+      <div class="ih-text">
+        <span class="ih-tag" style="background:var(--sage);color:#fff">Daily Tracker</span>
+        <h2 class="ih-title">Track what<br><em style="color:var(--sage)">matters.</em></h2>
+        <p class="ih-sub">Log your water intake, workouts, and daily habits. Small data, big progress.</p>
+      </div>
+      <div class="deco-emoji">📊</div>
+    </div>
+    <div class="tab-panel active" style="display:block">
+      <div class="info-sec">
+        <div class="info-title">Today's Progress — <span id="today-date"></span></div>
+        <div class="tracker-grid" id="tracker-cards"></div>
+      </div>
+      <div class="info-sec">
+        <div class="info-title">Weekly Habit Streaks</div>
+        <p class="info-lead" style="margin-bottom:18px">Click each day to mark a habit as done. Build your streak!</p>
+        <div class="habit-list" id="habit-list"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ BOOKMARKS ══════════ -->
+<div id="page-bookmarks" class="page">
+  <div class="inner-page">
+    <div class="inner-hero" style="background:var(--gold-l)">
+      <button class="back-btn" onclick="goHome()">← Back to DailyCare</button>
+      <div class="ih-text">
+        <span class="ih-tag" style="background:var(--gold);color:#fff">Saved Tips</span>
+        <h2 class="ih-title">Your personal<br><em style="color:var(--gold)">library.</em></h2>
+        <p class="ih-sub">All the tips and guides you've bookmarked, in one place.</p>
+      </div>
+      <div class="deco-emoji">♡</div>
+    </div>
+    <div class="tab-panel active" style="display:block">
+      <div id="bookmarks-content"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ AI PAGE ══════════ -->
+<div id="page-ai" class="page">
+  <div class="inner-page">
+    <div class="inner-hero" style="background:var(--ink)">
+      <button class="back-btn" onclick="goHome()" style="color:rgba(250,248,243,.6)">← Back</button>
+      <div class="ih-text">
+        <span class="ih-tag" style="background:rgba(255,255,255,.15);color:#fff">DailyCare AI</span>
+        <h2 class="ih-title" style="color:#fff">Ask anything<br><em style="color:var(--sage)">about your life.</em></h2>
+        <p class="ih-sub" style="color:rgba(250,248,243,.65)">Powered by real research and personal experience. Get instant personalised answers.</p>
+      </div>
+      <div class="deco-emoji" style="opacity:.2">🤖</div>
+    </div>
+    <div class="tab-panel active" style="display:block">
+      <div class="ai-wrap">
+        <div class="ai-header"><div class="ai-dot"></div><div><div class="ai-title">DailyCare Assistant</div><div class="ai-sub">Responds instantly · Based on researched content</div></div></div>
+        <div class="ai-messages" id="ai-msgs"></div>
+        <div class="ai-quick" id="ai-quick"></div>
+        <div class="ai-input-row">
+          <input id="ai-input" type="text" placeholder="Ask about workouts, food, skincare, outfits…" onkeydown="if(event.key==='Enter')sendAI()"/>
+          <button class="ai-send" onclick="sendAI()">→</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ WORKOUT ══════════ -->
+<div id="page-workout" class="page">
+  <div class="inner-page">
+    <div class="inner-hero" style="background:var(--sage-l)">
+      <button class="back-btn" onclick="goHome()">← Back to DailyCare</button>
+      <div class="ih-text">
+        <span class="ih-tag" style="background:var(--sage);color:#fff">Workout & Fitness</span>
+        <h2 class="ih-title">Move your body.<br><em style="color:var(--sage)">Build your strength.</em></h2>
+        <p class="ih-sub">From complete beginner to advanced — workout plans, tips, and real advice for every level.</p>
+      </div>
+      <div class="deco-emoji">💪</div>
+    </div>
+    <div class="ctabs">
+      <button class="tab-btn active" onclick="switchTab('workout','plans',this)">Weekly Plans</button>
+      <button class="tab-btn" onclick="switchTab('workout','hiit',this)">HIIT & Cardio</button>
+      <button class="tab-btn" onclick="switchTab('workout','strength',this)">Strength</button>
+      <button class="tab-btn" onclick="switchTab('workout','recovery',this)">Recovery</button>
+      <button class="tab-btn" onclick="switchTab('workout','beginner',this)">Beginners</button>
+    </div>
+    <div id="workout-plans" class="tab-panel active">
+      <div class="info-sec">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px">
+          <div class="info-title" style="margin:0;border:none;padding:0">7-Day Beginner Workout Week</div>
+          <button class="bk-btn" onclick="toggleBookmark('Weekly Beginner Workout Plan','workout','A 7-day balanced plan mixing strength, cardio, HIIT, and rest. No gym required.',this)"><span class="bk-icon"></span> Save this</button>
+        </div>
+        <p class="info-lead">A balanced weekly plan for someone starting out — mixing cardio, strength, and rest. Bodyweight-friendly.</p>
+        <div class="w-week">
+          <div class="wday on"><div class="wd-lbl">Mon</div><div class="wd-name">Full Body</div><div class="wd-note">Squats, push-ups, rows · 30 min</div></div>
+          <div class="wday on"><div class="wd-lbl">Tue</div><div class="wd-name">Light Cardio</div><div class="wd-note">Walk or jog · 20–30 min</div></div>
+          <div class="wday on"><div class="wd-lbl">Wed</div><div class="wd-name">Upper Body</div><div class="wd-note">Push-ups, dips · 30 min</div></div>
+          <div class="wday"><div class="wd-lbl">Thu</div><div class="wd-name">Rest</div><div class="wd-note">10 min stretch</div></div>
+          <div class="wday on"><div class="wd-lbl">Fri</div><div class="wd-name">Lower Body</div><div class="wd-note">Lunges, bridges · 30 min</div></div>
+          <div class="wday on"><div class="wd-lbl">Sat</div><div class="wd-name">HIIT</div><div class="wd-note">20-min circuit</div></div>
+          <div class="wday"><div class="wd-lbl">Sun</div><div class="wd-name">Full Rest</div><div class="wd-note">Sleep, hydrate</div></div>
+        </div>
+      </div>
+      <div class="info-sec">
+        <div class="info-title">Key Numbers</div>
+        <div class="info-cards">
+          <div class="icard"><div class="icard-lbl">Weekly activity goal</div><div class="icard-val">150 min</div><div class="icard-note">Moderate intensity (WHO guideline)</div></div>
+          <div class="icard"><div class="icard-lbl">Rest between sets</div><div class="icard-val">60–90s</div><div class="icard-note">For hypertrophy; 2–3 min for strength</div></div>
+          <div class="icard"><div class="icard-lbl">Reps for muscle growth</div><div class="icard-val">8–12</div><div class="icard-note">At 65–80% of your max effort</div></div>
+          <div class="icard"><div class="icard-lbl">Sleep for recovery</div><div class="icard-val">7–9 hrs</div><div class="icard-note">When muscle repair happens</div></div>
+        </div>
+      </div>
+      <div class="tip t-sage"><div class="tip-icon">🌱</div><div><div class="tip-head">Personal tip from DailyCare</div><div class="tip-body">Consistency beats intensity. 20 minutes every day is worth more than one brutal session per week. Start small, stay regular.</div></div></div>
+    </div>
+    <div id="workout-hiit" class="tab-panel">
+      <div class="info-sec">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px">
+          <div class="info-title" style="margin:0;border:none;padding:0">HIIT & Cardio Guide</div>
+          <button class="bk-btn" onclick="toggleBookmark('20-Min HIIT Circuit','workout','40s on, 20s rest: Jump squats → Push-ups → Mountain climbers → High knees → Burpees. 4 rounds.',this)"><span class="bk-icon"></span> Save this</button>
+        </div>
+        <p class="info-lead">HIIT alternates maximum-effort bursts with brief rest. It burns more calories in less time and keeps metabolism elevated for hours (the "afterburn" effect).</p>
+        <div class="tip t-gold"><div class="tip-icon">⚡</div><div><div class="tip-head">20-Minute Fat Burn Circuit</div><div class="tip-body">40 seconds ON, 20 seconds rest. 4 rounds: Jump squats → Push-ups → Mountain climbers → High knees → Burpees. Rest 90s between rounds.</div></div></div>
+        <div class="tip t-sage"><div class="tip-icon">🏃</div><div><div class="tip-head">Cardio Without a Gym</div><div class="tip-body">Jump rope, stair sprints, brisk walking uphill, cycling, or dancing. Your heart doesn't care where you are.</div></div></div>
+        <div class="tip t-blush"><div class="tip-icon">⚠️</div><div><div class="tip-head">Don't Overdo HIIT</div><div class="tip-body">Maximum 3 sessions per week. Your body needs 48 hours to recover. More is not better — smarter is better.</div></div></div>
+      </div>
+    </div>
+    <div id="workout-strength" class="tab-panel">
+      <div class="info-sec">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px">
+          <div class="info-title" style="margin:0;border:none;padding:0">Strength Training Basics</div>
+          <button class="bk-btn" onclick="toggleBookmark('Strength Training Principles','workout','Progressive overload, compound movements first, form over weight, protein 1.6-2.2g/kg.',this)"><span class="bk-icon"></span> Save this</button>
+        </div>
+        <div class="rsteps">
+          <div class="rs"><div class="rs-num" style="background:var(--sage-l);color:var(--sage)">1</div><div><div class="rs-name">Progressive Overload</div><div class="rs-tip">Gradually increase reps, sets, or resistance week by week. Muscles only grow when challenged beyond what they're used to.</div></div></div>
+          <div class="rs"><div class="rs-num" style="background:var(--sage-l);color:var(--sage)">2</div><div><div class="rs-name">Compound Movements First</div><div class="rs-tip">Squats, deadlifts, push-ups, pull-ups. Multiple muscle groups, more calorie burn. Do these fresh at the start.</div></div></div>
+          <div class="rs"><div class="rs-num" style="background:var(--sage-l);color:var(--sage)">3</div><div><div class="rs-name">Form Over Weight</div><div class="rs-tip">Ego lifting causes injuries. A perfect bodyweight squat beats 10 sloppy weighted ones. Record yourself. Check form. Then add weight.</div></div></div>
+          <div class="rs"><div class="rs-num" style="background:var(--sage-l);color:var(--sage)">4</div><div><div class="rs-name">Protein Is Your Best Friend</div><div class="rs-tip">Aim for 1.6–2.2g per kg of body weight on training days. Chicken, eggs, lentils, paneer, curd — great Indian sources.</div></div></div>
+          <div class="rs"><div class="rs-num" style="background:var(--sage-l);color:var(--sage)">5</div><div><div class="rs-name">Train Each Muscle 2x Per Week</div><div class="rs-tip">Research shows training each muscle twice weekly produces better results than once. Full-body or upper/lower splits work great.</div></div></div>
+        </div>
+      </div>
+    </div>
+    <div id="workout-recovery" class="tab-panel">
+      <div class="info-sec">
+        <div class="info-title">Recovery Is Where Progress Happens</div>
+        <p class="info-lead">Muscles don't grow during workouts — they grow during rest. Recovery is non-negotiable.</p>
+        <div class="info-cards">
+          <div class="icard"><div class="icard-lbl">Sleep</div><div class="icard-val">7–9 hrs</div><div class="icard-note">Most HGH (muscle-building hormone) released during deep sleep</div></div>
+          <div class="icard"><div class="icard-lbl">Hydration</div><div class="icard-val">3–4 L/day</div><div class="icard-note">Muscles are 75% water. More if sweating heavily.</div></div>
+          <div class="icard"><div class="icard-lbl">Post-workout window</div><div class="icard-val">30–60 min</div><div class="icard-note">Eat protein to kickstart muscle repair</div></div>
+          <div class="icard"><div class="icard-lbl">Active rest</div><div class="icard-val">10–15 min</div><div class="icard-note">Light walk or stretch on rest days keeps blood flowing</div></div>
+        </div>
+      </div>
+    </div>
+    <div id="workout-beginner" class="tab-panel">
+      <div class="info-sec">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px">
+          <div class="info-title" style="margin:0;border:none;padding:0">Starting From Zero</div>
+          <button class="bk-btn" onclick="toggleBookmark('Beginner Fitness Roadmap','workout','Week 1-2: walk daily. Week 3-4: add bodyweight. Week 5+: structured plan.',this)"><span class="bk-icon"></span> Save this</button>
+        </div>
+        <div class="rsteps">
+          <div class="rs"><div class="rs-num" style="background:var(--gold-l);color:var(--gold)">W1</div><div><div class="rs-name">Week 1–2: Just Move</div><div class="rs-tip">Walk 20–30 minutes every day. Build the habit of showing up before you build the workout.</div></div></div>
+          <div class="rs"><div class="rs-num" style="background:var(--gold-l);color:var(--gold)">W3</div><div><div class="rs-name">Week 3–4: Add Bodyweight</div><div class="rs-tip">3 sets of: 10 squats, 5 push-ups (knees ok!), 10 lunges, 20s plank. Every other day. Takes 15 minutes.</div></div></div>
+          <div class="rs"><div class="rs-num" style="background:var(--gold-l);color:var(--gold)">W5</div><div><div class="rs-name">Week 5+: Build Structure</div><div class="rs-tip">Pick a proper weekly plan. By now your body is ready to handle real structure — and your mind is trained to show up.</div></div></div>
+        </div>
+        <div class="tip t-sage" style="margin-top:20px"><div class="tip-icon">💬</div><div><div class="tip-head">From personal experience</div><div class="tip-body">The biggest mistake beginners make is doing too much too fast. Slow progress that sticks is infinitely better than fast progress you abandon in two weeks.</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ FOOD ══════════ -->
+<div id="page-food" class="page">
+  <div class="inner-page">
+    <div class="inner-hero" style="background:var(--gold-l)">
+      <button class="back-btn" onclick="goHome()">← Back to DailyCare</button>
+      <div class="ih-text">
+        <span class="ih-tag" style="background:var(--gold);color:#fff">Healthy Food & Meals</span>
+        <h2 class="ih-title">Eat well.<br><em style="color:var(--gold)">Feel everything.</em></h2>
+        <p class="ih-sub">Clean recipes, meal prep ideas, macro guides, and healthy swaps for every kind of eater.</p>
+      </div>
+      <div class="deco-emoji">🥗</div>
+    </div>
+    <div class="ctabs">
+      <button class="tab-btn active" onclick="switchTab('food','meals',this)">Meal Ideas</button>
+      <button class="tab-btn" onclick="switchTab('food','macros',this)">Macros</button>
+      <button class="tab-btn" onclick="switchTab('food','prep',this)">Meal Prep</button>
+      <button class="tab-btn" onclick="switchTab('food','swaps',this)">Healthy Swaps</button>
+    </div>
+    <div id="food-meals" class="tab-panel active">
+      <div class="info-sec">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px">
+          <div class="info-title" style="margin:0;border:none;padding:0">Meal Ideas for Every Part of the Day</div>
+          <button class="bk-btn" onclick="toggleBookmark('Daily Meal Guide','food','Breakfast: oats+eggs. Lunch: rice+dal+sabzi. Snack: chana/nuts. Dinner: light protein+salad.',this)"><span class="bk-icon"></span> Save this</button>
+        </div>
+        <table class="mtable">
+          <thead><tr><th>Meal</th><th>Ideas</th><th>Why it's good</th></tr></thead>
+          <tbody>
+            <tr><td>Breakfast</td><td>Oats with banana & almonds · Eggs + whole wheat toast · Spinach smoothie + peanut butter</td><td>Complex carbs + protein = sustained energy, no mid-morning crash</td></tr>
+            <tr><td>Mid-morning</td><td>A handful of mixed nuts · Greek yoghurt · Fruit with peanut butter</td><td>Keeps blood sugar steady, prevents overeating at lunch</td></tr>
+            <tr><td>Lunch</td><td>Brown rice + dal + sabzi · Grilled chicken wrap · Rajma rice · Quinoa salad</td><td>Traditional Indian food is genuinely healthy when cooked simply</td></tr>
+            <tr><td>Evening snack</td><td>Roasted chana · Sprouts · Apple with curd · Makhana</td><td>Light protein snack prevents late-night hunger</td></tr>
+            <tr><td>Dinner</td><td>Soup + grilled fish or paneer · Veggie stir fry + roti · Lentil soup + salad</td><td>Lighter on carbs in the evening helps digestion and sleep</td></tr>
+          </tbody>
+        </table>
+        <div class="tip t-gold" style="margin-top:20px"><div class="tip-icon">🍽️</div><div><div class="tip-head">Don't demonise Indian food</div><div class="tip-body">Dal, roti, rice, sabzi — that's a genuinely balanced meal. The problem is portion size and deep-frying, not the food itself. Home-cooked Indian food is among the healthiest cuisines.</div></div></div>
+      </div>
+    </div>
+    <div id="food-macros" class="tab-panel">
+      <div class="info-sec">
+        <div class="info-title">Understanding Macronutrients</div>
+        <p class="info-lead">Macros are the three main nutrients your body runs on. You need all three — the goal is balance, not elimination.</p>
+        <div class="info-cards">
+          <div class="icard"><div class="icard-lbl">Protein</div><div class="icard-val">1.6–2.2g/kg</div><div class="icard-note">Builds and repairs muscle. Sources: chicken, eggs, dal, paneer, curd, fish, tofu.</div></div>
+          <div class="icard"><div class="icard-lbl">Carbohydrates</div><div class="icard-val">45–65%</div><div class="icard-note">Primary fuel. Prefer whole grains, fruits, vegetables over refined carbs.</div></div>
+          <div class="icard"><div class="icard-lbl">Healthy Fats</div><div class="icard-val">20–35%</div><div class="icard-note">Hormones, brain function. Sources: nuts, seeds, olive oil, ghee (in moderation).</div></div>
+          <div class="icard"><div class="icard-lbl">Fibre</div><div class="icard-val">25–35g/day</div><div class="icard-note">Gut health, satiety, blood sugar. Most people are severely under-eating fibre.</div></div>
+        </div>
+      </div>
+    </div>
+    <div id="food-prep" class="tab-panel">
+      <div class="info-sec">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px">
+          <div class="info-title" style="margin:0;border:none;padding:0">Sunday Meal Prep — Save Your Week</div>
+          <button class="bk-btn" onclick="toggleBookmark('Sunday Meal Prep Routine','food','Cook grains, prep protein, wash veg, make one masala base. 90 min = entire week sorted.',this)"><span class="bk-icon"></span> Save this</button>
+        </div>
+        <p class="info-lead">Spend 90 minutes on Sunday and eat well all week without thinking.</p>
+        <div class="rsteps">
+          <div class="rs"><div class="rs-num" style="background:var(--gold-l);color:var(--gold)">1</div><div><div class="rs-name">Cook a large batch of grains</div><div class="rs-tip">Brown rice, quinoa, or oats. Enough for 4–5 days. Stores in the fridge for up to 5 days.</div></div></div>
+          <div class="rs"><div class="rs-num" style="background:var(--gold-l);color:var(--gold)">2</div><div><div class="rs-name">Prep your protein</div><div class="rs-tip">Boil eggs (lasts 5 days), grill chicken breast, or cook a big pot of dal. Mix and match through the week.</div></div></div>
+          <div class="rs"><div class="rs-num" style="background:var(--gold-l);color:var(--gold)">3</div><div><div class="rs-name">Wash and chop vegetables</div><div class="rs-tip">Cucumbers, carrots, capsicum, broccoli. Store in airtight containers. Ready for salads, stir-fries, or snacks.</div></div></div>
+          <div class="rs"><div class="rs-num" style="background:var(--gold-l);color:var(--gold)">4</div><div><div class="rs-name">Make one big masala base</div><div class="rs-tip">A basic tomato-onion-spice base works for almost any sabzi. Make once, use four times.</div></div></div>
+        </div>
+      </div>
+    </div>
+    <div id="food-swaps" class="tab-panel">
+      <div class="info-sec">
+        <div class="info-title">Easy Healthy Swaps</div>
+        <table class="mtable">
+          <thead><tr><th>Instead of</th><th>Try this</th><th>Benefit</th></tr></thead>
+          <tbody>
+            <tr><td>White rice (large portion)</td><td>Brown rice / millets or half the portion + more dal</td><td>More fibre, slower blood sugar rise</td></tr>
+            <tr><td>Maida roti / white bread</td><td>Whole wheat roti / multigrain bread</td><td>More nutrients, keeps you full longer</td></tr>
+            <tr><td>Fried snacks (chips, samosa)</td><td>Roasted makhana, chana, or mixed nuts</td><td>Same crunch, far fewer empty calories</td></tr>
+            <tr><td>Sugary drinks / cola</td><td>Nimbu paani, coconut water, plain water</td><td>Eliminates hidden sugar load</td></tr>
+            <tr><td>Heavy cream-based curries</td><td>Tomato + spice base with less oil</td><td>Same flavour, fraction of the fat</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ SKINCARE ══════════ -->
+<div id="page-skincare" class="page">
+  <div class="inner-page">
+    <div class="inner-hero" style="background:var(--blush-l)">
+      <button class="back-btn" onclick="goHome()">← Back to DailyCare</button>
+      <div class="ih-text">
+        <span class="ih-tag" style="background:var(--blush);color:#fff">Skincare & Beauty</span>
+        <h2 class="ih-title">Your skin.<br><em style="color:var(--blush)">Your ritual.</em></h2>
+        <p class="ih-sub">Morning routines, evening rituals, ingredient guides, and honest advice for every skin type.</p>
+      </div>
+      <div class="deco-emoji">🧴</div>
+    </div>
+    <div class="ctabs">
+      <button class="tab-btn active" onclick="switchTab('skincare','morning',this)">Morning Routine</button>
+      <button class="tab-btn" onclick="switchTab('skincare','night',this)">Night Routine</button>
+      <button class="tab-btn" onclick="switchTab('skincare','ingredients',this)">Ingredients</button>
+      <button class="tab-btn" onclick="switchTab('skincare','skintypes',this)">Skin Types</button>
+    </div>
+    <div id="skincare-morning" class="tab-panel active">
+      <div class="info-sec">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px">
+          <div class="info-title" style="margin:0;border:none;padding:0">Morning Skincare Routine (5 Steps)</div>
+          <button class="bk-btn" onclick="toggleBookmark('Morning Skincare Routine','skincare','Cleanser → Vitamin C → Moisturiser → SPF. In that order. SPF is non-negotiable every single day.',this)"><span class="bk-icon"></span> Save this</button>
+        </div>
+        <div class="rsteps">
+          <div class="rs"><div class="rs-num" style="background:var(--blush-l);color:var(--blush)">1</div><div><div class="rs-name">Gentle Cleanser</div><div class="rs-tip">Use a mild, pH-balanced face wash. You're removing sweat and oil from sleep — nothing harsh needed. Never use soap bars on your face.</div></div></div>
+          <div class="rs"><div class="rs-num" style="background:var(--blush-l);color:var(--blush)">2</div><div><div class="rs-name">Toner (optional but good)</div><div class="rs-tip">An alcohol-free toner restores your skin's pH and preps for the next steps. Rose water works and is affordable.</div></div></div>
+          <div class="rs"><div class="rs-num" style="background:var(--blush-l);color:var(--blush)">3</div><div><div class="rs-name">Vitamin C Serum</div><div class="rs-tip">Brightens, evens tone, and boosts SPF protection. Let it absorb for 2 minutes before the next step. Morning only.</div></div></div>
+          <div class="rs"><div class="rs-num" style="background:var(--blush-l);color:var(--blush)">4</div><div><div class="rs-name">Moisturiser</div><div class="rs-tip">Even oily skin needs moisture — dehydrated skin overproduces oil. Lightweight, non-comedogenic suited to your skin type.</div></div></div>
+          <div class="rs"><div class="rs-num" style="background:var(--blush-l);color:var(--blush)">5</div><div><div class="rs-name">SPF 30–50 (Non-negotiable)</div><div class="rs-tip">The single most impactful step in your entire routine. UV damage causes 80% of visible ageing. Every day. Even indoors. Even cloudy.</div></div></div>
+        </div>
+      </div>
+    </div>
+    <div id="skincare-night" class="tab-panel">
+      <div class="info-sec">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px">
+          <div class="info-title" style="margin:0;border:none;padding:0">Night Skincare Routine</div>
+          <button class="bk-btn" onclick="toggleBookmark('Night Skincare Routine','skincare','Double cleanse → Exfoliate 2-3x/week → Treatment serum → Night cream. Repair happens while you sleep.',this)"><span class="bk-icon"></span> Save this</button>
+        </div>
+        <div class="rsteps">
+          <div class="rs"><div class="rs-num" style="background:var(--blush-l);color:var(--blush)">1</div><div><div class="rs-name">Double Cleanse</div><div class="rs-tip">Micellar water or cleansing balm first to remove SPF and makeup. Then a gentle face wash. One cleanse isn't enough to fully remove these.</div></div></div>
+          <div class="rs"><div class="rs-num" style="background:var(--blush-l);color:var(--blush)">2</div><div><div class="rs-name">Exfoliate (2–3x per week only)</div><div class="rs-tip">Chemical exfoliant — AHA (glycolic/lactic) for dry skin, BHA (salicylic) for oily/acne-prone. Never physical scrubs — they cause micro-tears.</div></div></div>
+          <div class="rs"><div class="rs-num" style="background:var(--blush-l);color:var(--blush)">3</div><div><div class="rs-name">Treatment Serum</div><div class="rs-tip">Niacinamide for pores and brightness. Retinol for anti-ageing. Hyaluronic acid for hydration. Pick one, use consistently.</div></div></div>
+          <div class="rs"><div class="rs-num" style="background:var(--blush-l);color:var(--blush)">4</div><div><div class="rs-name">Night Cream or Facial Oil</div><div class="rs-tip">Richer than day moisturiser. Ceramides, peptides, or squalane. Seals everything in and repairs the skin barrier overnight.</div></div></div>
+        </div>
+        <div class="tip t-blush" style="margin-top:16px"><div class="tip-icon">💤</div><div><div class="tip-head">Sleep is your best skincare product</div><div class="tip-body">No serum replicates what 8 hours of sleep does for your skin. Cortisol breaks down collagen. Sleep and stress management are skincare.</div></div></div>
+      </div>
+    </div>
+    <div id="skincare-ingredients" class="tab-panel">
+      <div class="info-sec">
+        <div class="info-title">Ingredient Cheat Sheet</div>
+        <table class="mtable">
+          <thead><tr><th>Ingredient</th><th>What it does</th><th>Best for</th><th>When</th></tr></thead>
+          <tbody>
+            <tr><td>Niacinamide</td><td>Reduces pores, evens tone, controls oil, brightens</td><td>All types, esp. oily</td><td>AM or PM</td></tr>
+            <tr><td>Hyaluronic Acid</td><td>Draws moisture in, plumps, hydrates</td><td>All types, esp. dry</td><td>AM & PM</td></tr>
+            <tr><td>Retinol</td><td>Cell turnover, anti-ageing, reduces fine lines</td><td>Ages 25+</td><td>PM only</td></tr>
+            <tr><td>Vitamin C</td><td>Brightens, antioxidant, fades dark spots</td><td>Dull or uneven skin</td><td>AM only</td></tr>
+            <tr><td>Salicylic Acid (BHA)</td><td>Unclogs pores, treats acne, reduces blackheads</td><td>Oily, acne-prone</td><td>PM, 2–3x/wk</td></tr>
+            <tr><td>Ceramides</td><td>Repairs and strengthens skin barrier</td><td>Sensitive, dry</td><td>AM & PM</td></tr>
+            <tr><td>SPF</td><td>Protects against UV-A and UV-B</td><td>Everyone, every day</td><td>Every morning</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div id="skincare-skintypes" class="tab-panel">
+      <div class="info-sec">
+        <div class="info-title">Finding Your Skin Type</div>
+        <p class="info-lead">Wash face with gentle cleanser, pat dry, wait 1 hour without applying anything. Then observe.</p>
+        <div class="info-cards">
+          <div class="icard"><div class="icard-lbl">Oily Skin</div><div class="icard-val">Shiny all over</div><div class="icard-note">Enlarged pores, prone to breakouts. Niacinamide and salicylic acid are your friends.</div></div>
+          <div class="icard"><div class="icard-lbl">Dry Skin</div><div class="icard-val">Tight, flaky</div><div class="icard-note">Focus on hydration and barrier repair. Ceramides, hyaluronic acid, rich night creams.</div></div>
+          <div class="icard"><div class="icard-lbl">Combination</div><div class="icard-val">Oily T-zone</div><div class="icard-note">Most common type. Light hydration overall, targeted products where needed.</div></div>
+          <div class="icard"><div class="icard-lbl">Sensitive</div><div class="icard-val">Redness, reactive</div><div class="icard-note">Fewer, simpler products. Fragrance-free. Patch test everything.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ OUTFIT ══════════ -->
+<div id="page-outfit" class="page">
+  <div class="inner-page">
+    <div class="inner-hero" style="background:var(--violet-l)">
+      <button class="back-btn" onclick="goHome()">← Back to DailyCare</button>
+      <div class="ih-text">
+        <span class="ih-tag" style="background:var(--violet);color:#fff">Outfit & Style</span>
+        <h2 class="ih-title">Dress with<br><em style="color:var(--violet)">intention.</em></h2>
+        <p class="ih-sub">Daily outfit ideas, wardrobe basics, and style guides for every occasion.</p>
+      </div>
+      <div class="deco-emoji">👗</div>
+    </div>
+    <div class="ctabs">
+      <button class="tab-btn active" onclick="switchTab('outfit','daily',this)">Daily Looks</button>
+      <button class="tab-btn" onclick="switchTab('outfit','basics',this)">Wardrobe Basics</button>
+      <button class="tab-btn" onclick="switchTab('outfit','occasions',this)">By Occasion</button>
+      <button class="tab-btn" onclick="switchTab('outfit','tips',this)">Style Tips</button>
+    </div>
+    <div id="outfit-daily" class="tab-panel active">
+      <div class="info-sec">
+        <div class="info-title">Daily Outfit Formulas That Always Work</div>
+        <div class="og">
+          <div class="oc"><div class="oc-thumb" style="background:var(--sage-l)">🪴</div><div class="oc-body"><div class="oc-lbl">Casual Everyday</div><div class="oc-name">Clean & Easy</div><div class="oc-pieces">White tee + straight-leg jeans + white sneakers + minimal bag. Foolproof, polished, timeless.</div></div></div>
+          <div class="oc"><div class="oc-thumb" style="background:var(--violet-l)">🌸</div><div class="oc-body"><div class="oc-lbl">Smart Casual</div><div class="oc-name">Effortless Chic</div><div class="oc-pieces">Flowy midi skirt + fitted top + sandals or loafers. Add a thin belt to define the waist.</div></div></div>
+          <div class="oc"><div class="oc-thumb" style="background:var(--gold-l)">☀️</div><div class="oc-body"><div class="oc-lbl">Weekend</div><div class="oc-name">Relaxed Warm</div><div class="oc-pieces">Co-ord set or linen trousers + tucked shirt + slide sandals. Low effort, high reward.</div></div></div>
+          <div class="oc"><div class="oc-thumb" style="background:var(--sky-l)">💼</div><div class="oc-body"><div class="oc-lbl">Office / College</div><div class="oc-name">Put-Together</div><div class="oc-pieces">Trousers + plain or printed shirt + clean shoes. Neat hair = 50% of the look.</div></div></div>
+          <div class="oc"><div class="oc-thumb" style="background:var(--blush-l)">🌙</div><div class="oc-body"><div class="oc-lbl">Evening Out</div><div class="oc-name">Night Elevated</div><div class="oc-pieces">Satin top + dark trousers or skirt + heeled sandals. One statement accessory.</div></div></div>
+          <div class="oc"><div class="oc-thumb" style="background:var(--coral-l)">🏃</div><div class="oc-body"><div class="oc-lbl">Active / Sporty</div><div class="oc-name">Athleisure Done Right</div><div class="oc-pieces">Matching set (leggings + crop) + oversized zip hoodie + clean trainers.</div></div></div>
+        </div>
+      </div>
+    </div>
+    <div id="outfit-basics" class="tab-panel">
+      <div class="info-sec">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px">
+          <div class="info-title" style="margin:0;border:none;padding:0">10 Wardrobe Basics Every Closet Needs</div>
+          <button class="bk-btn" onclick="toggleBookmark('10 Wardrobe Basics','outfit','White tee, fitted jeans, white sneakers, black trousers, neutral blazer, classic kurta, midi dress, good bag, flat shoes, one statement piece.',this)"><span class="bk-icon"></span> Save this</button>
+        </div>
+        <div class="rsteps">
+          <div class="rs"><div class="rs-num" style="background:var(--violet-l);color:var(--violet)">1</div><div><div class="rs-name">White T-Shirt (good quality, well-fitted)</div><div class="rs-tip">The single most versatile piece of clothing ever made. Goes with everything.</div></div></div>
+          <div class="rs"><div class="rs-num" style="background:var(--violet-l);color:var(--violet)">2</div><div><div class="rs-name">Well-Fitted Jeans (your correct size)</div><div class="rs-tip">Straight or slim fit. Dark wash for dressier, light wash for casual. Fit matters more than brand.</div></div></div>
+          <div class="rs"><div class="rs-num" style="background:var(--violet-l);color:var(--violet)">3</div><div><div class="rs-name">White Sneakers</div><div class="rs-tip">Clean, simple, white. They go with literally everything and elevate even basic outfits.</div></div></div>
+          <div class="rs"><div class="rs-num" style="background:var(--violet-l);color:var(--violet)">4</div><div><div class="rs-name">Black Trousers / Formal Pants</div><div class="rs-tip">For when you need to look pulled together quickly. Pair with anything.</div></div></div>
+          <div class="rs"><div class="rs-num" style="background:var(--violet-l);color:var(--violet)">5</div><div><div class="rs-name">A Neutral Blazer or Jacket</div><div class="rs-tip">Black, beige, or navy. Throws over any outfit and instantly adds structure and intention.</div></div></div>
+        </div>
+      </div>
+    </div>
+    <div id="outfit-occasions" class="tab-panel">
+      <div class="info-sec">
+        <div class="info-title">What to Wear Where</div>
+        <table class="mtable">
+          <thead><tr><th>Occasion</th><th>Outfit formula</th><th>Key tip</th></tr></thead>
+          <tbody>
+            <tr><td>College</td><td>Jeans + printed top + sneakers or flats</td><td>Comfort first. You're sitting, walking, and carrying bags all day.</td></tr>
+            <tr><td>Office (formal)</td><td>Shirt + trousers + formal shoes / Blazer + dress</td><td>Fit is everything. Get your clothes tailored — it makes a dramatic difference.</td></tr>
+            <tr><td>Casual outing</td><td>Co-ord set / tee + jeans / sundress + sandals</td><td>Add sunglasses and a bag and you're done. Simple always wins.</td></tr>
+            <tr><td>Wedding / festive</td><td>Saree / lehenga / salwar suit / indo-western</td><td>Invest in one or two quality pieces you rotate.</td></tr>
+            <tr><td>Date night</td><td>Something you feel genuinely confident in</td><td>Confidence is your best accessory. Wear what makes you feel amazing.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div id="outfit-tips" class="tab-panel">
+      <div class="info-sec">
+        <div class="info-title">Style Rules That Actually Matter</div>
+        <div class="tip t-violet"><div class="tip-icon">✂️</div><div><div class="tip-head">Fit beats everything</div><div class="tip-body">A ₹300 plain tee that fits you perfectly looks better than a ₹3000 designer piece that doesn't. Get things altered. Tailoring has the highest ROI in fashion.</div></div></div>
+        <div class="tip t-sage"><div class="tip-icon">🎨</div><div><div class="tip-head">The 3-colour rule</div><div class="tip-body">Keep any outfit to maximum 3 colours. One dominant, one secondary, one accent. Neutrals (black, white, beige, grey) don't count — they're the base.</div></div></div>
+        <div class="tip t-gold"><div class="tip-icon">🪙</div><div><div class="tip-head">Spend more on shoes and bags</div><div class="tip-body">People notice your shoes and bag more than you think. A quality accessory elevates a basic outfit. A cheap bag drags down even an expensive one.</div></div></div>
+        <div class="tip t-blush"><div class="tip-icon">🧺</div><div><div class="tip-head">Capsule your wardrobe</div><div class="tip-body">30–40 pieces that all work together is more empowering than 100 pieces that don't. When everything mixes, getting dressed becomes effortless.</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ SPORTS ══════════ -->
+<div id="page-sports" class="page">
+  <div class="inner-page">
+    <div class="inner-hero" style="background:var(--coral-l)">
+      <button class="back-btn" onclick="goHome()">← Back to DailyCare</button>
+      <div class="ih-text">
+        <span class="ih-tag" style="background:var(--coral);color:#fff">Sports Nutrition</span>
+        <h2 class="ih-title">Fuel to<br><em style="color:var(--coral)">perform.</em></h2>
+        <p class="ih-sub">What to eat before and after your game — for every sport, every body, at every level.</p>
+      </div>
+      <div class="deco-emoji">⚽</div>
+    </div>
+    <div class="ctabs">
+      <button class="tab-btn active" onclick="switchTab('sports','pregame',this)">Before the Game</button>
+      <button class="tab-btn" onclick="switchTab('sports','postgame',this)">After the Game</button>
+      <button class="tab-btn" onclick="switchTab('sports','bysport',this)">By Sport</button>
+      <button class="tab-btn" onclick="switchTab('sports','hydration',this)">Hydration</button>
+    </div>
+    <div id="sports-pregame" class="tab-panel active">
+      <div class="info-sec">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px">
+          <div class="info-title" style="margin:0;border:none;padding:0">Pre-Game Nutrition — Timing Is Everything</div>
+          <button class="bk-btn" onclick="toggleBookmark('Pre-Game Nutrition Guide','sports','3-4hrs: full meal. 1-2hrs: light snack. 30-45min: banana or dates. Right before: water only.',this)"><span class="bk-icon"></span> Save this</button>
+        </div>
+        <div class="info-cards">
+          <div class="icard"><div class="icard-lbl">3–4 hours before</div><div class="icard-val">Full meal</div><div class="icard-note">Rice + dal + sabzi, or oats + eggs. Complex carbs + moderate protein.</div></div>
+          <div class="icard"><div class="icard-lbl">1–2 hours before</div><div class="icard-val">Light snack</div><div class="icard-note">Banana + peanut butter, or toast + boiled egg. Easy to digest.</div></div>
+          <div class="icard"><div class="icard-lbl">30–45 min before</div><div class="icard-val">Simple carb</div><div class="icard-note">A banana, some dates, or a small handful of raisins. Quick glucose.</div></div>
+          <div class="icard"><div class="icard-lbl">Right before</div><div class="icard-val">Hydrate only</div><div class="icard-note">250–500ml water. No heavy food in the last 30 minutes — you'll cramp.</div></div>
+        </div>
+        <div class="tip t-blush" style="margin-top:16px"><div class="tip-icon">🚫</div><div><div class="tip-head">What to AVOID before a game</div><div class="tip-body">Fried food, heavy curries, dairy (bloating), high-fibre foods (beans, raw veg), and anything new you've never eaten before a game. Stick to foods your stomach knows.</div></div></div>
+        <div class="tip t-sage"><div class="tip-icon">💡</div><div><div class="tip-head">The banana rule</div><div class="tip-body">A banana 45 minutes before is one of the most consistent performance foods there is. Natural sugars, potassium for muscle function, easy on the stomach. Almost every athlete uses this.</div></div></div>
+      </div>
+    </div>
+    <div id="sports-postgame" class="tab-panel">
+      <div class="info-sec">
+        <div class="info-title">Post-Game Recovery Nutrition</div>
+        <div class="rsteps">
+          <div class="rs"><div class="rs-num" style="background:var(--coral-l);color:var(--coral)">1</div><div><div class="rs-name">Rehydrate First (within 10 min)</div><div class="rs-tip">Water is the priority. Add a pinch of salt and sugar, or coconut water, to replace electrolytes. Don't wait until you're thirsty — you're already dehydrated.</div></div></div>
+          <div class="rs"><div class="rs-num" style="background:var(--coral-l);color:var(--coral)">2</div><div><div class="rs-name">Carbs + Protein Snack (within 30 min)</div><div class="rs-tip">Curd with banana, or milk and nuts, or peanut butter on toast. 3:1 ratio of carbs to protein for glycogen replenishment.</div></div></div>
+          <div class="rs"><div class="rs-num" style="background:var(--coral-l);color:var(--coral)">3</div><div><div class="rs-name">Full Recovery Meal (within 2 hours)</div><div class="rs-tip">Rice + dal + protein. Anti-inflammatory additions: turmeric, ginger, leafy greens. This is where recovery actually begins.</div></div></div>
+          <div class="rs"><div class="rs-num" style="background:var(--coral-l);color:var(--coral)">4</div><div><div class="rs-name">Sleep That Night</div><div class="rs-tip">Most muscle repair happens during sleep. Don't stay up late after an evening game. Your body is in repair mode — let it work.</div></div></div>
+        </div>
+      </div>
+    </div>
+    <div id="sports-bysport" class="tab-panel">
+      <div class="info-sec">
+        <div class="info-title">Nutrition Guide by Sport</div>
+        <div class="sg">
+          <div class="sc"><div class="sc-h"><div class="sc-em">⚽</div><div class="sc-n">Football / Soccer</div></div><div class="sc-div">Before (3–4 hrs)</div><div class="sc-item">Rice or pasta + grilled chicken + veg</div><div class="sc-item">Avoid heavy spices and oily food</div><div class="sc-div">Before (30–45 min)</div><div class="sc-item">Banana or 4–6 dates + 500ml water</div><div class="sc-div">After</div><div class="sc-item">Chocolate milk or banana + curd</div></div>
+          <div class="sc"><div class="sc-h"><div class="sc-em">🏏</div><div class="sc-n">Cricket</div></div><div class="sc-div">Before (long match day)</div><div class="sc-item">High-carb breakfast: oats, toast, eggs</div><div class="sc-item">Plenty of water throughout</div><div class="sc-div">During (breaks)</div><div class="sc-item">Fruits, nuts, coconut water. Avoid heavy lunch mid-match.</div><div class="sc-div">After</div><div class="sc-item">Protein-rich meal + electrolyte replenishment</div></div>
+          <div class="sc"><div class="sc-h"><div class="sc-em">🏀</div><div class="sc-n">Basketball</div></div><div class="sc-div">Before</div><div class="sc-item">Pasta / rice + lean protein 3 hrs out</div><div class="sc-item">Banana 30 min out</div><div class="sc-div">After</div><div class="sc-item">Protein shake or eggs + rice · Full meal within 2hrs</div></div>
+          <div class="sc"><div class="sc-h"><div class="sc-em">🏃</div><div class="sc-n">Running (5K+)</div></div><div class="sc-div">Before (2 hrs)</div><div class="sc-item">Toast + peanut butter + banana. Avoid dairy and high-fibre.</div><div class="sc-div">During (long runs)</div><div class="sc-item">Water every 20 min; energy gel at 45+ min mark</div><div class="sc-div">After</div><div class="sc-item">Chocolate milk (proven recovery drink) + full meal</div></div>
+          <div class="sc"><div class="sc-h"><div class="sc-em">🏸</div><div class="sc-n">Badminton</div></div><div class="sc-div">Before</div><div class="sc-item">Light meal 2hrs out: roti + dal. Banana 30 min before.</div><div class="sc-div">During</div><div class="sc-item">Small sips of water between sets</div><div class="sc-div">After</div><div class="sc-item">Rehydrate, then balanced meal</div></div>
+          <div class="sc"><div class="sc-h"><div class="sc-em">🤸</div><div class="sc-n">Gym / Weights</div></div><div class="sc-div">Before (1–2 hrs)</div><div class="sc-item">Oats + protein or boiled eggs + toast</div><div class="sc-item">Black coffee can enhance performance</div><div class="sc-div">After (within 30 min)</div><div class="sc-item">Protein shake or eggs + rice — most critical muscle-building window</div></div>
+        </div>
+      </div>
+    </div>
+    <div id="sports-hydration" class="tab-panel">
+      <div class="info-sec">
+        <div class="info-title">Hydration — The Most Underrated Performance Factor</div>
+        <p class="info-lead">Even mild dehydration (1–2% of body weight) reduces athletic performance by up to 10%.</p>
+        <div class="info-cards">
+          <div class="icard"><div class="icard-lbl">Daily baseline</div><div class="icard-val">3–4 L</div><div class="icard-note">More in heat, more on game days. Pale yellow urine = well hydrated.</div></div>
+          <div class="icard"><div class="icard-lbl">Before game</div><div class="icard-val">500ml</div><div class="icard-note">2 hours before. Another 250ml 30 min before. Don't chug right before.</div></div>
+          <div class="icard"><div class="icard-lbl">During game</div><div class="icard-val">150–250ml</div><div class="icard-note">Every 15–20 min. Small sips, not gulps. Avoid ice-cold water mid-game.</div></div>
+          <div class="icard"><div class="icard-lbl">After game</div><div class="icard-val">500ml–1L</div><div class="icard-note">With electrolytes. Coconut water or pinch of salt + sugar in water.</div></div>
+        </div>
+        <div class="tip t-sky" style="margin-top:16px"><div class="tip-icon">🥥</div><div><div class="tip-head">Coconut water is nature's sports drink</div><div class="tip-body">Natural electrolytes (potassium, sodium, magnesium) in ideal ratios. Far better than commercial sports drinks loaded with sugar and artificial flavouring.</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ MAKEUP ══════════ -->
+<div id="page-makeup" class="page">
+  <div class="inner-page">
+    <div class="inner-hero" style="background:var(--sky-l)">
+      <button class="back-btn" onclick="goHome()">← Back to DailyCare</button>
+      <div class="ih-text">
+        <span class="ih-tag" style="background:var(--sky);color:#fff">Makeup</span>
+        <h2 class="ih-title">Enhance.<br><em style="color:var(--sky)">Express. Enjoy.</em></h2>
+        <p class="ih-sub">Everyday looks, beginner tutorials, product guides and honest tips for every skill level.</p>
+      </div>
+      <div class="deco-emoji">💄</div>
+    </div>
+    <div class="ctabs">
+      <button class="tab-btn active" onclick="switchTab('makeup','everyday',this)">Everyday Looks</button>
+      <button class="tab-btn" onclick="switchTab('makeup','beginner',this)">Beginner Guide</button>
+      <button class="tab-btn" onclick="switchTab('makeup','products',this)">Starter Kit</button>
+      <button class="tab-btn" onclick="switchTab('makeup','tips',this)">Pro Tips</button>
+    </div>
+    <div id="makeup-everyday" class="tab-panel active">
+      <div class="info-sec">
+        <div class="info-title">3 Everyday Makeup Looks</div>
+        <div class="ml"><div class="ml-h"><div class="ml-em">🌿</div><div class="ml-n">5-Minute No-Makeup Makeup</div></div><ul class="ml-steps"><li><span class="sn">1</span>Moisturiser + SPF as your base. Let it absorb for 2 minutes.</li><li><span class="sn">2</span>Light concealer under eyes and on blemishes. Blend with fingers.</li><li><span class="sn">3</span>Tinted lip balm or sheer neutral gloss — close to your natural lip colour.</li><li><span class="sn">4</span>One coat of mascara on upper lashes only. Opens the eyes instantly.</li><li><span class="sn">5</span>Fill in brow gaps lightly with pencil or spoolie. Brows frame everything.</li></ul></div>
+        <div class="ml"><div class="ml-h"><div class="ml-em">☀️</div><div class="ml-n">Everyday Glam (15 minutes)</div></div><ul class="ml-steps"><li><span class="sn">1</span>Primer on T-zone or wherever you get shiny.</li><li><span class="sn">2</span>Light-medium coverage foundation or BB cream. Blend outward from centre.</li><li><span class="sn">3</span>Concealer under eyes, set with light powder.</li><li><span class="sn">4</span>Bronzer on temples, cheekbones, nose. Blush on the apples of the cheeks.</li><li><span class="sn">5</span>Neutral eyeshadow. Mascara top and bottom. Filled brows. Nude lip.</li></ul></div>
+        <div class="ml"><div class="ml-h"><div class="ml-em">🌙</div><div class="ml-n">Evening / Event Look (25 minutes)</div></div><ul class="ml-steps"><li><span class="sn">1</span>Full coverage foundation, blended well. Set with powder.</li><li><span class="sn">2</span>Contour along the jawline and sides of nose if you like structure.</li><li><span class="sn">3</span>Smoky eye OR bold lip — not both. Pick one statement.</li><li><span class="sn">4</span>Setting spray to lock everything in place for hours.</li><li><span class="sn">5</span>Highlighter on tops of cheekbones and the bow of the lip for glow.</li></ul></div>
+      </div>
+    </div>
+    <div id="makeup-beginner" class="tab-panel">
+      <div class="info-sec">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px">
+          <div class="info-title" style="margin:0;border:none;padding:0">If You're Starting From Zero</div>
+          <button class="bk-btn" onclick="toggleBookmark('Beginner Makeup Guide','makeup','Start with brows first, then mascara, then foundation. Blend everything. Less is more.',this)"><span class="bk-icon"></span> Save this</button>
+        </div>
+        <div class="rsteps">
+          <div class="rs"><div class="rs-num" style="background:var(--sky-l);color:var(--sky)">1</div><div><div class="rs-name">Learn brows first</div><div class="rs-tip">The most transformative thing you can do in 30 seconds. A well-groomed, lightly filled brow changes your whole face.</div></div></div>
+          <div class="rs"><div class="rs-num" style="background:var(--sky-l);color:var(--sky)">2</div><div><div class="rs-name">Master mascara</div><div class="rs-tip">Wiggle the wand at the base of lashes, then sweep upward. Don't pump the wand into the tube — it dries it out. One or two coats.</div></div></div>
+          <div class="rs"><div class="rs-num" style="background:var(--sky-l);color:var(--sky)">3</div><div><div class="rs-name">Get your foundation match right</div><div class="rs-tip">Test on your jawline, not your wrist. The right shade disappears. Go to a store and get colour matched properly.</div></div></div>
+          <div class="rs"><div class="rs-num" style="background:var(--sky-l);color:var(--sky)">4</div><div><div class="rs-name">Blend, blend, blend</div><div class="rs-tip">90% of makeup mistakes are blending mistakes. Use a damp beauty sponge for foundation. Hard lines are the enemy.</div></div></div>
+          <div class="rs"><div class="rs-num" style="background:var(--sky-l);color:var(--sky)">5</div><div><div class="rs-name">Watch tutorials for YOUR features</div><div class="rs-tip">Search for your specific eye shape and skin tone. Generic tutorials don't always translate — find creators who look like you.</div></div></div>
+        </div>
+      </div>
+    </div>
+    <div id="makeup-products" class="tab-panel">
+      <div class="info-sec">
+        <div class="info-title">Essential Starter Kit</div>
+        <table class="mtable">
+          <thead><tr><th>Product</th><th>What to look for</th><th>Budget tip</th></tr></thead>
+          <tbody>
+            <tr><td>SPF Moisturiser</td><td>SPF 30–50, non-comedogenic</td><td>Minimalist or Dot & Key are excellent and affordable</td></tr>
+            <tr><td>BB Cream / Foundation</td><td>Your exact shade matched on jawline</td><td>Maybelline Fit Me or L'Oreal True Match</td></tr>
+            <tr><td>Concealer</td><td>One shade lighter for under eyes; match for blemishes</td><td>NYX Bare With Me or Colorbar</td></tr>
+            <tr><td>Brow Pencil</td><td>Matches your brow hair exactly. Has a spoolie end.</td><td>Essence or NYX</td></tr>
+            <tr><td>Mascara</td><td>Lengthening for day. Not waterproof for daily use.</td><td>Maybelline Lash Sensational — a classic performer</td></tr>
+            <tr><td>Blush</td><td>Peachy-pink for most skin tones. Cream is beginner-friendly.</td><td>Colorbar cream blush</td></tr>
+            <tr><td>Lip product</td><td>Tinted balm daily. Neutral lipstick for events.</td><td>Lakme 9-to-5 or plain tinted Vaseline for daily</td></tr>
+            <tr><td>Setting Spray</td><td>Locks makeup in for hours. Worth it for events.</td><td>NYX makes a solid budget version</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div id="makeup-tips" class="tab-panel">
+      <div class="info-sec">
+        <div class="info-title">Tips That Make a Real Difference</div>
+        <div class="tip t-sky"><div class="tip-icon">💧</div><div><div class="tip-head">Damp sponge changes everything</div><div class="tip-body">Apply foundation with a damp (not wet) beauty blender for a natural, skin-like finish. This one switch elevates your base dramatically.</div></div></div>
+        <div class="tip t-sage"><div class="tip-icon">🌡️</div><div><div class="tip-head">Warm products before applying</div><div class="tip-body">Rub cream products between your fingers for a second before applying — they blend into skin much more naturally.</div></div></div>
+        <div class="tip t-blush"><div class="tip-icon">🔴</div><div><div class="tip-head">Lipstick as blush hack</div><div class="tip-body">Tap a cream lipstick on the apple of your cheek and blend out for a monochromatic, natural-looking flush. Works beautifully with mauve and berry tones on Indian skin.</div></div></div>
+        <div class="tip t-violet"><div class="tip-icon">👁️</div><div><div class="tip-head">White liner on the waterline</div><div class="tip-body">A white kohl pencil on your lower waterline makes eyes look bigger and more awake instantly. One of the best low-effort high-impact tricks.</div></div></div>
+        <div class="tip t-gold"><div class="tip-icon">✨</div><div><div class="tip-head">Less is almost always more</div><div class="tip-body">Most beginner mistakes come from using too much product. Start with less than you think you need. You can always build up — you can't easily take away.</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── SEARCH DATA ──
+const searchData=[
+  {cat:'Workout',title:'7-Day Beginner Workout Plan',preview:'Full body, cardio, HIIT and rest — no gym needed',page:'workout',tab:'plans'},
+  {cat:'Workout',title:'20-Min HIIT Fat Burn Circuit',preview:'40s on, 20s rest — Jump squats, push-ups, mountain climbers',page:'workout',tab:'hiit'},
+  {cat:'Workout',title:'Strength Training Principles',preview:'Progressive overload, compound movements, form over weight',page:'workout',tab:'strength'},
+  {cat:'Workout',title:'Recovery & Sleep Guide',preview:'7–9 hours sleep, 3–4L water, 30–60 min post-workout protein window',page:'workout',tab:'recovery'},
+  {cat:'Workout',title:'Beginners Fitness Roadmap',preview:'Week 1: walk daily. Week 3: bodyweight. Week 5: structure.',page:'workout',tab:'beginner'},
+  {cat:'Food',title:'Healthy Meal Ideas by Time of Day',preview:'Breakfast to dinner — clean Indian meal formulas that work',page:'food',tab:'meals'},
+  {cat:'Food',title:'Understanding Macros',preview:'Protein, carbs, fats and fibre — how much you need daily',page:'food',tab:'macros'},
+  {cat:'Food',title:'Sunday Meal Prep Routine',preview:'90 minutes, entire week sorted — grains, protein, veg, masala base',page:'food',tab:'prep'},
+  {cat:'Food',title:'Healthy Swaps Guide',preview:'White rice → brown rice. Fried snacks → makhana. Cola → nimbu paani.',page:'food',tab:'swaps'},
+  {cat:'Skincare',title:'Morning Skincare Routine',preview:'Cleanser, Vitamin C, Moisturiser, SPF — in that order',page:'skincare',tab:'morning'},
+  {cat:'Skincare',title:'Night Skincare Routine',preview:'Double cleanse, exfoliate 2-3x/week, treatment serum, night cream',page:'skincare',tab:'night'},
+  {cat:'Skincare',title:'Skincare Ingredients Cheat Sheet',preview:'Niacinamide, retinol, hyaluronic acid, vitamin C — what they do',page:'skincare',tab:'ingredients'},
+  {cat:'Skincare',title:'Finding Your Skin Type',preview:'Oily, dry, combination, sensitive — how to identify yours',page:'skincare',tab:'skintypes'},
+  {cat:'Outfit',title:'Daily Outfit Formulas',preview:'6 foolproof outfits: casual, smart casual, office, evening, sporty',page:'outfit',tab:'daily'},
+  {cat:'Outfit',title:'10 Wardrobe Basics',preview:'White tee, fitted jeans, white sneakers, blazer and more',page:'outfit',tab:'basics'},
+  {cat:'Outfit',title:'What to Wear by Occasion',preview:'College, office, wedding, date night — exact outfit formulas',page:'outfit',tab:'occasions'},
+  {cat:'Outfit',title:'Style Rules That Matter',preview:'Fit beats everything. 3-colour rule. Spend on shoes and bags.',page:'outfit',tab:'tips'},
+  {cat:'Sports',title:'Pre-Game Nutrition Guide',preview:'3-4hrs: full meal. 30-45min: banana. Right before: water only.',page:'sports',tab:'pregame'},
+  {cat:'Sports',title:'Post-Game Recovery Nutrition',preview:'Rehydrate, 3:1 carbs to protein, full meal within 2 hours',page:'sports',tab:'postgame'},
+  {cat:'Sports',title:'Sports Nutrition by Sport',preview:'Football, cricket, basketball, running, badminton, gym',page:'sports',tab:'bysport'},
+  {cat:'Sports',title:'Hydration Science Guide',preview:'3-4L daily, 500ml before game, 150-250ml every 20 min during',page:'sports',tab:'hydration'},
+  {cat:'Makeup',title:'3 Everyday Makeup Looks',preview:'5-min no-makeup, 15-min everyday glam, 25-min evening look',page:'makeup',tab:'everyday'},
+  {cat:'Makeup',title:'Beginner Makeup Guide',preview:'Start with brows, then mascara, then foundation — blend everything',page:'makeup',tab:'beginner'},
+  {cat:'Makeup',title:'Makeup Starter Kit',preview:'Foundation, concealer, mascara, blush, brow pencil — budget picks',page:'makeup',tab:'products'},
+  {cat:'Makeup',title:'Pro Makeup Tips',preview:'Damp sponge, warm products, lipstick as blush, white liner hack',page:'makeup',tab:'tips'},
+];
+
+function doSearch(q){
+  const box=document.getElementById('search-results');
+  if(!q||q.length<2){box.style.display='none';return}
+  const res=searchData.filter(d=>d.title.toLowerCase().includes(q.toLowerCase())||d.preview.toLowerCase().includes(q.toLowerCase())||d.cat.toLowerCase().includes(q.toLowerCase()));
+  if(!res.length){box.innerHTML='<div class="sr-item"><div class="sr-title" style="color:var(--ink3)">No results found</div></div>';box.style.display='block';return}
+  box.innerHTML=res.slice(0,6).map(r=>`<div class="sr-item" onclick="goToResult('${r.page}','${r.tab}')"><div class="sr-cat">${r.cat}</div><div class="sr-title">${r.title}</div><div class="sr-preview">${r.preview}</div></div>`).join('');
+  box.style.display='block';
+}
+function goToResult(page,tab){
+  document.getElementById('global-search').value='';
+  closeSearch();
+  showPage(page);
+  setTimeout(()=>{
+    const btn=document.querySelector(`#page-${page} .tab-btn`);
+    const panel=document.getElementById(`${page}-${tab}`);
+    if(panel){
+      document.querySelectorAll(`#page-${page} .tab-panel`).forEach(p=>p.classList.remove('active'));
+      document.querySelectorAll(`#page-${page} .tab-btn`).forEach(b=>b.classList.remove('active'));
+      panel.classList.add('active');
+      const idx=[...document.querySelectorAll(`#page-${page} .tab-btn`)].findIndex(b=>b.onclick&&b.onclick.toString().includes(tab));
+      if(idx>=0)document.querySelectorAll(`#page-${page} .tab-btn`)[idx].classList.add('active');
+    }
+  },100);
+}
+function closeSearch(){document.getElementById('search-results').style.display='none'}
+
+// ── DARK MODE ──
+function toggleDark(){
+  const h=document.documentElement;
+  const isDark=h.getAttribute('data-theme')==='dark';
+  h.setAttribute('data-theme',isDark?'light':'dark');
+  document.getElementById('dark-btn').textContent=isDark?'🌙':'☀️';
+  localStorage.setItem('dc-theme',isDark?'light':'dark');
+}
+const savedTheme=localStorage.getItem('dc-theme');
+if(savedTheme){document.documentElement.setAttribute('data-theme',savedTheme);document.getElementById('dark-btn').textContent=savedTheme==='dark'?'☀️':'🌙'}
+
+// ── PAGE NAVIGATION ──
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(id==='bookmarks')renderBookmarks();
+  if(id==='tracker')renderTracker();
+  if(id==='quiz')initQuiz();
+  if(id==='ai')initAI();
+}
+function goHome(){showPage('home')}
+function scrollToBento(){document.getElementById('explore-sec').scrollIntoView({behavior:'smooth'})}
+
+// ── TABS ──
+function switchTab(page,tab,btn){
+  document.querySelectorAll(`#page-${page} .tab-panel`).forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll(`#page-${page} .tab-btn`).forEach(b=>b.classList.remove('active'));
+  document.getElementById(`${page}-${tab}`).classList.add('active');
+  if(btn)btn.classList.add('active');
+}
+
+// ── TOAST ──
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+// ── BOOKMARKS ──
+function getBookmarks(){try{return JSON.parse(localStorage.getItem('dc-bookmarks')||'[]')}catch{return[]}}
+function saveBookmarks(bks){localStorage.setItem('dc-bookmarks',JSON.stringify(bks))}
+function toggleBookmark(name,cat,text,btn){
+  let bks=getBookmarks();
+  const idx=bks.findIndex(b=>b.name===name);
+  if(idx>=0){bks.splice(idx,1);btn.classList.remove('saved');showToast('Removed from saved tips')}
+  else{bks.push({name,cat,text,id:Date.now()});btn.classList.add('saved');showToast('Saved to your library ♡')}
+  saveBookmarks(bks);
+  // sync all matching buttons
+  document.querySelectorAll('.bk-btn').forEach(b=>{
+    if(b.getAttribute('onclick')&&b.getAttribute('onclick').includes(name.replace(/'/g,"\\'"))){
+      bks.find(x=>x.name===name)?b.classList.add('saved'):b.classList.remove('saved');
+    }
+  });
+}
+function renderBookmarks(){
+  const bks=getBookmarks();
+  const el=document.getElementById('bookmarks-content');
+  if(!bks.length){
+    el.innerHTML=`<div class="empty-state"><div class="empty-icon">♡</div><p class="empty-msg">You haven't saved anything yet.<br>Explore the categories and tap <strong>Save this</strong> on tips you love.</p><br><button class="btn-p" onclick="goHome()">Start exploring</button></div>`;
+    return;
+  }
+  const cats=[...new Set(bks.map(b=>b.cat))];
+  el.innerHTML=cats.map(cat=>`
+    <h3 style="font-family:'Playfair Display',serif;font-size:18px;font-weight:700;margin-bottom:14px;margin-top:28px;text-transform:capitalize">${cat}</h3>
+    <div class="bk-grid">${bks.filter(b=>b.cat===cat).map(b=>`
+      <div class="bk-card">
+        <div class="bk-cat">${b.cat}</div>
+        <div class="bk-name">${b.name}</div>
+        <div class="bk-text">${b.text}</div>
+        <button class="bk-remove" onclick="removeBookmark(${b.id})" title="Remove">✕</button>
+      </div>`).join('')}
+    </div>`).join('');
+  // sync save buttons
+  document.querySelectorAll('.bk-btn').forEach(btn=>{
+    const oc=btn.getAttribute('onclick')||'';
+    const match=bks.find(b=>oc.includes(b.name.replace(/'/g,"\\'")));
+    match?btn.classList.add('saved'):btn.classList.remove('saved');
+  });
+}
+function removeBookmark(id){
+  let bks=getBookmarks();
+  bks=bks.filter(b=>b.id!==id);
+  saveBookmarks(bks);
+  renderBookmarks();
+  showToast('Removed from saved tips');
+}
+
+// ── TRACKER ──
+const TRACKER_DATA=[
+  {key:'water',label:'Water Intake',unit:'glasses (of 8)',goal:8,emoji:'💧',color:var_sky()},
+  {key:'workout',label:'Workout Minutes',unit:'minutes today',goal:30,emoji:'💪',color:var_sage()},
+  {key:'sleep',label:'Sleep Hours',unit:'hours last night',goal:8,emoji:'😴',color:var_violet()},
+  {key:'steps',label:'Steps Today',unit:'steps',goal:8000,emoji:'🚶',color:var_gold()},
+];
+function var_sage(){return getComputedStyle(document.documentElement).getPropertyValue('--sage').trim()||'#4A7C59'}
+function var_sky(){return getComputedStyle(document.documentElement).getPropertyValue('--sky').trim()||'#5A82A6'}
+function var_violet(){return getComputedStyle(document.documentElement).getPropertyValue('--violet').trim()||'#7B5EA7'}
+function var_gold(){return getComputedStyle(document.documentElement).getPropertyValue('--gold').trim()||'#C49A3C'}
+
+const HABITS=['Morning Skincare','Take SPF','Drink 8 glasses','Workout','Eat vegetables','8 hrs sleep','Evening Skincare'];
+const DAYS=['M','T','W','T','F','S','S'];
+
+function getTrackerVals(){try{return JSON.parse(localStorage.getItem('dc-tracker')||'{}')}catch{return{}}}
+function saveTrackerVals(v){localStorage.setItem('dc-tracker',JSON.stringify(v))}
+function getHabitData(){try{return JSON.parse(localStorage.getItem('dc-habits')||'{}')}catch{return{}}}
+function saveHabitData(d){localStorage.setItem('dc-habits',JSON.stringify(d))}
+
+function renderTracker(){
+  document.getElementById('today-date').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});
+  const vals=getTrackerVals();
+  const cards=document.getElementById('tracker-cards');
+  cards.innerHTML=TRACKER_DATA.map(t=>{
+    const v=vals[t.key]||0;
+    const pct=Math.min(100,Math.round(v/t.goal*100));
+    return`<div class="tracker-card">
+      <div class="tc-label">${t.emoji} ${t.label}</div>
+      <div class="tc-value">${v}<span class="tc-unit"> / ${t.goal} ${t.unit}</span></div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+      <div class="tc-controls">
+        <button class="tc-btn" onclick="adjustTracker('${t.key}',-1)">−</button>
+        <span style="font-size:12px;color:var(--ink3)">${pct}% of goal</span>
+        <button class="tc-btn" onclick="adjustTracker('${t.key}',1)">+</button>
+      </div>
+    </div>`;
+  }).join('');
+  renderHabits();
+}
+function adjustTracker(key,delta){
+  const vals=getTrackerVals();
+  const d=TRACKER_DATA.find(t=>t.key===key);
+  vals[key]=Math.max(0,(vals[key]||0)+delta);
+  if(d&&vals[key]>=d.goal)showToast(`${d.emoji} ${d.label} goal reached!`);
+  saveTrackerVals(vals);renderTracker();
+}
+function renderHabits(){
+  const hd=getHabitData();
+  const week=getWeekKey();
+  const el=document.getElementById('habit-list');
+  el.innerHTML=HABITS.map((h,hi)=>{
+    const hkey=`${week}-${hi}`;
+    const days=hd[hkey]||[];
+    return`<div class="habit-item">
+      <span class="habit-name">${h}</span>
+      <div class="habit-check">${DAYS.map((d,di)=>`<div class="day-dot ${days.includes(di)?'done':''}" onclick="toggleHabit(${hi},${di})" title="${d}">${d}</div>`).join('')}</div>
+    </div>`;
+  }).join('');
+}
+function toggleHabit(hi,di){
+  const hd=getHabitData();const week=getWeekKey();const hkey=`${week}-${hi}`;
+  const days=hd[hkey]||[];const idx=days.indexOf(di);
+  if(idx>=0)days.splice(idx,1);else days.push(di);
+  hd[hkey]=days;saveHabitData(hd);renderHabits();
+}
+function getWeekKey(){
+  const d=new Date();const jan1=new Date(d.getFullYear(),0,1);
+  return`${d.getFullYear()}-W${Math.ceil(((d-jan1)/86400000+jan1.getDay()+1)/7)}`;
+}
+
+// ── MARQUEE ──
+const mqItems=['Workout Plans','Meal Prep Ideas','Skincare Routines','Daily Outfits','Sports Nutrition','Makeup Looks','Healthy Recipes','Pre-Game Fuel','Post-Workout Recovery','Style Guides','Hydration Tips','Habit Tracker','Ingredient Guides','Wardrobe Basics','HIIT Circuits'];
+const mq=document.getElementById('mq');
+[...mqItems,...mqItems].forEach(t=>{const s=document.createElement('span');s.className='mi';s.innerHTML=`<span class="mdot"></span>${t}`;mq.appendChild(s)});
+
+// ── QUIZ ──
+const quizQuestions=[
+  {q:"What's your main goal right now?",opts:["Get fitter and stronger","Eat healthier","Improve my skin","Level up my style","Perform better in sports","All of the above"],key:'goal'},
+  {q:"How would you describe your current lifestyle?",opts:["Very active — I work out regularly","Somewhat active — I walk and move","Mostly sedentary — desk job or student","Starting fresh — haven't been active"],key:'activity'},
+  {q:"What's your skin type?",opts:["Oily — shiny by midday","Dry — feels tight","Combination — oily T-zone, dry cheeks","Sensitive — reacts easily","Not sure yet"],key:'skin'},
+  {q:"How much time do you have for a daily routine?",opts:["5–10 minutes only","15–20 minutes","30–45 minutes","As long as it takes"],key:'time'},
+  {q:"What's your style vibe?",opts:["Clean and minimal","Bold and trendy","Comfortable and relaxed","Mix of everything"],key:'style'},
+];
+const quizResults={
+  'Get fitter and stronger':{emoji:'💪',type:'The Athlete',desc:'Your whole routine should support physical performance. Prioritise workout structure, recovery nutrition, pre-game fuelling, and sleep.',recs:[{l:'Start here',v:'7-Day Beginner Workout Plan'},{l:'Fuel right',v:'Pre-Game Nutrition Guide'},{l:'Track it',v:'Open Daily Tracker'},{l:'Eat for gains',v:'Protein & Macros Guide'}]},
+  'Eat healthier':{emoji:'🥗',type:'The Nourished One',desc:'Food is your focus. Clean up your meals, understand macros, and build a meal prep habit that makes eating well effortless.',recs:[{l:'Start here',v:'Healthy Meal Ideas'},{l:'Learn this',v:'Understanding Macros'},{l:'Save time',v:'Sunday Meal Prep'},{l:'Quick wins',v:'Healthy Food Swaps'}]},
+  'Improve my skin':{emoji:'🧴',type:'The Glow Getter',desc:'Consistency is everything in skincare. A simple, evidence-based routine will outperform 10 random products every time.',recs:[{l:'Start here',v:'Morning Skincare Routine'},{l:'Evening ritual',v:'Night Skincare Routine'},{l:'Decode labels',v:'Ingredients Cheat Sheet'},{l:'Know yourself',v:'Find Your Skin Type'}]},
+  'Level up my style':{emoji:'👗',type:'The Style Editor',desc:'Style is communication. Build a wardrobe that works for your actual life — not an imaginary one.',recs:[{l:'Start here',v:'10 Wardrobe Basics'},{l:'Daily looks',v:'Outfit Formulas'},{l:'Dress smart',v:'What to Wear Where'},{l:'Rules that matter',v:'Style Tips'}]},
+  'Perform better in sports':{emoji:'⚽',type:'The Game Changer',desc:'Nutrition, hydration, and recovery are your performance edge. Most amateur athletes underestimate all three.',recs:[{l:'Start here',v:'Pre-Game Nutrition'},{l:'Recover faster',v:'Post-Game Recovery'},{l:'Your sport',v:'Sports Nutrition by Sport'},{l:'Stay hydrated',v:'Hydration Guide'}]},
+  'All of the above':{emoji:'✨',type:'The Full Package',desc:'You want it all — and that\'s completely valid. DailyCare was literally built for you. Start with your daily tracker and build from there.',recs:[{l:'Start here',v:'Daily Habit Tracker'},{l:'Morning',v:'5-Step Morning Skincare'},{l:'Evening',v:'Sunday Meal Prep'},{l:'Move',v:'Beginner Workout Roadmap'}]},
+};
+let quizAnswers={},quizStep=0;
+function initQuiz(){quizAnswers={};quizStep=0;renderQuiz();}
+function renderQuiz(){
+  const c=document.getElementById('quiz-container');
+  if(quizStep>=quizQuestions.length){showQuizResult(c);return;}
+  const q=quizQuestions[quizStep];
+  const pct=Math.round((quizStep/quizQuestions.length)*100);
+  c.innerHTML=`
+    <div class="quiz-progress"><div class="quiz-progress-fill" style="width:${pct}%"></div></div>
+    <div style="font-size:11px;color:var(--ink3);margin-bottom:20px">Question ${quizStep+1} of ${quizQuestions.length}</div>
+    <div class="quiz-q">${q.q}</div>
+    <div class="quiz-options">${q.opts.map((o,i)=>`<button class="qopt" onclick="answerQuiz('${q.key}','${o}',this)">${o}</button>`).join('')}</div>`;
+}
+function answerQuiz(key,val,btn){
+  quizAnswers[key]=val;
+  btn.classList.add('selected');
+  setTimeout(()=>{quizStep++;renderQuiz();},300);
+}
+function showQuizResult(c){
+  const goal=quizAnswers.goal||'All of the above';
+  const res=quizResults[goal]||quizResults['All of the above'];
+  c.innerHTML=`<div class="quiz-result">
+    <div class="qr-emoji">${res.emoji}</div>
+    <div class="qr-type">You are ${res.type}</div>
+    <p class="qr-desc">${res.desc}</p>
+    <div class="qr-recs">${res.recs.map(r=>`<div class="qr-rec"><div class="qr-rec-lbl">${r.l}</div><div class="qr-rec-val">${r.v}</div></div>`).join('')}</div>
+    <br><div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px">
+      <button class="btn-p" onclick="goHome();setTimeout(()=>document.getElementById('explore-sec').scrollIntoView({behavior:'smooth'}),200)">Explore DailyCare →</button>
+      <button class="btn-o" onclick="initQuiz()">Retake quiz</button>
+    </div>
+  </div>`;
+}
+
+// ── AI CHAT ──
+const aiKnowledge=[
+  {keys:['workout','exercise','gym','fitness','train'],response:"For workouts, DailyCare recommends starting with 3 full-body sessions per week if you're a beginner. Focus on compound movements (squats, push-ups, rows) and aim for progressive overload — slightly harder each week. Our 7-day beginner plan is a great starting point. Want me to guide you there?"},
+  {keys:['hiit','cardio','fat','burn','lose weight'],response:"HIIT is one of the most effective fat-burning approaches — try 40s on, 20s rest for 4 rounds: jump squats → push-ups → mountain climbers → high knees → burpees. Max 3 sessions per week. Your body needs 48 hours to recover between HIIT sessions. Pair it with a protein-rich diet for best results."},
+  {keys:['protein','muscle','strength','weight'],response:"For muscle growth, aim for 1.6–2.2g of protein per kg of body weight on training days. Great Indian sources: eggs, chicken, dal, paneer, curd, fish. Eat protein within 30–60 minutes after your workout — this is the critical muscle-repair window."},
+  {keys:['skin','skincare','acne','pores','glow','moisturiser','spf','sunscreen'],response:"The single most impactful skincare step? SPF every single day — even indoors, even cloudy. UV damage causes 80% of visible ageing. For a morning routine: cleanser → Vitamin C → moisturiser → SPF. For night: double cleanse → treatment serum (niacinamide, retinol, or hyaluronic acid) → night cream."},
+  {keys:['niacinamide','retinol','vitamin c','hyaluronic','glycolic','salicylic','ingredient'],response:"Ingredient guide: Niacinamide = pores + brightness (AM or PM). Vitamin C = brightening + antioxidant (AM only). Retinol = anti-ageing cell turnover (PM only, start slow). Hyaluronic Acid = hydration (AM & PM). Salicylic Acid = acne + clogged pores (PM, 2-3x/week). Never mix retinol and AHA/BHA on the same night."},
+  {keys:['food','eat','meal','diet','nutrition','recipe','healthy'],response:"DailyCare's food philosophy: don't demonise Indian food! Dal, roti, rice, sabzi is a genuinely balanced meal — the issue is portion sizes and deep-frying, not the ingredients. For a solid daily structure: protein + complex carbs at breakfast, balanced lunch, light protein-heavy dinner. Avoid eating within 2 hours of sleeping."},
+  {keys:['football','cricket','basketball','running','sport','game','match'],response:"Pre-game timing is everything: 3–4 hours before = full meal (rice + dal + protein). 30–45 min before = banana or 4–6 dates. Right before = water only. Never eat heavy fried food before playing. After the game: rehydrate within 10 min, then carbs + protein within 30 min (banana + curd works perfectly)."},
+  {keys:['hydration','water','drink','dehydrated','electrolyte'],response:"Drink 3–4 litres of water daily. On game days, drink 500ml 2 hours before, 250ml 30 min before, and 150–250ml every 15–20 minutes during play. After the game, rehydrate with coconut water or add a pinch of salt and sugar to water — it's nature's electrolyte drink. Pale yellow urine = well hydrated."},
+  {keys:['outfit','style','wear','clothes','fashion','wardrobe'],response:"Style tip: fit beats everything. A ₹300 tee that fits you perfectly beats a ₹3000 designer piece that doesn't. Build around 10 basics: white tee, well-fitted jeans, white sneakers, black trousers, neutral blazer, classic kurta, midi dress, good bag, flat shoes, one statement piece. Everything mixes — getting dressed becomes effortless."},
+  {keys:['makeup','foundation','mascara','brow','concealer','blush','lipstick'],response:"Beginner makeup order: brows first (most transformative step in 30 seconds), then mascara (wiggle at base, sweep up), then concealer, then foundation (always blend with a damp sponge). Key rule: less is almost always more — you can build up but you can't take away. What specific look or product can I help with?"},
+  {keys:['sleep','rest','recovery','tired'],response:"Sleep is genuinely your best recovery tool. Aim for 7–9 hours. Most muscle growth and skin repair happens during deep sleep. Cortisol (stress hormone) breaks down collagen and muscle — poor sleep shows on your face and in your performance. Try sleeping at a consistent time and avoiding screens 30 minutes before bed."},
+  {keys:['hello','hi','hey','start','help'],response:"Hi! I'm the DailyCare assistant. I can help you with anything across fitness, food, skincare, style, sports nutrition, or makeup. What's on your mind today?"},
+];
+
+function initAI(){
+  const msgs=document.getElementById('ai-msgs');
+  if(msgs.children.length>0)return;
+  addMsg('ai',"Hi! I'm the DailyCare assistant. Ask me anything about workouts, food, skincare, outfits, makeup, or sports nutrition. I'm here to help! 🌿");
+  const quick=document.getElementById('ai-quick');
+  ['What should I eat before a match?','Best morning skincare routine?','How do I start working out?','What makeup should a beginner buy?'].forEach(q=>{
+    const chip=document.createElement('button');chip.className='quick-chip';chip.textContent=q;chip.onclick=()=>{document.getElementById('ai-input').value=q;sendAI()};quick.appendChild(chip);
+  });
+}
+
+function addMsg(role,text){
+  const msgs=document.getElementById('ai-msgs');
+  const div=document.createElement('div');div.className=`msg ${role}`;
+  const now=new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+  div.innerHTML=`<div class="msg-bubble">${text}</div><div class="msg-time">${now}</div>`;
+  msgs.appendChild(div);msgs.scrollTop=msgs.scrollHeight;
+}
+function addTyping(){
+  const msgs=document.getElementById('ai-msgs');
+  const div=document.createElement('div');div.className='msg ai';div.id='typing-ind';
+  div.innerHTML='<div class="msg-bubble"><div class="typing"><span></span><span></span><span></span></div></div>';
+  msgs.appendChild(div);msgs.scrollTop=msgs.scrollHeight;
+}
+function removeTyping(){const t=document.getElementById('typing-ind');if(t)t.remove();}
+
+function sendAI(){
+  const inp=document.getElementById('ai-input');
+  const q=inp.value.trim();if(!q)return;
+  addMsg('user',q);inp.value='';
+  addTyping();
+  setTimeout(()=>{
+    removeTyping();
+    const lower=q.toLowerCase();
+    let resp="That's a great question! DailyCare covers this across our content. I'd suggest exploring the relevant category for detailed guides — or you can ask me something more specific and I'll pull the right info for you.";
+    for(const k of aiKnowledge){if(k.keys.some(kw=>lower.includes(kw))){resp=k.response;break;}}
+    addMsg('ai',resp);
+  },900+Math.random()*600);
+}
+
+// ── SYNC BOOKMARK BUTTON STATES ON LOAD ──
+window.addEventListener('DOMContentLoaded',()=>{
+  const bks=getBookmarks();
+  document.querySelectorAll('.bk-btn').forEach(btn=>{
+    const oc=btn.getAttribute('onclick')||'';
+    const match=bks.find(b=>oc.includes(b.name.replace(/'/g,"\\'")));
+    if(match)btn.classList.add('saved');
+  });
+});
+</script>
+</body>
+</html>

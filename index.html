@@ -1,0 +1,616 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DailyCare | AI Wellness Styler</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <h1>DailyCare Supermarket</h1>
+            <p>All your daily lifestyle essentials in one place. Ask about workouts, meals, skincare, outfits, sports fuel and get curated next steps fast.</p>
+            <div style="display:flex; gap:10px; align-items:center; margin-top:8px;">
+                <span style="font-size:0.9rem; color:#475569;">🌟 Goal:</span>
+                <span style="font-size:0.9rem; color:#334155;">Help you act, not search — with data + experience-based confidence.</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" aria-live="polite" aria-atomic="true">
+        <section class="section" aria-labelledby="query-heading">
+            <h2 id="query-heading">DailyCare Supermarket Search</h2>
+            <p>Ask anything for your day-to-day living and we will suggest workouts, healthy meals, skincare, outfits, and sport performance strategy.</p>
+            <div class="form-row" style="grid-template-columns: 1fr auto auto; gap: 8px; align-items: center;">
+                <label for="query-input" class="sr-only">Search query</label>
+                <input id="query-input" type="text" placeholder="e.g. pre-football meal + hydration plan" aria-label="Search your daily needs">
+                <button type="button" id="query-button">Find for me</button>
+                <button type="button" id="refresh-button" style="background:#6b7280;">Refresh</button>
+            </div>
+            <div style="display:flex; gap:12px; margin-top:12px;">
+                <button class="mini-pill" data-cat="fitness">Fitness</button>
+                <button class="mini-pill" data-cat="nutrition">Nutrition</button>
+                <button class="mini-pill" data-cat="grooming">Grooming</button>
+                <button class="mini-pill" data-cat="style">Style</button>
+            </div>
+            <div id="query-result" class="result-panel hidden" role="region" aria-live="polite"></div>
+        </section>
+
+        <section class="section" aria-labelledby="fitness-heading">
+            <h2 id="fitness-heading">Fitness Hub</h2>
+            <p>Select your activity to get an instant custom diet plan.</p>
+
+            <div class="form-row">
+                <label for="sport-select" class="sr-only">Choose sport</label>
+                <select id="sport-select" aria-label="Choose sport or activity">
+                    <option value="gym">Gym / Weightlifting</option>
+                    <option value="cricket">Cricket</option>
+                    <option value="football">Football</option>
+                    <option value="yoga">Yoga</option>
+                    <option value="running">Running</option>
+                    <option value="swimming">Swimming</option>
+                    <option value="basketball">Basketball</option>
+                    <option value="badminton">Badminton</option>
+                    <option value="boxing">Boxing</option>
+                    <option value="cycling">Cycling</option>
+                    <option value="dance">Dance / Zumba</option>
+                    <option value="hiking">Hiking</option>
+                    <option value="volleyball">Volleyball</option>
+                    <option value="tennis">Tennis</option>
+                    <option value="crossfit">CrossFit</option>
+                </select>
+                <button type="button" id="fitness-button">Get Plan</button>
+            </div>
+
+            <div id="fitness-result" class="result-panel hidden" role="region" aria-live="polite"></div>
+        </section>
+
+        <section class="section" aria-labelledby="grooming-heading">
+            <h2 id="grooming-heading">Grooming Lab</h2>
+            <p>Select your skin profile to get an approved daily routine.</p>
+
+            <div class="form-row">
+                <label for="skin-select" class="sr-only">Choose skin type</label>
+                <select id="skin-select">
+                    <option value="normal">Normal / Combination</option>
+                    <option value="oily">Oily / Acne Prone</option>
+                    <option value="dry">Dry / Sensitive</option>
+                    <option value="sensitive">Sensitive</option>
+                    <option value="aging">Aging / Mature</option>
+                    <option value="sun_damaged">Sun Damaged</option>
+                </select>
+                <button type="button" id="grooming-button">Generate Routine</button>
+            </div>
+
+            <div id="grooming-result" class="result-panel hidden" role="region" aria-live="polite"></div>
+        </section>
+
+        <section class="section" aria-labelledby="style-heading">
+            <h2 id="style-heading">Style Studio</h2>
+            <p>Select occasion and gender for curated outfit ideas.</p>
+
+            <div class="form-row">
+                <label for="occasion-select" class="sr-only">Choose occasion</label>
+                <select id="occasion-select">
+                    <option value="gym">Gym</option>
+                    <option value="party">Party</option>
+                    <option value="formal">Formal</option>
+                    <option value="wedding">Wedding</option>
+                    <option value="beach">Beach</option>
+                    <option value="travel">Travel</option>
+                </select>
+
+                <label for="gender-select" class="sr-only">Choose gender</label>
+                <select id="gender-select">
+                    <option value="female">Female</option>
+                    <option value="male">Male</option>
+                    <option value="unisex">Unisex</option>
+                </select>
+
+                <button type="button" id="style-button">Find Outfit</button>
+            </div>
+
+            <div id="style-result" class="result-panel hidden" role="region" aria-live="polite"></div>
+        </section>
+
+        <div id="general-message" class="alert hidden" role="status"></div>
+    </main>
+
+    <script type="module">
+        const firebaseConfig = {
+            apiKey: "AIzaSyAKizHLqIVV5lc5fEB0xGCdtCyf3Ib2tMg",
+            authDomain: "dailycare-db.firebaseapp.com",
+            databaseURL: "https://dailycare-db-default-rtdb.firebaseio.com",
+            projectId: "dailycare-db",
+            storageBucket: "dailycare-db.firebasestorage.app",
+            messagingSenderId: "684316840159",
+            appId: "1:684316840159:web:23574cd97e32852403596a",
+            measurementId: "G-20BY3CQLMN"
+        };
+
+        let dbRef = null;
+        const initFirebase = async () => {
+            try {
+                const firebaseApp = await import("https://www.gstatic.com/firebasejs/9.6.1/firebase-app.js");
+                const firebaseDB = await import("https://www.gstatic.com/firebasejs/9.6.1/firebase-database.js");
+                const app = firebaseApp.initializeApp(firebaseConfig);
+                return firebaseDB.ref(firebaseDB.getDatabase(app));
+            } catch (err) {
+                console.warn('Firebase dynamic import failed, using fallback data:', err);
+                return null;
+            }
+        };
+
+        initFirebase().then((ref) => { dbRef = ref; });
+
+        const fallbackData = {
+            fitness: {
+                gym: {
+                    pre: {
+                        img: "https://images.unsplash.com/photo-1554284126-aa88f22d8d9f?auto=format&fit=crop&w=900&q=80",
+                        title: "Pre-workout Meal",
+                        desc: "Oats with banana, protein shake, and water to fuel your lift."
+                    },
+                    post: {
+                        img: "https://images.unsplash.com/photo-1571019613918-7218c92a9ae8?auto=format&fit=crop&w=900&q=80",
+                        title: "Post-workout Recovery",
+                        desc: "Grilled chicken, brown rice, and green vegetables with hydration."
+                    }
+                },
+                cricket: {
+                    pre: {
+                        img: "https://images.unsplash.com/photo-1546484959-1e0f39d753f4?auto=format&fit=crop&w=900&q=80",
+                        title: "Cricket Pre-game Snack",
+                        desc: "Banana, sandwich and electrolyte drink for explosive energy."
+                    },
+                    post: {
+                        img: "https://images.unsplash.com/photo-1526406915896-5e7f87ee5f9d?auto=format&fit=crop&w=900&q=80",
+                        title: "Cricket Recovery",
+                        desc: "Lean protein, salad and coconut water for muscle rebuilding."
+                    }
+                },
+                football: {
+                    pre: {
+                        img: "https://images.unsplash.com/photo-1509395176047-4a66953fd231?auto=format&fit=crop&w=900&q=80",
+                        title: "Football Pre-game",
+                        desc: "Wholegrain toast with peanut butter plus a smoothie."
+                    },
+                    post: {
+                        img: "https://images.unsplash.com/photo-1508182316728-7d6a8ddd48be?auto=format&fit=crop&w=900&q=80",
+                        title: "Football Recovery",
+                        desc: "Turkey wrap, quinoa and veggie mix with ample water."
+                    }
+                },
+                yoga: {
+                    pre: {
+                        img: "https://images.unsplash.com/photo-1558611848-73f7eb4001c4?auto=format&fit=crop&w=900&q=80",
+                        title: "Light Pre-Yoga Snack",
+                        desc: "Fruit, nuts, and herbal tea helps ease into stretching."
+                    },
+                    post: {
+                        img: "https://images.unsplash.com/photo-1544511916-0148ccdeb877?auto=format&fit=crop&w=900&q=80",
+                        title: "Post-Yoga Refresh",
+                        desc: "Smoothie bowl with chia seeds and leafy greens."
+                    }
+                },
+                running: {
+                    pre: {
+                        img: "https://images.unsplash.com/photo-1526401485004-4d0e5d192db2?auto=format&fit=crop&w=900&q=80",
+                        title: "Running Carbs",
+                        desc: "Bagel with honey and banana for sustained pace."
+                    },
+                    post: {
+                        img: "https://images.unsplash.com/photo-1504818540021-473b6d6d5d58?auto=format&fit=crop&w=900&q=80",
+                        title: "Running Recovery",
+                        desc: "Greek yogurt with berries and a hydration shake."
+                    }
+                },
+                swimming: {
+                    pre: {
+                        img: "https://images.unsplash.com/photo-1504578992373-50b8cffffbbb?auto=format&fit=crop&w=900&q=80",
+                        title: "Swim Fuel",
+                        desc: "Energy bar and a glass of coconut water before laps."
+                    },
+                    post: {
+                        img: "https://images.unsplash.com/photo-1536487031415-8ef1082b7b64?auto=format&fit=crop&w=900&q=80",
+                        title: "Swim Recovery",
+                        desc: "Salad bowl with lean fish and avocado for electrolyte balance."
+                    }
+                },
+                basketball: {
+                    pre: {
+                        img: "https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=900&q=80",
+                        title: "Basketball Pre-Game",
+                        desc: "Protein shake, banana and whole wheat bread for energy."
+                    },
+                    post: {
+                        img: "https://images.unsplash.com/photo-1589571894960-20bbe2828c56?auto=format&fit=crop&w=900&q=80",
+                        title: "Basketball Recovery",
+                        desc: "Chicken salad and fruit to rebuild energy stores."
+                    }
+                },
+                badminton: {
+                    pre: {
+                        img: "https://images.unsplash.com/photo-1536259638-827a0f243f45?auto=format&fit=crop&w=900&q=80",
+                        title: "Badminton Fuel",
+                        desc: "Small bowl of oatmeal and a citrus beverage."
+                    },
+                    post: {
+                        img: "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=900&q=80",
+                        title: "Badminton Recovery",
+                        desc: "Rice bowl with lean protein and green veggies."
+                    }
+                },
+                boxing: {
+                    pre: {
+                        img: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=80",
+                        title: "Boxing Pre-Workout",
+                        desc: "Egg whites and whole grain toast pre-session."
+                    },
+                    post: {
+                        img: "https://images.unsplash.com/photo-1562158070-7f30cda7cd3f?auto=format&fit=crop&w=900&q=80",
+                        title: "Boxing Recovery",
+                        desc: "Protein smoothie with spinach and berries."
+                    }
+                },
+                cycling: {
+                    pre: {
+                        img: "https://images.unsplash.com/photo-1490389934212-f8d6cb538e7c?auto=format&fit=crop&w=900&q=80",
+                        title: "Cycling Energy",
+                        desc: "Trail mix and electrolyte drink before long rides."
+                    },
+                    post: {
+                        img: "https://images.unsplash.com/photo-1460952846728-5e4a2797f8de?auto=format&fit=crop&w=900&q=80",
+                        title: "Cycling Recovery",
+                        desc: "Sweet potato, chicken breast and hydration post-ride."
+                    }
+                },
+                dance: {
+                    pre: {
+                        img: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=900&q=80",
+                        title: "Dance Warm-Up",
+                        desc: "Smoothie and fruit for a high-energy session."
+                    },
+                    post: {
+                        img: "https://images.unsplash.com/photo-1559000321-dc9c9a3e4a5a?auto=format&fit=crop&w=900&q=80",
+                        title: "Dance Cooldown",
+                        desc: "Chocolate milk and protein snack for muscle repair."
+                    }
+                },
+                hiking: {
+                    pre: {
+                        img: "https://images.unsplash.com/photo-1533630156449-d1df3415ba81?auto=format&fit=crop&w=900&q=80",
+                        title: "Hiking Prep",
+                        desc: "Granola bar, nuts, and water pack for trail endurance."
+                    },
+                    post: {
+                        img: "https://images.unsplash.com/photo-1546587343-5ca1f751f557?auto=format&fit=crop&w=900&q=80",
+                        title: "Hiking Recovery",
+                        desc: "Banana, protein bar and rehydration drink post-hike."
+                    }
+                },
+                volleyball: {
+                    pre: {
+                        img: "https://images.unsplash.com/photo-1541613616697-0059c1aa4b35?auto=format&fit=crop&w=900&q=80",
+                        title: "Volleyball Fuel",
+                        desc: "Apple slices and peanut butter for ready power."
+                    },
+                    post: {
+                        img: "https://images.unsplash.com/photo-1496317899792-9d7dbcd928a1?auto=format&fit=crop&w=900&q=80",
+                        title: "Volleyball Recovery",
+                        desc: "Rice and veggies with lean protein."
+                    }
+                },
+                tennis: {
+                    pre: {
+                        img: "https://images.unsplash.com/photo-1552975401-2f1b90f8b2a2?auto=format&fit=crop&w=900&q=80",
+                        title: "Tennis Charge",
+                        desc: "Trail mix and water before the match."
+                    },
+                    post: {
+                        img: "https://images.unsplash.com/photo-1536085509459-97fdfd643a3d?auto=format&fit=crop&w=900&q=80",
+                        title: "Tennis Recovery",
+                        desc: "Cottage cheese fruit bowl with hydration."
+                    }
+                },
+                crossfit: {
+                    pre: {
+                        img: "https://images.unsplash.com/photo-1547113639-0b77b109b712?auto=format&fit=crop&w=900&q=80",
+                        title: "CrossFit Prep",
+                        desc: "High-protein oatmeal and smoothie for intensity."
+                    },
+                    post: {
+                        img: "https://images.unsplash.com/photo-1561043433-aaf687c4cf4e?auto=format&fit=crop&w=900&q=80",
+                        title: "CrossFit Recovery",
+                        desc: "Steak and quinoa with veggies for serious repair."
+                    }
+                }
+            },
+            grooming: {
+                normal: {
+                    skincare: {
+                        img: "https://images.unsplash.com/photo-1542671063-b64f9014e788?auto=format&fit=crop&w=900&q=80",
+                        title: "Balanced Skincare",
+                        desc: "Cleanse, tone, hydrate, and SPF for daily vibrant skin."
+                    },
+                    makeup: {
+                        img: "https://images.unsplash.com/photo-1584036561566-baf8f5f1b144?auto=format&fit=crop&w=900&q=80",
+                        title: "Natural Glow",
+                        desc: "BB cream, tinted lip balm and minimal mascara for fresh look."
+                    }
+                }
+            },
+            style: {
+                gym: { female: { img: "https://images.unsplash.com/photo-1508609349937-5ec4ae374ebf?auto=format&fit=crop&w=900&q=80", title: "Vibrant Gym Set", desc: "High-wick leggings and crop tank with supportive sneakers." }, male: { img: "https://images.unsplash.com/photo-1535914254981-b5012eebbd15?auto=format&fit=crop&w=900&q=80", title: "Performance Fit", desc: "Compression shorts, breathable top, and athletic shoes." }, unisex: { img: "https://images.unsplash.com/photo-1549576490-b0b4831ef60a?auto=format&fit=crop&w=900&q=80", title: "Unisex Sportwear", desc: "Comfortable joggers and a unisex, reusable water bottle." } },
+                party: { female: { img: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=900&q=80", title: "Party Glam", desc: "Shimmer dress, heels and bold lipstick." }, male: { img: "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=900&q=80", title: "Sleek Night Out", desc: "Tailored blazer, dark denim, and dress shoes." }, unisex: { img: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=900&q=80", title: "Casual Chic", desc: "Monochrome ensemble with sneakers and statement accessories." } }
+            }
+        };
+
+        const messageEl = document.getElementById('general-message');
+
+        const showMessage = (text, type = 'info') => {
+            messageEl.textContent = text;
+            messageEl.className = `alert alert-${type}`;
+            messageEl.classList.remove('hidden');
+            setTimeout(() => messageEl.classList.add('hidden'), 4500);
+        };
+
+        const renderSearchResult = (container, results) => {
+            if (!Array.isArray(results) || results.length === 0) {
+                container.innerHTML = '<p>No matching info found. Try a different query.</p>';
+                return;
+            }
+
+            container.innerHTML = '';
+            const adapted = results.map(item => ({
+                title: item.title || item.subject || 'Suggestion',
+                desc: item.desc || item.description || item.advice || 'No description available',
+                img: item.img || item.image || ''
+            }));
+            renderCards(container, adapted);
+        };
+
+        const localSupermarketSearch = (query) => {
+            const q = (query || '').toLowerCase().trim();
+            if (!q) return [];
+
+            const map = {
+                fitness: fallbackData.fitness,
+                grooming: fallbackData.grooming,
+                style: fallbackData.style
+            };
+
+            const results = [];
+            Object.entries(map).forEach(([category, items]) => {
+                Object.keys(items).forEach(key => {
+                    const record = items[key];
+                    if (record.pre && record.post) {
+                        const title = `${key} (${category})`;
+                        const footer = `${record.pre.desc} ${record.post.desc}`;
+                        const match = `${key} ${record.pre.title} ${record.post.title} ${footer}`.toLowerCase();
+                        if (match.includes(q)) {
+                            results.push({title, desc: footer});
+                        }
+                    } else {
+                        const all = Object.values(record).map(x => x.title || x.desc || '').join(' ');
+                        const match = `${key} ${all}`.toLowerCase();
+                        if (match.includes(q)) {
+                            results.push({title: `${key} (${category})`, desc: all});
+                        }
+                    }
+                });
+            });
+
+            return results;
+        };
+
+        const askSupermarket = async (query) => {
+            const target = document.getElementById('query-result');
+            target.classList.remove('hidden');
+            target.innerHTML = '<div class="loading">Looking up your personalized solution…</div>';
+
+            const local = localSupermarketSearch(query);
+            if (local.length > 0) {
+                renderSearchResult(target, local);
+                showMessage(`Found ${local.length} local results. Accuracy: curated experience`, 'success');
+                return;
+            }
+
+            try {
+                const res = await fetch(`/api/query?q=${encodeURIComponent(query)}`);
+                if (!res.ok) throw new Error('API failed');
+                const data = await res.json();
+                if (!Array.isArray(data.results) || !data.results.length) {
+                    target.innerHTML = `<p>Could not locate content for '${query}'.</p><p class='muted'>Accuracy note: ${data.accuracy || 'Data is based on curated research and experience'}</p>`;
+                    return;
+                }
+                renderSearchResult(target, data.results);
+                showMessage(`Found ${data.results.length} results. Accuracy: ${data.accuracy || 'Observational and researched'}`, 'success');
+            } catch (err) {
+                console.error(err);
+                const fallback = localSupermarketSearch(query);
+                if (fallback.length > 0) {
+                    renderSearchResult(target, fallback);
+                    showMessage('API unavailable. Showing local fallback results.', 'warning');
+                } else {
+                    target.innerHTML = '<p class="error-text">Search failed; please check your connection or try again.</p>';
+                    showMessage('Search failed and no fallback found.', 'error');
+                }
+            }
+        };
+
+        const predictImageFromIngredients = (text) => {
+            if (!text || typeof text !== 'string') return null;
+            const keyMap = {
+                'coffee': 'https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=900&q=80',
+                'banana': 'https://images.unsplash.com/photo-1574226516831-e1dff420e9a3?auto=format&fit=crop&w=900&q=80',
+                'chicken': 'https://images.unsplash.com/photo-1562967916-eb82221dfb46?auto=format&fit=crop&w=900&q=80',
+                'protein': 'https://images.unsplash.com/photo-1543353071-873f17a7a088?auto=format&fit=crop&w=900&q=80',
+                'egg': 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80',
+                'salad': 'https://images.unsplash.com/photo-1556911220-e15b29be8c5e?auto=format&fit=crop&w=900&q=80',
+                'smoothie': 'https://images.unsplash.com/photo-1506084868230-bb9d95c24759?auto=format&fit=crop&w=900&q=80',
+                'oats': 'https://images.unsplash.com/photo-1514996937319-344454492b37?auto=format&fit=crop&w=900&q=80',
+                'rice': 'https://images.unsplash.com/photo-1498654896293-37aacf113fd9?auto=format&fit=crop&w=900&q=80',
+                'chia': 'https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=900&q=80',
+                'water': 'https://images.unsplash.com/photo-1528909514045-2fa4ac7a08ba?auto=format&fit=crop&w=900&q=80'
+            };
+            const txt = text.toLowerCase();
+            for (const key in keyMap) {
+                if (txt.includes(key)) return keyMap[key];
+            }
+            return null;
+        };
+
+        const renderCards = (container, list) => {
+            const placeholderImage = 'https://images.unsplash.com/photo-1504208434309-cb69f4fe52b0?auto=format&fit=crop&w=900&q=80';
+
+            container.innerHTML = '';
+            if (!Array.isArray(list) || list.length === 0) {
+                container.innerHTML = '<p>No content available yet.</p>';
+                return;
+            }
+            const grid = document.createElement('div');
+            grid.className = 'results-grid active';
+
+            list.forEach(item => {
+                const card = document.createElement('article');
+                card.className = 'result-card';
+
+                const imageFromIngredient = predictImageFromIngredients(item.desc) || predictImageFromIngredients(item.title);
+                const imageSrc = item.img || imageFromIngredient || placeholderImage;
+                const imageAlt = item.title ? item.title : 'Wellness suggestion image';
+
+                card.innerHTML = `
+                    <img src="${imageSrc}" alt="${imageAlt}" onerror="this.onerror=null;this.src='${placeholderImage}';">
+                    <div class="card-content">
+                        <h3>${item.title || 'Item'}</h3>
+                        <p>${item.desc || ''}</p>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+            container.appendChild(grid);
+        };
+
+        const getDataFromDB = async (path) => {
+            if (!dbRef) return null;
+            try {
+                const { get, child } = await import("https://www.gstatic.com/firebasejs/9.6.1/firebase-database.js");
+                const snapshot = await get(child(dbRef, path));
+                return snapshot.exists() ? snapshot.val() : null;
+            } catch (err) {
+                console.warn('Database read failed, using fallback data:', err);
+                return null;
+            }
+        };
+
+        const processFitness = async (activity) => {
+            const target = document.getElementById('fitness-result');
+            target.classList.remove('hidden');
+            target.innerHTML = '<div class="loading">Loading plan…</div>';
+
+            try {
+                let data = await getDataFromDB(`fitness/${activity}`);
+                if (!data) data = fallbackData.fitness[activity] || fallbackData.fitness.gym;
+
+                const items = [
+                    { img: data.pre?.img, title: data.pre?.title || 'Pre-workout tip', desc: data.pre?.desc },
+                    { img: data.post?.img, title: data.post?.title || 'Post-workout tip', desc: data.post?.desc }
+                ];
+                renderCards(target, items);
+            } catch (error) {
+                console.error(error);
+                target.innerHTML = '<p class="error-text">Unable to load fitness data right now.</p>';
+                showMessage('Unable to load fitness plan, using cached guidance.', 'warning');
+            }
+        };
+
+        const processGrooming = async (skinType) => {
+            const target = document.getElementById('grooming-result');
+            target.classList.remove('hidden');
+            target.innerHTML = '<div class="loading">Generating routine…</div>';
+
+            try {
+                let data = await getDataFromDB(`grooming/${skinType}`);
+                if (!data) data = fallbackData.grooming[skinType] || fallbackData.grooming.normal;
+
+                const items = [
+                    { img: data.skincare?.img, title: data.skincare?.title || 'Skincare routine', desc: data.skincare?.desc },
+                    { img: data.makeup?.img, title: data.makeup?.title || 'Makeup idea', desc: data.makeup?.desc }
+                ];
+                renderCards(target, items);
+            } catch (error) {
+                console.error(error);
+                target.innerHTML = '<p class="error-text">Unable to compute grooming data.</p>';
+                showMessage('Unable to load grooming routine right now.', 'warning');
+            }
+        };
+
+        const processStyle = async (occasion, gender) => {
+            const target = document.getElementById('style-result');
+            target.classList.remove('hidden');
+            target.innerHTML = '<div class="loading">Fetching style inspiration…</div>';
+
+            try {
+                let data = await getDataFromDB(`style/${occasion}/${gender}`);
+                if (!data) data = fallbackData.style[occasion]?.[gender] || fallbackData.style[occasion]?.female || fallbackData.style.gym.female;
+
+                if (!data) throw new Error('No style data');
+
+                renderCards(target, [{ img: data.img, title: data.title, desc: data.desc }]);
+            } catch (error) {
+                console.error(error);
+                target.innerHTML = '<p class="error-text">No style match found.</p>';
+                showMessage('Try a different combination for fresh ideas.', 'info');
+            }
+        };
+
+        const setCategoryQuick = (cat) => {
+            document.getElementById('query-input').value = cat === 'nutrition' ? 'pre-workout meal' : `${cat} tips`;
+            askSupermarket(document.getElementById('query-input').value);
+        };
+
+        document.getElementById('query-button').addEventListener('click', () => {
+            const query = document.getElementById('query-input').value.trim();
+            if (!query) {
+                showMessage('Please enter a request to continue.', 'warning');
+                return;
+            }
+            askSupermarket(query);
+        });
+
+        document.getElementById('refresh-button').addEventListener('click', () => {
+            document.getElementById('query-input').value = '';
+            document.getElementById('query-result').innerHTML = '';
+            showMessage('Search form cleared.', 'info');
+        });
+
+        Array.from(document.querySelectorAll('.mini-pill')).forEach(btn => {
+            btn.addEventListener('click', () => setCategoryQuick(btn.dataset.cat));
+        });
+
+        document.getElementById('fitness-button').addEventListener('click', () => getData('fitness', 'sport-select', 'fitness-result'));
+        document.getElementById('grooming-button').addEventListener('click', () => getData('grooming', 'skin-select', 'grooming-result'));
+        document.getElementById('style-button').addEventListener('click', () => {
+            const occasion = document.getElementById('occasion-select').value;
+            const gender = document.getElementById('gender-select').value;
+            processStyle(occasion, gender);
+        });
+
+        window.getData = (category, selectId, resultId) => {
+            const selected = document.getElementById(selectId).value;
+            if (category === 'fitness') {
+                return processFitness(selected);
+            }
+            if (category === 'grooming') {
+                return processGrooming(selected);
+            }
+        };
+
+        showMessage('DailyCare loaded successfully.', 'success');
+    </script>
+
+</body>
+</html>

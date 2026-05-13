@@ -1,0 +1,44 @@
+{
+  "categories": [
+    {
+      "id": "fitness",
+      "title": "Fitness Workouts",
+      "description": "Personalized workout routines and permitted intensity plans.",
+      "items": [
+        {"query":"gym","title":"Gym Strength Routine","description":"Compound lifts with warm-up and cooldown; target 4 days/week.","type":"workout"},
+        {"query":"running","title":"Running Plan","description":"Interval training, long run, and recovery; maintain hydration.","type":"workout"},
+        {"query":"yoga","title":"Yoga Flow","description":"Sun salutations + breathing to increase flexibility.","type":"workout"}
+      ]
+    },
+    {
+      "id":"nutrition",
+      "title":"Healthy Meals",
+      "description":"Day-to-day meal advice for pre/post training and general health.",
+      "items":[
+        {"query":"pre-workout","title":"Pre-Workout Meal","description":"Oatmeal + banana + whey; 1-1.5 hours before training.","ingredients":"oats,banana,protein","type":"meal"},
+        {"query":"post-workout","title":"Post-Workout Recovery","description":"Grilled chicken + sweet potato + veggies; high protein.","ingredients":"chicken,sweet potato,greens","type":"meal"},
+        {"query":"salad","title":"Nutrient Salad","description":"Mixed greens with quinoa, nuts, and olive oil dressing.","ingredients":"greens,quinoa,nuts","type":"meal"}
+      ]
+    },
+    {
+      "id":"grooming",
+      "title":"Skin Care & Makeup",
+      "description":"Routines for all skin types backed by experience and research.",
+      "items":[
+        {"query":"oily skin","title":"Oily Skin Routine","description":"Foaming cleanser + light moisturizer + SPF.","type":"skincare"},
+        {"query":"dry skin","title":"Hydrating Routine","description":"Cream cleanser + hyaluronic serum + rich moisturizer.","type":"skincare"},
+        {"query":"makeup","title":"Simple Day Makeup","description":"Tinted moisturizer + cream blush + mascara.","type":"makeup"}
+      ]
+    },
+    {
+      "id":"style",
+      "title":"Outfits & Attire",
+      "description":"Occasion-based apparel suggestions.",
+      "items":[
+        {"query":"formal","title":"Formal Outfit","description":"Blazer, tailored pants, and loafers for professional settings.","type":"attire"},
+        {"query":"beach","title":"Beach Style","description":"Light linen shirt, shorts, and sandals.","type":"attire"},
+        {"query":"workout","title":"Workout Gear","description":"Breathable performance wear and supportive footwear.","type":"attire"}
+      ]
+    }
+  ]
+}

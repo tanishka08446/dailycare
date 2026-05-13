@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>DailyCare — Your Life, One Place</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#FAF8F3;--cream-dark:#F0EDE3;--ink:#1A1814;--ink-mid:#3D3A32;--ink-light:#7A766D;
+  --sage:#4A7C59;--sage-light:#D4E8D9;--blush:#D9836A;--blush-light:#F5E0D8;
+  --sky:#5A82A6;--sky-light:#D6E6F2;--gold:#C49A3C;--gold-light:#F5EDD3;
+  --violet:#7B5EA7;--violet-light:#E8E0F5;--coral:#C9604A;--coral-light:#FAE0DA;
+  --dark:#1A1814;--r:16px;--rsm:8px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden}
+
+/* ── PAGE SYSTEM ── */
+.page{display:none;min-height:100vh}
+.page.active{display:block}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 5vw;height:66px;
+  background:rgba(250,248,243,0.93);backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(26,24,20,0.08);
+}
+.nav-logo{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--ink);cursor:pointer;text-decoration:none}
+.nav-logo span{color:var(--sage)}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{font-size:13px;font-weight:400;color:var(--ink-mid);text-decoration:none;cursor:pointer;transition:color .2s}
+.nav-links a:hover{color:var(--sage)}
+.nav-cta{background:var(--ink)!important;color:var(--cream)!important;padding:8px 20px;border-radius:40px;font-weight:500!important;font-size:13px!important;transition:background .2s!important}
+.nav-cta:hover{background:var(--sage)!important}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:100px 6vw 80px;position:relative;overflow:hidden}
+.hero-bg .c1{position:absolute;width:600px;height:600px;border-radius:50%;background:var(--sage-light);opacity:.45;top:-150px;right:-100px;animation:flt1 10s ease-in-out infinite}
+.hero-bg .c2{position:absolute;width:400px;height:400px;border-radius:50%;background:var(--blush-light);opacity:.5;bottom:-80px;left:-80px;animation:flt2 13s ease-in-out infinite}
+.hero-bg .c3{position:absolute;width:260px;height:260px;border-radius:50%;background:var(--gold-light);opacity:.45;top:30%;left:10%;animation:flt1 8s ease-in-out infinite reverse}
+@keyframes flt1{0%,100%{transform:translateY(0)}50%{transform:translateY(-26px)}}
+@keyframes flt2{0%,100%{transform:translateY(0)}50%{transform:translateY(22px)}}
+.hero-tag{position:relative;z-index:1;display:inline-block;background:var(--sage-light);color:var(--sage);font-size:11px;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;padding:6px 16px;border-radius:40px;margin-bottom:28px}
+.hero h1{position:relative;z-index:1;font-family:'Playfair Display',serif;font-size:clamp(46px,7vw,94px);font-weight:900;line-height:1.04;letter-spacing:-2px;margin-bottom:22px;max-width:900px}
+.hero h1 em{font-style:italic;color:var(--sage)}
+.hero-sub{position:relative;z-index:1;font-size:clamp(15px,1.8vw,19px);font-weight:300;color:var(--ink-light);max-width:580px;line-height:1.75;margin-bottom:42px}
+.hero-actions{position:relative;z-index:1;display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+
+/* ── BUTTONS ── */
+.btn-p{background:var(--ink);color:var(--cream);border:none;padding:15px 34px;border-radius:50px;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:500;cursor:pointer;transition:background .25s,transform .15s;text-decoration:none;display:inline-block}
+.btn-p:hover{background:var(--sage);transform:translateY(-2px)}
+.btn-o{background:transparent;color:var(--ink);border:1.5px solid rgba(26,24,20,.22);padding:15px 34px;border-radius:50px;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:400;cursor:pointer;transition:border-color .2s,color .2s;text-decoration:none;display:inline-block}
+.btn-o:hover{border-color:var(--sage);color:var(--sage)}
+
+/* ── MARQUEE ── */
+.marquee-strip{background:var(--ink);padding:13px 0;overflow:hidden;white-space:nowrap}
+.marquee-inner{display:inline-flex;animation:marq 28s linear infinite}
+.marquee-item{display:inline-flex;align-items:center;gap:10px;padding:0 26px;font-size:13px;font-weight:400;color:rgba(250,248,243,.7)}
+.mdot{width:4px;height:4px;background:var(--sage);border-radius:50%;display:inline-block}
+@keyframes marq{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ── SECTION ── */
+section{padding:90px 6vw}
+.sec-label{display:inline-block;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--ink-light);margin-bottom:14px}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(30px,4vw,50px);font-weight:700;line-height:1.1;letter-spacing:-1px;color:var(--ink);margin-bottom:14px}
+.sec-body{font-size:17px;font-weight:300;color:var(--ink-light);line-height:1.75;max-width:550px;margin-bottom:44px}
+
+/* ── BENTO ── */
+.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.bento-card{border-radius:var(--r);padding:28px 24px;border:1px solid rgba(26,24,20,.07);display:flex;flex-direction:column;min-height:200px;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s;cursor:pointer}
+.bento-card:hover{transform:translateY(-5px);box-shadow:0 12px 40px rgba(0,0,0,.08)}
+.bento-card.wide{grid-column:span 2}
+.bento-card.tall{grid-row:span 2}
+.cat-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:16px;background:rgba(255,255,255,.55)}
+.cat-name{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--ink);margin-bottom:8px}
+.cat-desc{font-size:13px;font-weight:300;color:var(--ink-light);line-height:1.6;flex:1}
+.cat-arrow{align-self:flex-start;margin-top:20px;width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--cream);display:flex;align-items:center;justify-content:center;font-size:16px;transition:background .2s}
+.cat-arrow:hover{background:var(--sage)}
+.bc-sage{background:var(--sage-light)}
+.bc-blush{background:var(--blush-light)}
+.bc-sky{background:var(--sky-light)}
+.bc-gold{background:var(--gold-light)}
+.bc-violet{background:var(--violet-light)}
+.bc-coral{background:var(--coral-light)}
+.bc-dark{background:var(--ink)}
+.bc-dark .cat-name{color:var(--cream)}
+.bc-dark .cat-desc{color:rgba(250,248,243,.55)}
+.bc-dark .cat-icon{background:rgba(255,255,255,.1)}
+.bc-dark .cat-arrow{background:rgba(255,255,255,.15)}
+.bc-dark .cat-arrow:hover{background:var(--sage)}
+
+/* ── HOW STEPS ── */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:56px}
+.step{text-align:center}
+.step-num{width:50px;height:50px;border-radius:50%;background:var(--cream-dark);border:1px solid rgba(26,24,20,.1);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:20px;font-weight:700;margin:0 auto 14px}
+.step-title{font-size:15px;font-weight:500;color:var(--ink);margin-bottom:6px}
+.step-body{font-size:13px;font-weight:300;color:var(--ink-light);line-height:1.6}
+
+/* ── ACCURACY BANNER ── */
+.acc-banner{background:var(--sage);border-radius:var(--r);padding:60px;text-align:center;margin:0 6vw;position:relative;overflow:hidden}
+.acc-banner::before{content:'';position:absolute;width:400px;height:400px;border-radius:50%;background:rgba(255,255,255,.07);top:-100px;right:-80px}
+.acc-banner h2{font-family:'Playfair Display',serif;font-size:clamp(26px,4vw,44px);font-weight:700;color:#fff;margin-bottom:14px;position:relative;z-index:1}
+.acc-banner p{font-size:16px;font-weight:300;color:rgba(255,255,255,.82);max-width:580px;margin:0 auto 28px;line-height:1.75;position:relative;z-index:1}
+.badge-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1}
+.badge{background:rgba(255,255,255,.18);color:#fff;border-radius:40px;padding:8px 18px;font-size:13px;font-weight:400;border:1px solid rgba(255,255,255,.25)}
+
+/* ── TESTIMONIALS ── */
+.trust-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px}
+.trust-card{background:#fff;border-radius:var(--r);padding:26px;border:1px solid rgba(26,24,20,.07)}
+.quote-mark{font-family:'Playfair Display',serif;font-size:46px;line-height:1;color:var(--sage);margin-bottom:10px;display:block}
+.quote{font-size:15px;font-weight:300;color:var(--ink-mid);line-height:1.7;margin-bottom:18px}
+.person{display:flex;align-items:center;gap:12px}
+.avatar{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#fff}
+.p-name{font-size:13px;font-weight:500;color:var(--ink)}
+.p-role{font-size:12px;font-weight:300;color:var(--ink-light)}
+
+/* ── FOOTER ── */
+footer{padding:56px 6vw 36px;border-top:1px solid rgba(26,24,20,.08);display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:44px}
+.footer-brand .flogo{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--ink);cursor:pointer}
+.footer-brand .flogo span{color:var(--sage)}
+.footer-brand p{font-size:13px;font-weight:300;color:var(--ink-light);line-height:1.7;margin-top:10px;max-width:230px}
+.footer-col h4{font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink-light);margin-bottom:14px}
+.footer-col ul{list-style:none}
+.footer-col ul li{margin-bottom:9px}
+.footer-col ul li a{font-size:13px;font-weight:300;color:var(--ink-mid);text-decoration:none;cursor:pointer;transition:color .2s}
+.footer-col ul li a:hover{color:var(--sage)}
+.footer-bottom{padding:18px 6vw;display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(26,24,20,.06)}
+.footer-bottom p{font-size:12px;font-weight:300;color:var(--ink-light)}
+
+/* ══════════════════════════════════
+   INNER PAGES
+══════════════════════════════════ */
+.inner-page{padding-top:66px}
+
+/* ── INNER HERO ── */
+.inner-hero{padding:70px 6vw 50px;display:flex;align-items:flex-end;justify-content:space-between;gap:40px;position:relative;overflow:hidden}
+.inner-hero .back-btn{position:absolute;top:80px;left:6vw;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:400;color:var(--ink-light);cursor:pointer;transition:color .2s;z-index:2}
+.inner-hero .back-btn:hover{color:var(--ink)}
+.inner-hero .back-btn svg{width:16px;height:16px}
+.ih-text{padding-top:40px;max-width:600px;z-index:1}
+.ih-tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;padding:5px 14px;border-radius:40px;margin-bottom:18px}
+.ih-title{font-family:'Playfair Display',serif;font-size:clamp(38px,6vw,72px);font-weight:900;line-height:1.04;letter-spacing:-2px;margin-bottom:18px}
+.ih-sub{font-size:clamp(15px,1.6vw,18px);font-weight:300;color:var(--ink-light);line-height:1.75;max-width:500px}
+
+/* ── CONTENT TABS ── */
+.content-tabs{display:flex;gap:0;border-bottom:1px solid rgba(26,24,20,.1);padding:0 6vw;background:var(--cream);position:sticky;top:66px;z-index:100;overflow-x:auto}
+.tab-btn{font-family:'DM Sans',sans-serif;font-size:13px;font-weight:400;color:var(--ink-light);background:none;border:none;border-bottom:2px solid transparent;padding:14px 20px;cursor:pointer;white-space:nowrap;transition:color .2s,border-color .2s}
+.tab-btn.active{color:var(--ink);font-weight:500;border-bottom-color:var(--ink)}
+.tab-btn:hover{color:var(--ink)}
+
+/* ── CONTENT PANELS ── */
+.tab-panel{display:none;padding:56px 6vw}
+.tab-panel.active{display:block}
+
+/* ── ARTICLE GRID ── */
+.article-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;margin-top:36px}
+.article-card{background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid rgba(26,24,20,.07);transition:transform .2s,box-shadow .2s;cursor:pointer}
+.article-card:hover{transform:translateY(-4px);box-shadow:0 10px 32px rgba(0,0,0,.07)}
+.article-thumb{height:160px;display:flex;align-items:center;justify-content:center;font-size:52px}
+.article-body{padding:20px}
+.article-tag{display:inline-block;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;padding:4px 10px;border-radius:20px;margin-bottom:10px}
+.article-title{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;line-height:1.25;color:var(--ink);margin-bottom:8px}
+.article-preview{font-size:13px;font-weight:300;color:var(--ink-light);line-height:1.6}
+
+/* ── INFO BLOCKS ── */
+.info-section{margin-bottom:56px}
+.info-title{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--ink);margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid rgba(26,24,20,.08)}
+.info-lead{font-size:16px;font-weight:300;color:var(--ink-mid);line-height:1.8;margin-bottom:24px}
+.info-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.info-card{background:var(--cream-dark);border-radius:var(--r);padding:22px;border:1px solid rgba(26,24,20,.06)}
+.info-card .ic-label{font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink-light);margin-bottom:8px}
+.info-card .ic-value{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.info-card .ic-note{font-size:13px;font-weight:300;color:var(--ink-light);line-height:1.5}
+
+/* ── ROUTINE BLOCKS ── */
+.routine-steps{display:flex;flex-direction:column;gap:0}
+.routine-step{display:flex;gap:20px;padding:22px 0;border-bottom:1px solid rgba(26,24,20,.06)}
+.routine-step:last-child{border-bottom:none}
+.rs-num{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;flex-shrink:0;margin-top:2px}
+.rs-content .rs-name{font-size:15px;font-weight:500;color:var(--ink);margin-bottom:4px}
+.rs-content .rs-tip{font-size:13px;font-weight:300;color:var(--ink-light);line-height:1.6}
+
+/* ── MEAL TABLE ── */
+.meal-table{width:100%;border-collapse:collapse;margin-top:18px}
+.meal-table th{text-align:left;font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink-light);padding:10px 14px;border-bottom:1px solid rgba(26,24,20,.1)}
+.meal-table td{padding:14px;border-bottom:1px solid rgba(26,24,20,.05);font-size:14px;font-weight:300;color:var(--ink-mid);vertical-align:top}
+.meal-table tr:hover td{background:var(--cream-dark)}
+.meal-table td:first-child{font-weight:500;color:var(--ink)}
+
+/* ── WORKOUT PLAN ── */
+.workout-week{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-top:18px}
+.wday{border-radius:var(--rsm);padding:14px 10px;text-align:center;border:1px solid rgba(26,24,20,.07)}
+.wday-label{font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--ink-light);margin-bottom:8px}
+.wday-name{font-size:13px;font-weight:500;color:var(--ink);margin-bottom:4px}
+.wday-note{font-size:11px;font-weight:300;color:var(--ink-light);line-height:1.4}
+.wday.rest{background:var(--cream-dark)}
+.wday.active{background:#fff;border-color:rgba(26,24,20,.1)}
+
+/* ── TIP BOXES ── */
+.tip-box{border-radius:var(--r);padding:22px 26px;margin-bottom:18px;display:flex;gap:16px;align-items:flex-start}
+.tip-icon{font-size:22px;flex-shrink:0;margin-top:2px}
+.tip-text .tip-head{font-size:14px;font-weight:500;color:var(--ink);margin-bottom:4px}
+.tip-text .tip-body{font-size:13px;font-weight:300;color:var(--ink-mid);line-height:1.6}
+.tip-sage{background:var(--sage-light)}
+.tip-gold{background:var(--gold-light)}
+.tip-blush{background:var(--blush-light)}
+.tip-sky{background:var(--sky-light)}
+.tip-violet{background:var(--violet-light)}
+
+/* ── OUTFIT CARDS ── */
+.outfit-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:18px}
+.outfit-card{border-radius:var(--r);overflow:hidden;border:1px solid rgba(26,24,20,.07);background:#fff}
+.outfit-img{height:140px;display:flex;align-items:center;justify-content:center;font-size:58px}
+.outfit-info{padding:16px}
+.outfit-label{font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink-light);margin-bottom:6px}
+.outfit-name{font-size:15px;font-weight:500;color:var(--ink);margin-bottom:6px}
+.outfit-pieces{font-size:12px;font-weight:300;color:var(--ink-light);line-height:1.6}
+
+/* ── SPORT CARDS ── */
+.sport-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;margin-top:18px}
+.sport-card{border-radius:var(--r);padding:24px;border:1px solid rgba(26,24,20,.07);background:#fff}
+.sport-header{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.sport-emoji{font-size:32px}
+.sport-name{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--ink)}
+.sport-divider{font-size:11px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:var(--ink-light);margin:14px 0 8px;padding-bottom:5px;border-bottom:1px solid rgba(26,24,20,.07)}
+.sport-item{font-size:13px;font-weight:300;color:var(--ink-mid);line-height:1.6;padding:4px 0;display:flex;gap:8px}
+.sport-item::before{content:'•';color:var(--sage);font-weight:700;flex-shrink:0}
+
+/* ── MAKEUP ── */
+.makeup-look{border-radius:var(--r);background:#fff;border:1px solid rgba(26,24,20,.07);padding:24px;margin-bottom:16px}
+.ml-header{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.ml-icon{font-size:30px}
+.ml-name{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--ink)}
+.ml-steps{list-style:none;display:flex;flex-direction:column;gap:8px}
+.ml-steps li{display:flex;gap:12px;font-size:13px;font-weight:300;color:var(--ink-mid);line-height:1.6;align-items:flex-start}
+.ml-steps li .sn{width:22px;height:22px;border-radius:50%;background:var(--cream-dark);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:var(--ink);flex-shrink:0;margin-top:1px}
+
+@media(max-width:900px){
+  .bento{grid-template-columns:1fr 1fr}
+  .bento-card.wide{grid-column:span 2}
+  .steps{grid-template-columns:1fr 1fr}
+  .trust-grid{grid-template-columns:1fr}
+  footer{grid-template-columns:1fr 1fr}
+  .workout-week{grid-template-columns:repeat(4,1fr)}
+  .nav-links{display:none}
+}
+@media(max-width:600px){
+  .bento{grid-template-columns:1fr}
+  .bento-card.wide{grid-column:span 1}
+  .steps{grid-template-columns:1fr}
+  footer{grid-template-columns:1fr}
+  .acc-banner{padding:40px 24px}
+  .workout-week{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════ NAV ══════════ -->
+<nav>
+  <span class="nav-logo" onclick="goHome()">Daily<span>Care</span></span>
+  <ul class="nav-links">
+    <li><a onclick="goHome()">Home</a></li>
+    <li><a onclick="showPage('workout')">Fitness</a></li>
+    <li><a onclick="showPage('food')">Food</a></li>
+    <li><a onclick="showPage('skincare')">Skincare</a></li>
+    <li><a onclick="showPage('outfit')">Style</a></li>
+    <li><a onclick="showPage('sports')">Sports</a></li>
+    <li><a onclick="showPage('makeup')" class="nav-cta">Explore all</a></li>
+  </ul>
+</nav>
+
+<!-- ══════════════════════════════
+     HOME PAGE
+══════════════════════════════ -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="c1"></div><div class="c2"></div><div class="c3"></div>
+    </div>
+    <span class="hero-tag">Your lifestyle, one place</span>
+    <h1>Stop switching apps.<br>Start <em>living</em> better.</h1>
+    <p class="hero-sub">DailyCare is your personal supermarket for life — workouts, meals, skincare, outfits, makeup, sports nutrition, and more.</p>
+    <div class="hero-actions">
+      <span class="btn-p" onclick="document.getElementById('explore-section').scrollIntoView({behavior:'smooth'})">Explore DailyCare</span>
+      <span class="btn-o" onclick="document.getElementById('about-section').scrollIntoView({behavior:'smooth'})">Learn more</span>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-strip">
+    <div class="marquee-inner">
+      <span class="marquee-item"><span class="mdot"></span>Workout Plans</span>
+      <span class="marquee-item"><span class="mdot"></span>Meal Prep Ideas</span>
+      <span class="marquee-item"><span class="mdot"></span>Skincare Routines</span>
+      <span class="marquee-item"><span class="mdot"></span>Daily Outfits</span>
+      <span class="marquee-item"><span class="mdot"></span>Sports Nutrition</span>
+      <span class="marquee-item"><span class="mdot"></span>Makeup Looks</span>
+      <span class="marquee-item"><span class="mdot"></span>Healthy Recipes</span>
+      <span class="marquee-item"><span class="mdot"></span>Pre-Game Fuel</span>
+      <span class="marquee-item"><span class="mdot"></span>Post-Workout Recovery</span>
+      <span class="marquee-item"><span class="mdot"></span>Style Guides</span>
+      <span class="marquee-item"><span class="mdot"></span>Workout Plans</span>
+      <span class="marquee-item"><span class="mdot"></span>Meal Prep Ideas</span>
+      <span class="marquee-item"><span class="mdot"></span>Skincare Routines</span>
+      <span class="marquee-item"><span class="mdot"></span>Daily Outfits</span>
+      <span class="marquee-item"><span class="mdot"></span>Sports Nutrition</span>
+      <span class="marquee-item"><span class="mdot"></span>Makeup Looks</span>
+      <span class="marquee-item"><span class="mdot"></span>Healthy Recipes</span>
+      <span class="marquee-item"><span class="mdot"></span>Pre-Game Fuel</span>
+      <span class="marquee-item"><span class="mdot"></span>Post-Workout Recovery</span>
+      <span class="marquee-item"><span class="mdot"></span>Style Guides</span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about-section">
+    <div style="max-width:700px">
+      <span class="sec-label">What is DailyCare?</span>
+      <h2 class="sec-title">One supermarket.<br>Your entire life.</h2>
+      <p class="sec-body">We've all been there — 7 tabs open. One for your workout, one for what to eat before a game, one for skincare. DailyCare fixes that. We're not making you lazy — we're making your life <em>easier</em>. Think of us as a trusted friend who has already done all the searching, combined personal experience with research, and laid it out beautifully in one place.</p>
+    </div>
+  </section>
+
+  <!-- EXPLORE / BENTO -->
+  <section id="explore-section" style="background:var(--cream-dark);border-radius:32px;margin:0 3vw">
+    <span class="sec-label">Explore DailyCare</span>
+    <h2 class="sec-title">Every corner of your day, covered.</h2>
+    <div class="bento">
+      <div class="bento-card wide bc-sage" onclick="showPage('workout')">
+        <div class="cat-icon">💪</div>
+        <div class="cat-name">Workout & Fitness</div>
+        <div class="cat-desc">Home workouts, gym splits, HIIT, stretching, beginner plans and recovery tips. Whatever your fitness goal — we've got the path.</div>
+        <div class="cat-arrow">→</div>
+      </div>
+      <div class="bento-card bc-gold" onclick="showPage('food')">
+        <div class="cat-icon">🥗</div>
+        <div class="cat-name">Healthy Food & Meals</div>
+        <div class="cat-desc">Clean recipes, macro guides, healthy swaps, and weekly meal prep ideas.</div>
+        <div class="cat-arrow">→</div>
+      </div>
+      <div class="bento-card bc-blush" onclick="showPage('skincare')">
+        <div class="cat-icon">🧴</div>
+        <div class="cat-name">Skincare & Beauty</div>
+        <div class="cat-desc">Morning and night routines, ingredient deep-dives, product picks, skin-type guides.</div>
+        <div class="cat-arrow">→</div>
+      </div>
+      <div class="bento-card bc-violet tall" onclick="showPage('outfit')">
+        <div class="cat-icon">👗</div>
+        <div class="cat-name">Outfit & Style</div>
+        <div class="cat-desc">Daily outfit ideas, seasonal wardrobes, how to style basics, mix-and-match guides, attire for every occasion — casual, formal, sporty, or chic.</div>
+        <div class="cat-arrow">→</div>
+      </div>
+      <div class="bento-card bc-sky" onclick="showPage('makeup')">
+        <div class="cat-icon">💄</div>
+        <div class="cat-name">Makeup</div>
+        <div class="cat-desc">Everyday looks, tutorials, and product picks for every skill level.</div>
+        <div class="cat-arrow">→</div>
+      </div>
+      <div class="bento-card bc-coral wide" onclick="showPage('sports')">
+        <div class="cat-icon">⚽</div>
+        <div class="cat-name">Sports Nutrition</div>
+        <div class="cat-desc">What to eat before and after your outdoor game. Football, cricket, basketball, or a long run — fuel up right, recover smarter.</div>
+        <div class="cat-arrow">→</div>
+      </div>
+      <div class="bento-card bc-dark" onclick="showPage('routine')">
+        <div class="cat-icon">✨</div>
+        <div class="cat-name">Daily Routine Builder</div>
+        <div class="cat-desc">Build your personalised morning to night routine across all categories.</div>
+        <div class="cat-arrow">→</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section>
+    <div style="text-align:center;max-width:560px;margin:0 auto">
+      <span class="sec-label">How it works</span>
+      <h2 class="sec-title">Simple as a conversation.</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-title">Pick your category</div><div class="step-body">Fitness, food, skincare, style, makeup, or sports. Or search across all at once.</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-title">Tell us about yourself</div><div class="step-body">Your goals, lifestyle, preferences. DailyCare adjusts to you.</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-title">Get your guide</div><div class="step-body">Curated, clear, and practical. Everything backed by research and personal experience.</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-title">Live your day</div><div class="step-body">Save your favorites, build your routine, come back whenever life needs guidance.</div></div>
+    </div>
+  </section>
+
+  <!-- ACCURACY -->
+  <div class="acc-banner">
+    <h2>"How do we know this is accurate?"</h2>
+    <p>Everything on DailyCare comes from thorough research, observation of real patterns, and honest personal experience. We don't guess — we search, try, and verify.</p>
+    <div class="badge-row">
+      <span class="badge">🔍 Researched & observed</span>
+      <span class="badge">💬 Personal experience</span>
+      <span class="badge">📚 Trusted sources</span>
+      <span class="badge">🔄 Regularly updated</span>
+    </div>
+  </div>
+
+  <!-- TESTIMONIALS -->
+  <section>
+    <span class="sec-label">Why people love DailyCare</span>
+    <h2 class="sec-title">Real routines. Real results.</h2>
+    <div class="trust-grid">
+      <div class="trust-card"><span class="quote-mark">"</span><p class="quote">Before DailyCare I was jumping between Pinterest, YouTube, and three different apps just to plan my week. Now it's all here.</p><div class="person"><div class="avatar" style="background:#4A7C59">AM</div><div><div class="p-name">Ayesha M.</div><div class="p-role">Fitness enthusiast, 24</div></div></div></div>
+      <div class="trust-card"><span class="quote-mark">"</span><p class="quote">The sports nutrition section changed everything. I used to eat wrong before matches and wonder why I felt sluggish. Not anymore.</p><div class="person"><div class="avatar" style="background:#5A82A6">RK</div><div><div class="p-name">Rohan K.</div><div class="p-role">Weekend footballer, 28</div></div></div></div>
+      <div class="trust-card"><span class="quote-mark">"</span><p class="quote">I love that it explains the why — why this skincare ingredient, why this workout order, why this meal timing. It treats you like an adult.</p><div class="person"><div class="avatar" style="background:#7B5EA7">SL</div><div><div class="p-name">Simran L.</div><div class="p-role">Student & creator, 21</div></div></div></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-brand">
+      <span class="flogo" onclick="goHome()">Daily<span>Care</span></span>
+      <p>Your personal supermarket for life. One place for workouts, meals, skincare, style, and everything in between.</p>
+    </div>
+    <div class="footer-col"><h4>Explore</h4><ul>
+      <li><a onclick="showPage('workout')">Fitness & Workout</a></li>
+      <li><a onclick="showPage('food')">Healthy Food</a></li>
+      <li><a onclick="showPage('skincare')">Skincare</a></li>
+      <li><a onclick="showPage('outfit')">Outfit & Style</a></li>
+      <li><a onclick="showPage('sports')">Sports Nutrition</a></li>
+      <li><a onclick="showPage('makeup')">Makeup</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>About</h4><ul>
+      <li><a href="#">Our story</a></li>
+      <li><a href="#">How we research</a></li>
+      <li><a href="#">Trust & accuracy</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>More</h4><ul>
+      <li><a onclick="showPage('routine')">Routine Builder</a></li>
+      <li><a href="#">Newsletter</a></li>
+      <li><a href="#">Contact us</a></li>
+    </ul></div>
+  </footer>
+  <div class="footer-bottom">
+    <p>© 2025 DailyCare. Made with care, for your daily life.</p>
+    <p style="font-size:12px;color:var(--ink-light)">Privacy · Terms</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     WORKOUT PAGE
+══════════════════════════════ -->
+<div id="page-workout" class="page">
+  <div class="inner-page">
+    <div class="inner-hero" style="background:var(--sage-light)">
+      <span class="back-btn" onclick="goHome()">← Back to DailyCare</span>
+      <div class="ih-text">
+        <span class="ih-tag" style="background:var(--sage);color:#fff">Workout & Fitness</span>
+        <h2 class="ih-title" style="color:var(--ink)">Move your body.<br><em style="color:var(--sage)">Build your strength.</em></h2>
+        <p class="ih-sub">From complete beginner to advanced athlete — workout plans, tips, and real advice for every level and lifestyle.</p>
+      </div>
+      <div style="font-size:120px;opacity:.35;z-index:0">💪</div>
+    </div>
+    <div class="content-tabs">
+      <button class="tab-btn active" onclick="switchTab('workout','plans')">Weekly Plans</button>
+      <button class="tab-btn" onclick="switchTab('workout','hiit')">HIIT & Cardio</button>
+      <button class="tab-btn" onclick="switchTab('workout','strength')">Strength Training</button>
+      <button class="tab-btn" onclick="switchTab('workout','recovery')">Recovery</button>
+      <button class="tab-btn" onclick="switchTab('workout','beginner')">For Beginners</button>
+    </div>
+
+    <!-- PLANS -->
+    <div id="workout-plans" class="tab-panel active">
+      <div class="info-section">
+        <div class="info-title">7-Day Beginner Workout Week</div>
+        <p class="info-lead">This is a balanced weekly plan for someone starting out — mixing cardio, strength, and rest. No gym required. All bodyweight-friendly.</p>
+        <div class="workout-week">
+          <div class="wday active"><div class="wday-label">Mon</div><div class="wday-name">Full Body Strength</div><div class="wday-note">Squats, push-ups, rows · 30 min</div></div>
+          <div class="wday active"><div class="wday-label">Tue</div><div class="wday-name">Light Cardio</div><div class="wday-note">Walk or jog · 20–30 min</div></div>
+          <div class="wday active"><div class="wday-label">Wed</div><div class="wday-name">Upper Body</div><div class="wday-note">Push-ups, dips, shoulder press · 30 min</div></div>
+          <div class="wday rest"><div class="wday-label">Thu</div><div class="wday-name">Rest / Stretch</div><div class="wday-note">10 min full-body stretch</div></div>
+          <div class="wday active"><div class="wday-label">Fri</div><div class="wday-name">Lower Body</div><div class="wday-note">Lunges, glute bridges, calf raises · 30 min</div></div>
+          <div class="wday active"><div class="wday-label">Sat</div><div class="wday-name">HIIT</div><div class="wday-note">20-min high intensity circuit</div></div>
+          <div class="wday rest"><div class="wday-label">Sun</div><div class="wday-name">Full Rest</div><div class="wday-note">Sleep, hydrate, recover</div></div>
+        </div>
+      </div>
+      <div class="info-section">
+        <div class="info-title">Key Numbers to Know</div>
+        <div class="info-cards">
+          <div class="info-card"><div class="ic-label">Recommended weekly activity</div><div class="ic-value">150 min</div><div class="ic-note">Moderate intensity per week (WHO guideline)</div></div>
+          <div class="info-card"><div class="ic-label">Rest between sets</div><div class="ic-value">60–90s</div><div class="ic-note">For hypertrophy; 2–3 min for pure strength</div></div>
+          <div class="info-card"><div class="ic-label">Reps for muscle growth</div><div class="ic-value">8–12</div><div class="ic-note">At 65–80% of your max effort</div></div>
+          <div class="info-card"><div class="ic-label">Sleep for recovery</div><div class="ic-value">7–9 hrs</div><div class="ic-note">When muscle repair actually happens</div></div>
+        </div>
+      </div>
+      <div class="tip-box tip-sage"><div class="tip-icon">🌱</div><div class="tip-text"><div class="tip-head">Personal tip from DailyCare</div><div class="tip-body">Consistency beats intensity. 20 minutes every day is worth more than one brutal session per week. Start small, stay regular — your body adapts faster than you think.</div></div></div>
+    </div>
+
+    <!-- HIIT -->
+    <div id="workout-hiit" class="tab-panel">
+      <div class="info-section">
+        <div class="info-title">What is HIIT and Why It Works</div>
+        <p class="info-lead">High-Intensity Interval Training alternates between short bursts of maximum effort and brief recovery periods. It burns more calories in less time than steady-state cardio and keeps your metabolism elevated for hours afterward (known as the "afterburn effect").</p>
+        <div class="tip-box tip-gold"><div class="tip-icon">⚡</div><div class="tip-text"><div class="tip-head">20-Minute Fat Burn Circuit</div><div class="tip-body">40 seconds ON, 20 seconds rest. Repeat 4 rounds: Jump squats → Push-ups → Mountain climbers → High knees → Burpees. Rest 90 seconds between rounds.</div></div></div>
+        <div class="tip-box tip-sage"><div class="tip-icon">🏃</div><div class="tip-text"><div class="tip-head">Cardio Without a Gym</div><div class="tip-body">Jump rope (1 of the most effective cardio tools ever), stair sprints, brisk walking uphill, cycling, or dancing. Your heart doesn't care where you are.</div></div></div>
+        <div class="tip-box tip-blush"><div class="tip-icon">⚠️</div><div class="tip-text"><div class="tip-head">Don't Overdo HIIT</div><div class="tip-body">Maximum 3 HIIT sessions per week. Your body needs 48 hours to recover between high-intensity sessions. More is not better — smarter is better.</div></div></div>
+      </div>
+    </div>
+
+    <!-- STRENGTH -->
+    <div id="workout-strength" class="tab-panel">
+      <div class="info-section">
+        <div class="info-title">Strength Training Basics</div>
+        <p class="info-lead">You don't need a gym to build real strength. Understanding the principles matters more than the equipment.</p>
+        <div class="routine-steps">
+          <div class="routine-step"><div class="rs-num" style="background:var(--sage-light);color:var(--sage)">1</div><div class="rs-content"><div class="rs-name">Progressive Overload</div><div class="rs-tip">The golden rule. Gradually increase reps, sets, or resistance week by week. Your muscles only grow when they're challenged beyond what they're used to.</div></div></div>
+          <div class="routine-step"><div class="rs-num" style="background:var(--sage-light);color:var(--sage)">2</div><div class="rs-content"><div class="rs-name">Compound Movements First</div><div class="rs-tip">Squats, deadlifts, push-ups, pull-ups, and rows use multiple muscle groups and burn more calories. Do these at the start of your session when you're fresh.</div></div></div>
+          <div class="routine-step"><div class="rs-num" style="background:var(--sage-light);color:var(--sage)">3</div><div class="rs-content"><div class="rs-name">Form Over Weight</div><div class="rs-tip">Ego lifting causes injuries. A perfect bodyweight squat is worth 10 sloppy weighted ones. Record yourself, check your form, then add weight.</div></div></div>
+          <div class="routine-step"><div class="rs-num" style="background:var(--sage-light);color:var(--sage)">4</div><div class="rs-content"><div class="rs-name">Protein Is Your Best Friend</div><div class="rs-tip">Aim for 1.6–2.2g of protein per kg of body weight on training days. Chicken, eggs, lentils, paneer, curd — great everyday Indian sources.</div></div></div>
+          <div class="routine-step"><div class="rs-num" style="background:var(--sage-light);color:var(--sage)">5</div><div class="rs-content"><div class="rs-name">Train Each Muscle 2x Per Week</div><div class="rs-tip">Research consistently shows training each muscle group twice weekly produces better results than once. Full-body or upper/lower splits work great for this.</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RECOVERY -->
+    <div id="workout-recovery" class="tab-panel">
+      <div class="info-section">
+        <div class="info-title">Recovery Is Where Progress Happens</div>
+        <p class="info-lead">Your muscles don't grow during workouts — they grow during rest. Recovery is not laziness. It's a non-negotiable part of any fitness plan.</p>
+        <div class="info-cards">
+          <div class="info-card"><div class="ic-label">Sleep</div><div class="ic-value">7–9 hrs</div><div class="ic-note">Most HGH (muscle-building hormone) is released during deep sleep</div></div>
+          <div class="info-card"><div class="ic-label">Hydration</div><div class="ic-value">3–4 L/day</div><div class="ic-note">More if you're sweating heavily. Muscles are 75% water.</div></div>
+          <div class="info-card"><div class="ic-label">Post-workout window</div><div class="ic-value">30–60 min</div><div class="ic-note">Eat protein within this window to kickstart muscle repair</div></div>
+          <div class="info-card"><div class="ic-label">Active rest</div><div class="ic-value">10–15 min</div><div class="ic-note">Light walk or stretch on rest days keeps blood flowing</div></div>
+        </div>
+        <br>
+        <div class="tip-box tip-sky"><div class="tip-icon">🧊</div><div class="tip-text"><div class="tip-head">Soreness vs Injury</div><div class="tip-body">Delayed onset muscle soreness (DOMS) peaks 24–48 hours after a workout and feels like a dull ache. Sharp, acute, or joint pain is a warning sign — stop and rest. Never push through joint pain.</div></div></div>
+      </div>
+    </div>
+
+    <!-- BEGINNER -->
+    <div id="workout-beginner" class="tab-panel">
+      <div class="info-section">
+        <div class="info-title">Starting From Zero — No Shame, Just Steps</div>
+        <p class="info-lead">Everyone who is fit today was once a beginner. The most important thing is starting — not perfectly, just starting.</p>
+        <div class="routine-steps">
+          <div class="routine-step"><div class="rs-num" style="background:var(--gold-light);color:var(--gold)">W1</div><div class="rs-content"><div class="rs-name">Week 1–2: Just Move</div><div class="rs-tip">Walk 20–30 minutes every day. That's it. Don't overthink it. Build the habit of showing up before you build the workout.</div></div></div>
+          <div class="routine-step"><div class="rs-num" style="background:var(--gold-light);color:var(--gold)">W3</div><div class="rs-content"><div class="rs-name">Week 3–4: Add Bodyweight</div><div class="rs-tip">3 sets of: 10 squats, 5 push-ups (knees ok!), 10 lunges, 20s plank. Every other day. It takes 15 minutes.</div></div></div>
+          <div class="routine-step"><div class="rs-num" style="background:var(--gold-light);color:var(--gold)">W5</div><div class="rs-content"><div class="rs-name">Week 5+: Build Structure</div><div class="rs-tip">Pick a proper weekly plan (see the Weekly Plans tab). By now your body is ready to handle real structure — and your mind is trained to show up.</div></div></div>
+        </div>
+        <div class="tip-box tip-sage" style="margin-top:24px"><div class="tip-icon">💬</div><div class="tip-text"><div class="tip-head">From personal experience</div><div class="tip-body">The biggest mistake beginners make is doing too much too fast. You get sore, demotivated, and quit. Slow progress that sticks is infinitely better than fast progress you abandon in two weeks.</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     FOOD PAGE
+══════════════════════════════ -->
+<div id="page-food" class="page">
+  <div class="inner-page">
+    <div class="inner-hero" style="background:var(--gold-light)">
+      <span class="back-btn" onclick="goHome()">← Back to DailyCare</span>
+      <div class="ih-text">
+        <span class="ih-tag" style="background:var(--gold);color:#fff">Healthy Food & Meals</span>
+        <h2 class="ih-title">Eat well.<br><em style="color:var(--gold)">Feel everything.</em></h2>
+        <p class="ih-sub">Clean recipes, meal prep ideas, macro guides, and healthy swaps for every kind of eater.</p>
+      </div>
+      <div style="font-size:120px;opacity:.3;z-index:0">🥗</div>
+    </div>
+    <div class="content-tabs">
+      <button class="tab-btn active" onclick="switchTab('food','meals')">Meal Ideas</button>
+      <button class="tab-btn" onclick="switchTab('food','macros')">Macros & Nutrition</button>
+      <button class="tab-btn" onclick="switchTab('food','prep')">Meal Prep</button>
+      <button class="tab-btn" onclick="switchTab('food','swaps')">Healthy Swaps</button>
+    </div>
+
+    <div id="food-meals" class="tab-panel active">
+      <div class="info-section">
+        <div class="info-title">Healthy Meal Ideas for Every Part of the Day</div>
+        <table class="meal-table">
+          <thead><tr><th>Meal</th><th>Ideas</th><th>Why it's good</th></tr></thead>
+          <tbody>
+            <tr><td>Breakfast</td><td>Oats with banana & almonds · Eggs + whole wheat toast · Smoothie with spinach, banana, peanut butter</td><td>Complex carbs + protein = sustained energy, no mid-morning crash</td></tr>
+            <tr><td>Mid-morning snack</td><td>A handful of mixed nuts · Greek yoghurt · Fruit with peanut butter</td><td>Keeps blood sugar steady, prevents overeating at lunch</td></tr>
+            <tr><td>Lunch</td><td>Brown rice + dal + sabzi · Grilled chicken wrap · Rajma rice · Quinoa salad</td><td>Balanced carbs, protein, and fibre. Traditional Indian food is genuinely healthy when cooked simply.</td></tr>
+            <tr><td>Evening snack</td><td>Roasted chana · Sprouts · Apple with curd · Makhana</td><td>Light protein snack prevents late-night hunger crashes</td></tr>
+            <tr><td>Dinner</td><td>Soup + grilled fish or paneer · Veggie stir fry + roti · Lentil soup + salad</td><td>Lighter on carbs in the evening helps digestion and sleep quality</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tip-box tip-gold"><div class="tip-icon">🍽️</div><div class="tip-text"><div class="tip-head">Personal tip: Don't demonise Indian food</div><div class="tip-body">Dal, roti, rice, sabzi — that's a genuinely balanced meal. The problem is portion sizes and deep-frying, not the food itself. Home-cooked Indian food done simply is among the healthiest cuisines in the world.</div></div></div>
+    </div>
+
+    <div id="food-macros" class="tab-panel">
+      <div class="info-section">
+        <div class="info-title">Understanding Macronutrients</div>
+        <p class="info-lead">Macros are the three main nutrients your body runs on. You need all three — the goal is balance, not elimination.</p>
+        <div class="info-cards">
+          <div class="info-card"><div class="ic-label">Protein</div><div class="ic-value">1.6–2.2g / kg</div><div class="ic-note">Builds and repairs muscle. Sources: chicken, eggs, dal, paneer, curd, fish, tofu.</div></div>
+          <div class="info-card"><div class="ic-label">Carbohydrates</div><div class="ic-value">45–65% calories</div><div class="ic-note">Your brain and body's primary fuel. Prefer whole grains, fruits, vegetables over refined carbs.</div></div>
+          <div class="info-card"><div class="ic-label">Healthy Fats</div><div class="ic-value">20–35% calories</div><div class="ic-note">Hormones, brain function, nutrient absorption. Sources: nuts, seeds, avocado, olive oil, ghee (in moderation).</div></div>
+          <div class="info-card"><div class="ic-label">Fibre</div><div class="ic-value">25–35g / day</div><div class="ic-note">Gut health, satiety, blood sugar control. Most Indians are severely under-eating fibre.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="food-prep" class="tab-panel">
+      <div class="info-section">
+        <div class="info-title">Sunday Meal Prep — Save Your Week</div>
+        <p class="info-lead">Spend 90 minutes on Sunday and eat well all week without thinking. Here's a simple prep routine that actually works.</p>
+        <div class="routine-steps">
+          <div class="routine-step"><div class="rs-num" style="background:var(--gold-light);color:var(--gold)">1</div><div class="rs-content"><div class="rs-name">Cook a large batch of grains</div><div class="rs-tip">Brown rice, quinoa, or oats. Enough for 4–5 days. Stores well in the fridge for up to 5 days.</div></div></div>
+          <div class="routine-step"><div class="rs-num" style="background:var(--gold-light);color:var(--gold)">2</div><div class="rs-content"><div class="rs-name">Prep your protein</div><div class="rs-tip">Boil eggs (lasts 5 days), grill chicken breast, or cook a big pot of dal or rajma. Mix and match through the week.</div></div></div>
+          <div class="routine-step"><div class="rs-num" style="background:var(--gold-light);color:var(--gold)">3</div><div class="rs-content"><div class="rs-name">Wash and chop vegetables</div><div class="rs-tip">Cucumbers, carrots, capsicum, broccoli. Store in airtight containers. Ready to grab for salads, stir-fries, or snacks.</div></div></div>
+          <div class="routine-step"><div class="rs-num" style="background:var(--gold-light);color:var(--gold)">4</div><div class="rs-content"><div class="rs-name">Make one big sauce or masala base</div><div class="rs-tip">A basic tomato-onion-spice base works for almost any sabzi. Make it once, use it four times.</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="food-swaps" class="tab-panel">
+      <div class="info-section">
+        <div class="info-title">Easy Healthy Swaps</div>
+        <p class="info-lead">You don't have to give up everything you love. Small swaps compound into massive results over time.</p>
+        <table class="meal-table">
+          <thead><tr><th>Instead of</th><th>Try this</th><th>Benefit</th></tr></thead>
+          <tbody>
+            <tr><td>White rice (large portion)</td><td>Brown rice / millets or half the portion with more dal</td><td>More fibre, slower blood sugar rise</td></tr>
+            <tr><td>Maida roti / white bread</td><td>Whole wheat roti / multigrain bread</td><td>More nutrients, keeps you full longer</td></tr>
+            <tr><td>Fried snacks (chips, samosa)</td><td>Roasted makhana, chana, or mixed nuts</td><td>Same crunch, far fewer empty calories</td></tr>
+            <tr><td>Sugary drinks / cola</td><td>Nimbu paani (no sugar), coconut water, plain water</td><td>Eliminates hidden sugar load</td></tr>
+            <tr><td>Heavy cream-based curries</td><td>Tomato + spice base with less oil</td><td>Same flavour profile, fraction of the fat</td></tr>
+            <tr><td>Ice cream</td><td>Frozen banana blended (or small portion of real ice cream)</td><td>Less guilt — though real ice cream once a week is absolutely fine</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     SKINCARE PAGE
+══════════════════════════════ -->
+<div id="page-skincare" class="page">
+  <div class="inner-page">
+    <div class="inner-hero" style="background:var(--blush-light)">
+      <span class="back-btn" onclick="goHome()">← Back to DailyCare</span>
+      <div class="ih-text">
+        <span class="ih-tag" style="background:var(--blush);color:#fff">Skincare & Beauty</span>
+        <h2 class="ih-title">Your skin.<br><em style="color:var(--blush)">Your ritual.</em></h2>
+        <p class="ih-sub">Morning routines, evening rituals, ingredient guides, and honest advice for every skin type.</p>
+      </div>
+      <div style="font-size:120px;opacity:.3;z-index:0">🧴</div>
+    </div>
+    <div class="content-tabs">
+      <button class="tab-btn active" onclick="switchTab('skincare','morning')">Morning Routine</button>
+      <button class="tab-btn" onclick="switchTab('skincare','night')">Night Routine</button>
+      <button class="tab-btn" onclick="switchTab('skincare','ingredients')">Ingredients Guide</button>
+      <button class="tab-btn" onclick="switchTab('skincare','skintypes')">Skin Types</button>
+    </div>
+
+    <div id="skincare-morning" class="tab-panel active">
+      <div class="info-section">
+        <div class="info-title">Morning Skincare Routine (5 Steps)</div>
+        <p class="info-lead">Keep mornings light and protective. The goal is to prep your skin for the day and defend against sun, pollution, and dryness.</p>
+        <div class="routine-steps">
+          <div class="routine-step"><div class="rs-num" style="background:var(--blush-light);color:var(--blush)">1</div><div class="rs-content"><div class="rs-name">Gentle Cleanser</div><div class="rs-tip">Use a mild, pH-balanced face wash. You're removing sweat and oil from sleep — you don't need anything harsh. Avoid soap bars on your face.</div></div></div>
+          <div class="routine-step"><div class="rs-num" style="background:var(--blush-light);color:var(--blush)">2</div><div class="rs-content"><div class="rs-name">Toner (optional but good)</div><div class="rs-tip">A simple alcohol-free toner restores your skin's pH and preps it for the next steps. Rose water works and is affordable.</div></div></div>
+          <div class="routine-step"><div class="rs-num" style="background:var(--blush-light);color:var(--blush)">3</div><div class="rs-content"><div class="rs-name">Vitamin C Serum</div><div class="rs-tip">Applied in the morning, Vitamin C brightens skin, evens tone, and boosts SPF protection. Let it absorb for 2 minutes before the next step.</div></div></div>
+          <div class="routine-step"><div class="rs-num" style="background:var(--blush-light);color:var(--blush)">4</div><div class="rs-content"><div class="rs-name">Moisturiser</div><div class="rs-tip">Even oily skin needs moisture. Dehydrated skin overproduces oil. Use a lightweight, non-comedogenic moisturiser suited to your skin type.</div></div></div>
+          <div class="routine-step"><div class="rs-num" style="background:var(--blush-light);color:var(--blush)">5</div><div class="rs-content"><div class="rs-name">SPF 30–50 (Non-negotiable)</div><div class="rs-tip">This is the single most impactful step in your entire skincare routine. UV damage causes 80% of visible ageing. Wear SPF every single day, even indoors, even when cloudy.</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="skincare-night" class="tab-panel">
+      <div class="info-section">
+        <div class="info-title">Night Skincare Routine (Your skin repairs itself at night)</div>
+        <p class="info-lead">Evenings are for repairing, treating, and nourishing. Your skin cell turnover is highest while you sleep — give it what it needs.</p>
+        <div class="routine-steps">
+          <div class="routine-step"><div class="rs-num" style="background:var(--blush-light);color:var(--blush)">1</div><div class="rs-content"><div class="rs-name">Double Cleanse (if you wear makeup/SPF)</div><div class="rs-tip">First, micellar water or cleansing balm to remove SPF and makeup. Then a gentle face wash. One cleanse isn't enough to fully remove these.</div></div></div>
+          <div class="routine-step"><div class="rs-num" style="background:var(--blush-light);color:var(--blush)">2</div><div class="rs-content"><div class="rs-name">Exfoliate (2–3x per week only)</div><div class="rs-tip">Use a chemical exfoliant — AHA (glycolic/lactic acid) for dry skin, BHA (salicylic acid) for oily/acne-prone. Never scrub physically — it creates micro-tears.</div></div></div>
+          <div class="routine-step"><div class="rs-num" style="background:var(--blush-light);color:var(--blush)">3</div><div class="rs-content"><div class="rs-name">Treatment Serum</div><div class="rs-tip">Niacinamide for pores and brightness. Retinol for anti-ageing (start 2x/week, work up slowly). Hyaluronic acid for hydration. Pick one, use consistently.</div></div></div>
+          <div class="routine-step"><div class="rs-num" style="background:var(--blush-light);color:var(--blush)">4</div><div class="rs-content"><div class="rs-name">Night Cream or Facial Oil</div><div class="rs-tip">Richer than day moisturiser. Look for ceramides, peptides, or squalane. This seals in everything and repairs the skin barrier overnight.</div></div></div>
+        </div>
+        <div class="tip-box tip-blush" style="margin-top:24px"><div class="tip-icon">💤</div><div class="tip-text"><div class="tip-head">Sleep is your best skincare product</div><div class="tip-body">No serum can replicate what 8 hours of good sleep does for your skin. Cortisol (stress hormone) breaks down collagen. Sleep and stress management are skincare.</div></div></div>
+      </div>
+    </div>
+
+    <div id="skincare-ingredients" class="tab-panel">
+      <div class="info-section">
+        <div class="info-title">Ingredient Cheat Sheet</div>
+        <table class="meal-table">
+          <thead><tr><th>Ingredient</th><th>What it does</th><th>Best for</th><th>When to use</th></tr></thead>
+          <tbody>
+            <tr><td>Niacinamide</td><td>Reduces pores, evens skin tone, controls oil, brightens</td><td>All skin types, especially oily</td><td>Morning or night</td></tr>
+            <tr><td>Hyaluronic Acid</td><td>Draws moisture into skin, plumps, hydrates</td><td>All types, especially dry/dehydrated</td><td>Morning & night</td></tr>
+            <tr><td>Retinol / Retinoids</td><td>Cell turnover, anti-ageing, reduces fine lines and dark spots</td><td>Ages 25+, normal to dry skin</td><td>Night only (avoid sun)</td></tr>
+            <tr><td>Vitamin C</td><td>Brightens, antioxidant protection, fades dark spots</td><td>Dull, uneven, or hyperpigmented skin</td><td>Morning only</td></tr>
+            <tr><td>Salicylic Acid (BHA)</td><td>Unclogs pores, treats acne, reduces blackheads</td><td>Oily, acne-prone skin</td><td>Night, 2–3x/week</td></tr>
+            <tr><td>Glycolic Acid (AHA)</td><td>Exfoliates dead cells, smooths texture, brightens</td><td>Dry or dull skin</td><td>Night, 2–3x/week</td></tr>
+            <tr><td>Ceramides</td><td>Repairs and strengthens skin barrier</td><td>Sensitive, dry, or damaged skin</td><td>Morning & night</td></tr>
+            <tr><td>SPF (sunscreen)</td><td>Protects against UV-A and UV-B damage</td><td>Literally everyone, every day</td><td>Every morning, reapply outdoors</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="skincare-skintypes" class="tab-panel">
+      <div class="info-section">
+        <div class="info-title">Finding Your Skin Type</div>
+        <p class="info-lead">Wash your face with a gentle cleanser, pat dry, and wait 1 hour without applying anything. Then observe.</p>
+        <div class="info-cards">
+          <div class="info-card"><div class="ic-label">Oily Skin</div><div class="ic-value">Shiny all over</div><div class="ic-note">Enlarged pores, prone to breakouts. Use lightweight, non-comedogenic products. Niacinamide and salicylic acid are your friends.</div></div>
+          <div class="info-card"><div class="ic-label">Dry Skin</div><div class="ic-value">Tight, flaky</div><div class="ic-note">Feels uncomfortable. Focus on hydration and barrier repair. Ceramides, hyaluronic acid, and rich night creams.</div></div>
+          <div class="info-card"><div class="ic-label">Combination</div><div class="ic-value">Oily T-zone, dry cheeks</div><div class="ic-note">Most common type. Use light hydration overall, targeted products where needed. Multi-masking works well.</div></div>
+          <div class="info-card"><div class="ic-label">Sensitive</div><div class="ic-value">Redness, reacts easily</div><div class="ic-note">Fewer, simpler products. Fragrance-free. Patch test everything. Centella asiatica and ceramides are soothing.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     OUTFIT PAGE
+══════════════════════════════ -->
+<div id="page-outfit" class="page">
+  <div class="inner-page">
+    <div class="inner-hero" style="background:var(--violet-light)">
+      <span class="back-btn" onclick="goHome()">← Back to DailyCare</span>
+      <div class="ih-text">
+        <span class="ih-tag" style="background:var(--violet);color:#fff">Outfit & Style</span>
+        <h2 class="ih-title">Dress with<br><em style="color:var(--violet)">intention.</em></h2>
+        <p class="ih-sub">Daily outfit ideas, wardrobe basics, and style guides for every occasion and body type.</p>
+      </div>
+      <div style="font-size:120px;opacity:.3;z-index:0">👗</div>
+    </div>
+    <div class="content-tabs">
+      <button class="tab-btn active" onclick="switchTab('outfit','daily')">Daily Looks</button>
+      <button class="tab-btn" onclick="switchTab('outfit','basics')">Wardrobe Basics</button>
+      <button class="tab-btn" onclick="switchTab('outfit','occasions')">By Occasion</button>
+      <button class="tab-btn" onclick="switchTab('outfit','tips')">Style Tips</button>
+    </div>
+
+    <div id="outfit-daily" class="tab-panel active">
+      <div class="info-section">
+        <div class="info-title">Daily Outfit Formulas That Always Work</div>
+        <p class="info-lead">Forget overthinking. These are reliable outfit formulas you can build on any day in minutes.</p>
+        <div class="outfit-grid">
+          <div class="outfit-card"><div class="outfit-img" style="background:var(--sage-light)">🪴</div><div class="outfit-info"><div class="outfit-label">Casual Everyday</div><div class="outfit-name">Clean & Easy</div><div class="outfit-pieces">White tee + straight-leg jeans + white sneakers + minimal bag. Foolproof, polished, timeless.</div></div></div>
+          <div class="outfit-card"><div class="outfit-img" style="background:var(--violet-light)">🌸</div><div class="outfit-info"><div class="outfit-label">Smart Casual</div><div class="outfit-name">Effortless Chic</div><div class="outfit-pieces">Flowy midi skirt + fitted top + sandals or loafers. Add a thin belt to define your waist.</div></div></div>
+          <div class="outfit-card"><div class="outfit-img" style="background:var(--gold-light)">☀️</div><div class="outfit-info"><div class="outfit-label">Weekend</div><div class="outfit-name">Relaxed Warm</div><div class="outfit-pieces">Co-ord set or linen trousers + tucked-in shirt + slide sandals. Low effort, high reward.</div></div></div>
+          <div class="outfit-card"><div class="outfit-img" style="background:var(--sky-light)">💼</div><div class="outfit-info"><div class="outfit-label">Office / College</div><div class="outfit-name">Put-Together</div><div class="outfit-pieces">Trousers/formal pants + plain or printed shirt + clean shoes. Neat hair = 50% of the look.</div></div></div>
+          <div class="outfit-card"><div class="outfit-img" style="background:var(--blush-light)">🌙</div><div class="outfit-info"><div class="outfit-label">Evening Out</div><div class="outfit-name">Night Elevated</div><div class="outfit-pieces">Satin or silky top + dark trousers or a skirt + heeled sandals. Add one statement accessory.</div></div></div>
+          <div class="outfit-card"><div class="outfit-img" style="background:var(--coral-light)">🏃</div><div class="outfit-info"><div class="outfit-label">Active / Sporty</div><div class="outfit-name">Athleisure Done Right</div><div class="outfit-pieces">Matching set (biker shorts or leggings + sports bra/crop) + oversized zip hoodie + clean trainers.</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="outfit-basics" class="tab-panel">
+      <div class="info-section">
+        <div class="info-title">10 Wardrobe Basics Every Closet Needs</div>
+        <p class="info-lead">Build your wardrobe around these 10 pieces and you'll never have "nothing to wear" again. Buy quality over quantity.</p>
+        <div class="routine-steps">
+          <div class="routine-step"><div class="rs-num" style="background:var(--violet-light);color:var(--violet)">1</div><div class="rs-content"><div class="rs-name">White T-Shirt (good quality, well-fitted)</div><div class="rs-tip">The single most versatile piece of clothing ever made. Goes with everything.</div></div></div>
+          <div class="routine-step"><div class="rs-num" style="background:var(--violet-light);color:var(--violet)">2</div><div class="rs-content"><div class="rs-name">Well-Fitted Jeans (your correct size)</div><div class="rs-tip">Straight or slim fit. Dark wash for dressier occasions, light wash for casual. Fit matters more than brand.</div></div></div>
+          <div class="routine-step"><div class="rs-num" style="background:var(--violet-light);color:var(--violet)">3</div><div class="rs-content"><div class="rs-name">White Sneakers</div><div class="rs-tip">Clean, simple, white. They go with literally everything and elevate even basic outfits.</div></div></div>
+          <div class="routine-step"><div class="rs-num" style="background:var(--violet-light);color:var(--violet)">4</div><div class="rs-content"><div class="rs-name">Black Trousers / Formal Pants</div><div class="rs-tip">For when you need to look pulled together quickly. Pair with anything.</div></div></div>
+          <div class="routine-step"><div class="rs-num" style="background:var(--violet-light);color:var(--violet)">5</div><div class="rs-content"><div class="rs-name">A Neutral Blazer or Jacket</div><div class="rs-tip">Black, beige, or navy. Throws over any outfit and instantly adds structure and intention.</div></div></div>
+          <div class="routine-step"><div class="rs-num" style="background:var(--violet-light);color:var(--violet)">6</div><div class="rs-content"><div class="rs-name">A Classic Kurta or Ethnic Piece</div><div class="rs-tip">For festivals, weddings, and events. One or two beautiful ones last years and always feel right.</div></div></div>
+          <div class="routine-step"><div class="rs-num" style="background:var(--violet-light);color:var(--violet)">7</div><div class="rs-content"><div class="rs-name">A Midi Dress or Skirt</div><div class="rs-tip">Easy to style, universally flattering, works in multiple contexts from brunch to office.</div></div></div>
+          <div class="routine-step"><div class="rs-num" style="background:var(--violet-light);color:var(--violet)">8</div><div class="rs-content"><div class="rs-name">A Good Bag (one you use daily)</div><div class="rs-tip">Doesn't need to be expensive. Just well-made and versatile — tote, sling, or shoulder bag.</div></div></div>
+          <div class="routine-step"><div class="rs-num" style="background:var(--violet-light);color:var(--violet)">9</div><div class="rs-content"><div class="rs-name">Comfortable Flat Shoes or Sandals</div><div class="rs-tip">Something you can walk all day in and still look put together.</div></div></div>
+          <div class="routine-step"><div class="rs-num" style="background:var(--violet-light);color:var(--violet)">10</div><div class="rs-content"><div class="rs-name">A Statement Piece (your personality)</div><div class="rs-tip">One item that makes you feel like yourself — a print, a colour, a texture. The rest can be neutral.</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="outfit-occasions" class="tab-panel">
+      <div class="info-section">
+        <div class="info-title">What to Wear Where</div>
+        <table class="meal-table">
+          <thead><tr><th>Occasion</th><th>Outfit formula</th><th>Key tip</th></tr></thead>
+          <tbody>
+            <tr><td>College / University</td><td>Jeans + printed/plain top + sneakers or flats</td><td>Comfort first. You're sitting, walking, and carrying bags all day.</td></tr>
+            <tr><td>Office (formal)</td><td>Shirt + trousers + formal shoes / Blazer + dress + heels</td><td>Fit is everything in formal wear. Get your clothes tailored — it makes a dramatic difference.</td></tr>
+            <tr><td>Casual outing / mall</td><td>Co-ord set / tee + jeans / sundress + sandals</td><td>Add sunglasses and a bag and you're done. Simple always wins.</td></tr>
+            <tr><td>Wedding / festive</td><td>Saree / lehenga / salwar suit / indo-western fusion</td><td>Invest in one or two quality pieces you rotate. Coordinate accessories to the outfit, not the other way around.</td></tr>
+            <tr><td>Date night</td><td>Something you feel genuinely confident in</td><td>Confidence is your best accessory. Wear what makes you feel amazing, not what you think you should wear.</td></tr>
+            <tr><td>Workout / gym</td><td>Matching set or comfortable separates + supportive trainers</td><td>Wear fabrics that breathe — cotton or moisture-wicking. Your workout clothes should move with you.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="outfit-tips" class="tab-panel">
+      <div class="info-section">
+        <div class="info-title">Style Rules That Actually Matter</div>
+        <div class="tip-box tip-violet"><div class="tip-icon">✂️</div><div class="tip-text"><div class="tip-head">Fit beats everything</div><div class="tip-body">A ₹300 plain tee that fits you perfectly looks better than a ₹3000 designer piece that doesn't. Get things altered. Tailoring is one of the highest-ROI things you can do for your wardrobe.</div></div></div>
+        <div class="tip-box tip-sage"><div class="tip-icon">🎨</div><div class="tip-text"><div class="tip-head">The 3-colour rule</div><div class="tip-body">Keep any outfit to a maximum of 3 colours. One dominant, one secondary, one accent. Neutrals (black, white, beige, grey) don't count as a "colour" — they're the base.</div></div></div>
+        <div class="tip-box tip-gold"><div class="tip-icon">🪙</div><div class="tip-text"><div class="tip-head">Spend more on shoes and bags</div><div class="tip-body">People notice your shoes and bag more than you think. A quality accessory elevates a basic outfit. A cheap bag drags down even an expensive one.</div></div></div>
+        <div class="tip-box tip-blush"><div class="tip-icon">🧺</div><div class="tip-text"><div class="tip-head">Capsule your wardrobe</div><div class="tip-body">30–40 pieces that all work together is more empowering than 100 pieces that don't. When everything mixes and matches, getting dressed becomes effortless.</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     SPORTS NUTRITION PAGE
+══════════════════════════════ -->
+<div id="page-sports" class="page">
+  <div class="inner-page">
+    <div class="inner-hero" style="background:var(--coral-light)">
+      <span class="back-btn" onclick="goHome()">← Back to DailyCare</span>
+      <div class="ih-text">
+        <span class="ih-tag" style="background:var(--coral);color:#fff">Sports Nutrition</span>
+        <h2 class="ih-title">Fuel to<br><em style="color:var(--coral)">perform.</em></h2>
+        <p class="ih-sub">What to eat before and after your game — for every sport, every body, at every level.</p>
+      </div>
+      <div style="font-size:120px;opacity:.3;z-index:0">⚽</div>
+    </div>
+    <div class="content-tabs">
+      <button class="tab-btn active" onclick="switchTab('sports','pregame')">Before the Game</button>
+      <button class="tab-btn" onclick="switchTab('sports','postgame')">After the Game</button>
+      <button class="tab-btn" onclick="switchTab('sports','bysport')">By Sport</button>
+      <button class="tab-btn" onclick="switchTab('sports','hydration')">Hydration</button>
+    </div>
+
+    <div id="sports-pregame" class="tab-panel active">
+      <div class="info-section">
+        <div class="info-title">Pre-Game Nutrition — Timing Is Everything</div>
+        <p class="info-lead">What you eat before playing directly affects your energy, concentration, and stamina. The goal is stable blood sugar, available fuel, and a settled stomach.</p>
+        <div class="info-cards">
+          <div class="info-card"><div class="ic-label">3–4 hours before</div><div class="ic-value">Full meal</div><div class="ic-note">Rice + dal + sabzi, or oats + eggs. Complex carbs + moderate protein. Plenty of time to digest.</div></div>
+          <div class="info-card"><div class="ic-label">1–2 hours before</div><div class="ic-value">Light snack</div><div class="ic-note">Banana + peanut butter, or toast + a boiled egg. Easy to digest, quick energy.</div></div>
+          <div class="info-card"><div class="ic-label">30–45 min before</div><div class="ic-value">Simple carb only</div><div class="ic-note">A banana, some dates, or a small handful of raisins. Quick glucose, no heaviness.</div></div>
+          <div class="info-card"><div class="ic-label">Right before</div><div class="ic-value">Hydrate only</div><div class="ic-note">250–500ml water. No heavy food in the last 30 minutes — you'll cramp.</div></div>
+        </div>
+        <br>
+        <div class="tip-box tip-blush"><div class="tip-icon">🚫</div><div class="tip-text"><div class="tip-head">What to AVOID before a game</div><div class="tip-body">Fried food, heavy curries, dairy (can cause bloating), high-fibre foods (beans, raw vegetables), and anything new you've never eaten before a game. Stick to foods your stomach knows.</div></div></div>
+        <div class="tip-box tip-sage"><div class="tip-icon">💡</div><div class="tip-text"><div class="tip-head">Personal experience tip</div><div class="tip-body">A banana 45 minutes before is one of the most consistent performance foods there is. Natural sugars, potassium for muscle function, easy on the stomach. Almost every athlete uses this.</div></div></div>
+      </div>
+    </div>
+
+    <div id="sports-postgame" class="tab-panel">
+      <div class="info-section">
+        <div class="info-title">Post-Game Recovery Nutrition</div>
+        <p class="info-lead">After a game, your muscles are depleted of glycogen (fuel), slightly damaged, and need repair. The 30–60 minute window after playing is critical.</p>
+        <div class="routine-steps">
+          <div class="routine-step"><div class="rs-num" style="background:var(--coral-light);color:var(--coral)">1</div><div class="rs-content"><div class="rs-name">Rehydrate First (within 10 min)</div><div class="rs-tip">Water is the priority. Add a pinch of salt and sugar, or coconut water, to replace electrolytes. Don't wait until you're thirsty — you're already dehydrated.</div></div></div>
+          <div class="routine-step"><div class="rs-num" style="background:var(--coral-light);color:var(--coral)">2</div><div class="rs-content"><div class="rs-name">Carbs + Protein Snack (within 30 min)</div><div class="rs-tip">Curd with banana, or a glass of milk and a handful of nuts, or peanut butter on toast. 3:1 ratio of carbs to protein is the golden ratio for glycogen replenishment.</div></div></div>
+          <div class="routine-step"><div class="rs-num" style="background:var(--coral-light);color:var(--coral)">3</div><div class="rs-content"><div class="rs-name">Full Recovery Meal (within 2 hours)</div><div class="rs-tip">Rice + dal + protein (chicken, paneer, eggs, fish). Anti-inflammatory additions: turmeric in your dal, ginger, leafy greens. This is where recovery actually begins.</div></div></div>
+          <div class="routine-step"><div class="rs-num" style="background:var(--coral-light);color:var(--coral)">4</div><div class="rs-content"><div class="rs-name">Sleep That Night</div><div class="rs-tip">Most muscle repair happens during sleep. Don't stay up late after an evening game. Your body is in repair mode — let it work.</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="sports-bysport" class="tab-panel">
+      <div class="info-section">
+        <div class="info-title">Nutrition Guide by Sport</div>
+        <div class="sport-grid">
+          <div class="sport-card">
+            <div class="sport-header"><div class="sport-emoji">⚽</div><div class="sport-name">Football / Soccer</div></div>
+            <div class="sport-divider">Before (3–4 hrs)</div>
+            <div class="sport-item">Rice or pasta + grilled chicken + vegetables</div>
+            <div class="sport-item">Avoid heavy spices and oily food</div>
+            <div class="sport-divider">Before (30–45 min)</div>
+            <div class="sport-item">Banana or 4–6 dates</div>
+            <div class="sport-item">500ml water</div>
+            <div class="sport-divider">After</div>
+            <div class="sport-item">Chocolate milk or banana + curd (quick recovery)</div>
+            <div class="sport-item">Full meal within 2 hours</div>
+          </div>
+          <div class="sport-card">
+            <div class="sport-header"><div class="sport-emoji">🏏</div><div class="sport-name">Cricket</div></div>
+            <div class="sport-divider">Before (long match day)</div>
+            <div class="sport-item">High-carb breakfast: oats, whole wheat toast, eggs</div>
+            <div class="sport-item">Plenty of water throughout the day</div>
+            <div class="sport-divider">During (breaks)</div>
+            <div class="sport-item">Fruits, nuts, energy bars, coconut water</div>
+            <div class="sport-item">Avoid heavy lunch mid-match (causes sluggishness)</div>
+            <div class="sport-divider">After</div>
+            <div class="sport-item">Protein-rich meal: chicken, eggs, dal</div>
+            <div class="sport-item">Electrolyte replenishment is critical</div>
+          </div>
+          <div class="sport-card">
+            <div class="sport-header"><div class="sport-emoji">🏀</div><div class="sport-name">Basketball</div></div>
+            <div class="sport-divider">Before</div>
+            <div class="sport-item">Pasta / rice + lean protein 3 hrs out</div>
+            <div class="sport-item">Banana or energy gel 30 min out</div>
+            <div class="sport-divider">During</div>
+            <div class="sport-item">Water or sports drink at every break</div>
+            <div class="sport-divider">After</div>
+            <div class="sport-item">Quick: protein shake or milk + fruit</div>
+            <div class="sport-item">Full meal: rice + protein + vegetables</div>
+          </div>
+          <div class="sport-card">
+            <div class="sport-header"><div class="sport-emoji">🏃</div><div class="sport-name">Running (5K+)</div></div>
+            <div class="sport-divider">Before (2 hrs)</div>
+            <div class="sport-item">Toast + peanut butter + banana</div>
+            <div class="sport-item">Avoid dairy and high-fibre foods</div>
+            <div class="sport-divider">During (long runs)</div>
+            <div class="sport-item">Water every 20 min; energy gel or dates at 45+ min mark</div>
+            <div class="sport-divider">After</div>
+            <div class="sport-item">Chocolate milk is proven to be an excellent recovery drink</div>
+            <div class="sport-item">Protein + carb meal within the hour</div>
+          </div>
+          <div class="sport-card">
+            <div class="sport-header"><div class="sport-emoji">🏸</div><div class="sport-name">Badminton</div></div>
+            <div class="sport-divider">Before</div>
+            <div class="sport-item">Light meal 2 hrs out: rice/roti + dal</div>
+            <div class="sport-item">Banana 30 minutes before</div>
+            <div class="sport-divider">During</div>
+            <div class="sport-item">Small sips of water between sets — don't overdrink</div>
+            <div class="sport-divider">After</div>
+            <div class="sport-item">Rehydrate, then eat a balanced meal</div>
+            <div class="sport-item">Stretch before the meal, not after</div>
+          </div>
+          <div class="sport-card">
+            <div class="sport-header"><div class="sport-emoji">🤸</div><div class="sport-name">Gym / Weight Training</div></div>
+            <div class="sport-divider">Before (1–2 hrs)</div>
+            <div class="sport-item">Oats + whey protein or boiled eggs + toast</div>
+            <div class="sport-item">Coffee (black) can enhance performance</div>
+            <div class="sport-divider">After (within 30 min)</div>
+            <div class="sport-item">Protein shake or eggs + rice</div>
+            <div class="sport-item">This is the most critical window for muscle building</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="sports-hydration" class="tab-panel">
+      <div class="info-section">
+        <div class="info-title">Hydration — The Most Underrated Performance Factor</div>
+        <p class="info-lead">Even mild dehydration (1–2% of body weight) reduces athletic performance by up to 10%. Most people are chronically slightly dehydrated and don't know it.</p>
+        <div class="info-cards">
+          <div class="info-card"><div class="ic-label">Daily baseline</div><div class="ic-value">3–4 L</div><div class="ic-note">More in heat, more on game days. Urine colour should be pale yellow — darker means drink more.</div></div>
+          <div class="info-card"><div class="ic-label">Before game</div><div class="ic-value">500ml</div><div class="ic-note">2 hours before. Then another 250ml 30 min before. Don't chug right before — you'll feel heavy.</div></div>
+          <div class="info-card"><div class="ic-label">During game</div><div class="ic-value">150–250ml</div><div class="ic-note">Every 15–20 minutes of play. Small sips, not gulps. Avoid ice-cold water mid-game (cramps).</div></div>
+          <div class="info-card"><div class="ic-label">After game</div><div class="ic-value">500ml–1L</div><div class="ic-note">With electrolytes. Coconut water, ORS, or add a pinch of salt + sugar to plain water.</div></div>
+        </div>
+        <br>
+        <div class="tip-box tip-sky"><div class="tip-icon">🥥</div><div class="tip-text"><div class="tip-head">Coconut water is nature's sports drink</div><div class="tip-body">Contains natural electrolytes (potassium, sodium, magnesium) in ideal ratios for rehydration after exercise. Far better than most commercial sports drinks, which are loaded with sugar and artificial flavouring.</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     MAKEUP PAGE
+══════════════════════════════ -->
+<div id="page-makeup" class="page">
+  <div class="inner-page">
+    <div class="inner-hero" style="background:var(--sky-light)">
+      <span class="back-btn" onclick="goHome()">← Back to DailyCare</span>
+      <div class="ih-text">
+        <span class="ih-tag" style="background:var(--sky);color:#fff">Makeup</span>
+        <h2 class="ih-title">Enhance.<br><em style="color:var(--sky)">Express. Enjoy.</em></h2>
+        <p class="ih-sub">Everyday looks, beginner tutorials, product guides and honest tips for every skill level.</p>
+      </div>
+      <div style="font-size:120px;opacity:.3;z-index:0">💄</div>
+    </div>
+    <div class="content-tabs">
+      <button class="tab-btn active" onclick="switchTab('makeup','everyday')">Everyday Looks</button>
+      <button class="tab-btn" onclick="switchTab('makeup','beginner')">Beginner Guide</button>
+      <button class="tab-btn" onclick="switchTab('makeup','products')">Products to Start With</button>
+      <button class="tab-btn" onclick="switchTab('makeup','tips')">Pro Tips</button>
+    </div>
+
+    <div id="makeup-everyday" class="tab-panel active">
+      <div class="info-section">
+        <div class="info-title">3 Everyday Makeup Looks</div>
+        <div class="makeup-look">
+          <div class="ml-header"><div class="ml-icon">🌿</div><div class="ml-name">5-Minute No-Makeup Makeup</div></div>
+          <ul class="ml-steps">
+            <li><span class="sn">1</span>Moisturiser + SPF as your base. Let it absorb for 2 minutes.</li>
+            <li><span class="sn">2</span>Light concealer under eyes and on any blemishes. Blend with fingers.</li>
+            <li><span class="sn">3</span>Tinted lip balm or a sheer neutral gloss. Something close to your natural lip colour.</li>
+            <li><span class="sn">4</span>One coat of mascara on upper lashes only. Opens the eyes instantly.</li>
+            <li><span class="sn">5</span>Fill in brow gaps lightly with a pencil or spoolie. Brows frame everything.</li>
+          </ul>
+        </div>
+        <div class="makeup-look">
+          <div class="ml-header"><div class="ml-icon">☀️</div><div class="ml-name">Everyday Glam (15 minutes)</div></div>
+          <ul class="ml-steps">
+            <li><span class="sn">1</span>Primer on T-zone or wherever you get shiny. Helps everything last.</li>
+            <li><span class="sn">2</span>Light-medium coverage foundation or BB cream. Blend outward from the centre.</li>
+            <li><span class="sn">3</span>Concealer under eyes, set with light powder.</li>
+            <li><span class="sn">4</span>Bronzer lightly swept on the temples, cheekbones, and nose (where the sun hits). Blush on the apples of the cheeks.</li>
+            <li><span class="sn">5</span>Neutral eyeshadow on the lid (light on inner corner, medium/dark in the crease).</li>
+            <li><span class="sn">6</span>Mascara top and bottom. Filled brows. A nude or pinky-brown lip.</li>
+          </ul>
+        </div>
+        <div class="makeup-look">
+          <div class="ml-header"><div class="ml-icon">🌙</div><div class="ml-name">Evening / Event Look (25 minutes)</div></div>
+          <ul class="ml-steps">
+            <li><span class="sn">1</span>Full coverage foundation, blended well. Set with powder to control shine.</li>
+            <li><span class="sn">2</span>Contour along the jawline and sides of nose if you like structure.</li>
+            <li><span class="sn">3</span>Smoky eye OR a bold lip — not both. Pick one statement and keep the other minimal.</li>
+            <li><span class="sn">4">For a smoky eye: dark shadow on the outer V, blend inward, liner on waterline, volumising mascara.</li>
+            <li><span class="sn">5</span>Setting spray to lock everything in place for hours.</li>
+            <li><span class="sn">6</span>Highlighter on the tops of cheekbones and the bow of the lip for glow.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div id="makeup-beginner" class="tab-panel">
+      <div class="info-section">
+        <div class="info-title">If You're Starting From Zero</div>
+        <p class="info-lead">Don't try to learn everything at once. Start with the products that give you the most impact for the least effort.</p>
+        <div class="routine-steps">
+          <div class="routine-step"><div class="rs-num" style="background:var(--sky-light);color:var(--sky)">1</div><div class="rs-content"><div class="rs-name">Learn brows first</div><div class="rs-tip">They're the most transformative thing you can do in 30 seconds. A well-groomed, lightly filled brow changes your whole face. Practice this before anything else.</div></div></div>
+          <div class="routine-step"><div class="rs-num" style="background:var(--sky-light);color:var(--sky)">2</div><div class="rs-content"><div class="rs-name">Master mascara</div><div class="rs-tip">Wiggle the wand at the base of lashes, then sweep upward. Don't pump the wand into the tube — it dries it out. One or two coats is usually enough.</div></div></div>
+          <div class="routine-step"><div class="rs-num" style="background:var(--sky-light);color:var(--sky)">3</div><div class="rs-content"><div class="rs-name">Get your foundation match right</div><div class="rs-tip">Test on your jawline, not your wrist. The right shade disappears into your skin. Go to a store and get colour matched properly — guessing online usually goes wrong.</div></div></div>
+          <div class="routine-step"><div class="rs-num" style="background:var(--sky-light);color:var(--sky)">4</div><div class="rs-content"><div class="rs-name">Blend, blend, blend</div><div class="rs-tip">90% of makeup mistakes are blending mistakes. Use a damp beauty sponge for foundation. Blend eyeshadow with a fluffy brush. Hard lines are the enemy.</div></div></div>
+          <div class="routine-step"><div class="rs-num" style="background:var(--sky-light);color:var(--sky)">5</div><div class="rs-content"><div class="rs-name">Watch tutorials for YOUR features</div><div class="rs-tip">Search for tutorials specifically for your eye shape (hooded, monolid, almond, etc.) and skin tone. Generic tutorials don't always translate — find creators who look like you.</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="makeup-products" class="tab-panel">
+      <div class="info-section">
+        <div class="info-title">The Essential Starter Kit</div>
+        <p class="info-lead">You don't need a full vanity to start. These 8 products cover 90% of everyday looks.</p>
+        <table class="meal-table">
+          <thead><tr><th>Product</th><th>What to look for</th><th>Budget tip</th></tr></thead>
+          <tbody>
+            <tr><td>SPF Moisturiser</td><td>SPF 30–50, non-comedogenic, suits your skin type</td><td>Dot & Key, Minimalist, or Lakme Sun Expert are affordable and good</td></tr>
+            <tr><td>BB Cream / Light Foundation</td><td>Your exact shade on the jawline. Lightweight formula to start.</td><td>Maybelline Fit Me or L'Oreal True Match are excellent entry-level picks</td></tr>
+            <tr><td>Concealer</td><td>One shade lighter than your skin for undereyes. Match for blemishes.</td><td>NYX Bare With Me or Colorbar are reliable budget options</td></tr>
+            <tr><td>Brow Pencil or Powder</td><td>Matches your brow hair colour exactly. Has a spoolie on the other end.</td><td>Essence or NYX make great affordable brow products</td></tr>
+            <tr><td>Mascara</td><td>Lengthening for day, volumising for events. Not waterproof for everyday use (hard to remove).</td><td>Maybelline Lash Sensational is a classic, consistent performer</td></tr>
+            <tr><td>Blush</td><td>A peachy-pink for most skin tones. Cream blush is more beginner-friendly.</td><td>Rare Beauty by Selena's soft pinch blush is worth saving up for — or Colorbar's cream blush</td></tr>
+            <tr><td>Lip product</td><td>A tinted lip balm for daily use. A neutral lipstick for events.</td><td>Lakme 9-to-5 lip color or a simple Vaseline-tinted balm for daily use</td></tr>
+            <tr><td>Setting Spray</td><td>Locks makeup in place for hours. Worth it for events.</td><td>Urban Decay All Nighter is the gold standard. NYX makes a budget version.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="makeup-tips" class="tab-panel">
+      <div class="info-section">
+        <div class="info-title">Tips That Make a Real Difference</div>
+        <div class="tip-box tip-sky"><div class="tip-icon">💧</div><div class="tip-text"><div class="tip-head">Damp sponge changes everything</div><div class="tip-body">Apply foundation with a damp (not wet) beauty blender for a natural, skin-like finish. A dry sponge or fingers gives a heavier, cakier look. This one switch elevates your base dramatically.</div></div></div>
+        <div class="tip-box tip-sage"><div class="tip-icon">🌡️</div><div class="tip-text"><div class="tip-head">Warm products before applying</div><div class="tip-body">Rub cream products between your fingers for a second before applying — it warms them and makes them blend into skin much more naturally, especially in cooler weather.</div></div></div>
+        <div class="tip-box tip-blush"><div class="tip-icon">🔴</div><div class="tip-text"><div class="tip-head">Lipstick as blush hack</div><div class="tip-body">Tap a cream lipstick on the apple of your cheek and blend out for a monochromatic, very natural-looking flush. Works beautifully with mauve and berry tones for Indian skin.</div></div></div>
+        <div class="tip-box tip-violet"><div class="tip-icon">👁️</div><div class="tip-text"><div class="tip-head">White liner on the waterline</div><div class="tip-body">A white kohl pencil on your lower waterline makes your eyes look bigger and more awake instantly — especially effective for Monday mornings and tired eyes. One of the best low-effort high-impact tricks.</div></div></div>
+        <div class="tip-box tip-gold"><div class="tip-icon">✨</div><div class="tip-text"><div class="tip-head">Less is almost always more</div><div class="tip-body">Most beginner mistakes come from using too much product. Start with less than you think you need. You can always build up — you can't easily take away.</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     ROUTINE BUILDER PAGE
+══════════════════════════════ -->
+<div id="page-routine" class="page">
+  <div class="inner-page">
+    <div class="inner-hero" style="background:var(--ink)">
+      <span class="back-btn" onclick="goHome()" style="color:rgba(250,248,243,.6)">← Back to DailyCare</span>
+      <div class="ih-text">
+        <span class="ih-tag" style="background:rgba(255,255,255,.15);color:#fff">Daily Routine Builder</span>
+        <h2 class="ih-title" style="color:#fff">Your perfect<br><em style="color:var(--sage)">daily routine.</em></h2>
+        <p class="ih-sub" style="color:rgba(250,248,243,.7)">A complete morning-to-night guide combining all DailyCare categories into one coherent daily flow.</p>
+      </div>
+      <div style="font-size:120px;opacity:.2;z-index:0">✨</div>
+    </div>
+
+    <div class="tab-panel active" style="display:block">
+      <div class="info-section">
+        <div class="info-title">The Ideal Daily Routine — All In One</div>
+        <p class="info-lead">This is DailyCare's signature all-in-one daily flow. Adapt it to your schedule, skip what doesn't fit, and build what does into habit.</p>
+        <div class="routine-steps">
+          <div class="routine-step"><div class="rs-num" style="background:var(--gold-light);color:var(--gold)">6AM</div><div class="rs-content"><div class="rs-name">Wake up + Hydrate</div><div class="rs-tip">One large glass of water before anything else. Rehydrates after sleep. If possible, get 10 minutes of natural light — it regulates your circadian rhythm and genuinely improves sleep quality at night.</div></div></div>
+          <div class="routine-step"><div class="rs-num" style="background:var(--blush-light);color:var(--blush)">6:15</div><div class="rs-content"><div class="rs-name">Morning Skincare (5 min)</div><div class="rs-tip">Cleanse → Vitamin C → Moisturiser → SPF. In that order. While it's absorbing, do your hair.</div></div></div>
+          <div class="routine-step"><div class="rs-num" style="background:var(--gold-light);color:var(--gold)">6:30</div><div class="rs-content"><div class="rs-name">Breakfast</div><div class="rs-tip">Protein + complex carbs. Oats + eggs, or a smoothie + toast. Give your body fuel before it works. Don't skip breakfast on workout days.</div></div></div>
+          <div class="routine-step"><div class="rs-num" style="background:var(--sage-light);color:var(--sage)">7:00</div><div class="rs-content"><div class="rs-name">Workout (30–45 min)</div><div class="rs-tip">Your chosen workout for the day — strength, HIIT, cardio, or rest if scheduled. Morning workouts set a productive tone for the whole day and are easier to be consistent with.</div></div></div>
+          <div class="routine-step"><div class="rs-num" style="background:var(--violet-light);color:var(--violet)">8:00</div><div class="rs-content"><div class="rs-name">Get Dressed Intentionally</div><div class="rs-tip">Lay out your outfit the night before if mornings are rushed. How you dress affects how you feel and how others perceive you. Even on remote work days, getting dressed matters.</div></div></div>
+          <div class="routine-step"><div class="rs-num" style="background:var(--sky-light);color:var(--sky)">8:15</div><div class="rs-content"><div class="rs-name">Makeup (if you wear it)</div><div class="rs-tip">5-minute or full look depending on the day. Foundation base → brows → mascara → lip. Done. Keep your products organised so this doesn't become stressful.</div></div></div>
+          <div class="routine-step"><div class="rs-num" style="background:var(--gold-light);color:var(--gold)">1:00</div><div class="rs-content"><div class="rs-name">Balanced Lunch</div><div class="rs-tip">Your largest meal of the day. Carbs + protein + vegetables. A 10-minute walk after lunch improves blood sugar regulation and afternoon energy significantly.</div></div></div>
+          <div class="routine-step"><div class="rs-num" style="background:var(--gold-light);color:var(--gold)">4:00</div><div class="rs-content"><div class="rs-name">Light Snack</div><div class="rs-tip">Roasted chana, fruits, nuts, or curd. This is the "energy valley" of the day — a small snack prevents overeating at dinner.</div></div></div>
+          <div class="routine-step"><div class="rs-num" style="background:var(--gold-light);color:var(--gold)">7:30</div><div class="rs-content"><div class="rs-name">Light Dinner</div><div class="rs-tip">Lighter on heavy carbs in the evening. Soup + protein + salad, or roti + dal + sabzi. Try to eat at least 2 hours before bed.</div></div></div>
+          <div class="routine-step"><div class="rs-num" style="background:var(--blush-light);color:var(--blush)">9:30</div><div class="rs-content"><div class="rs-name">Evening Skincare (5–8 min)</div><div class="rs-tip">Double cleanse → treatment serum → night cream. This is where your skin repairs. Don't skip this step — sleeping in SPF and makeup accelerates ageing.</div></div></div>
+          <div class="routine-step"><div class="rs-num" style="background:var(--cream-dark);color:var(--ink)">10:00</div><div class="rs-content"><div class="rs-name">Wind down + Sleep</div><div class="rs-tip">No screens 30 minutes before bed. Sleep at a consistent time. 7–9 hours of sleep affects everything — fitness gains, skin health, mood, appetite, and cognitive function. It's not a luxury. It's the base.</div></div></div>
+        </div>
+      </div>
+      <div class="tip-box tip-sage"><div class="tip-icon">🔄</div><div class="tip-text"><div class="tip-head">The DailyCare philosophy</div><div class="tip-body">This routine doesn't need to be perfect. It needs to be yours. Start by adding one new habit at a time — not ten at once. Small, consistent action beats dramatic, unsustainable effort every single time.</div></div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function goHome() {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-home').classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function switchTab(page, tab) {
+  const prefix = page + '-';
+  document.querySelectorAll('#page-' + page + ' .tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('#page-' + page + ' .tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(prefix + tab).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+</body>
+</html>
